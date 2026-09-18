@@ -31,6 +31,10 @@ namespace {
 // handed back to us when the button is pressed.
 const auto OPEN_FOLDER_ACTION = QStringLiteral("flameshot-open-folder");
 
+// The action the notification server reports when the body of the notification
+// is clicked, rather than one of its buttons. Its label is never shown.
+const auto DEFAULT_ACTION = QStringLiteral("default");
+
 // Notifications whose button is never going to be pressed still take up a slot
 // in the handler, in case the notification server does not tell us they are
 // gone. Forget about the oldest ones once there are clearly too many.
@@ -76,12 +80,16 @@ void NotificationActionHandler::trackNotification(uint notificationId,
 void NotificationActionHandler::onActionInvoked(uint notificationId,
                                                 const QString& actionKey)
 {
-    if (actionKey != OPEN_FOLDER_ACTION) {
+    const QString savePath = m_savePaths.value(notificationId);
+    if (savePath.isEmpty()) {
         return;
     }
-    const QString savePath = m_savePaths.value(notificationId);
-    if (!savePath.isEmpty()) {
+    if (actionKey == OPEN_FOLDER_ACTION) {
+        // The button: show the capture in the file manager, ready to drag.
         FileManagerUtils::revealFile(savePath);
+    } else if (actionKey == DEFAULT_ACTION) {
+        // The body of the notification: open the capture itself.
+        QDesktopServices::openUrl(QUrl::fromLocalFile(savePath));
     }
 }
 
@@ -166,8 +174,11 @@ void SystemNotification::sendMessage(const QString& text,
               QStringList({ fullPath.toString() });
             if (FlameshotDaemon::instance() != nullptr) {
                 // Only the daemon outlives its own notifications, so only the
-                // daemon can offer a button. Pairs of (identifier, label).
-                actions << OPEN_FOLDER_ACTION << tr("Open Folder");
+                // daemon can offer actions. Pairs of (identifier, label): the
+                // default action is the notification body and carries no
+                // label of its own.
+                actions << DEFAULT_ACTION << QString() << OPEN_FOLDER_ACTION
+                        << tr("Open Folder");
             }
         }
 
