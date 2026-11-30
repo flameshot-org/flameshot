@@ -297,6 +297,10 @@ int main(int argc, char* argv[])
     CommandArgument screenArgument(
       QStringLiteral("screen"),
       QObject::tr("Capture a screenshot of the specified monitor."));
+    CommandArgument scrollArgument(
+      QStringLiteral("scroll"),
+      QObject::tr("Capture a scrolling area: select it, then scroll its "
+                  "content by hand."));
 
     // Options
     CommandOption pathOption(
@@ -429,6 +433,7 @@ int main(int argc, char* argv[])
     // Relationships
     parser.AddArgument(guiArgument);
     parser.AddArgument(screenArgument);
+    parser.AddArgument(scrollArgument);
     parser.AddArgument(fullArgument);
     parser.AddArgument(launcherArgument);
     parser.AddArgument(configArgument);
@@ -456,6 +461,9 @@ int main(int argc, char* argv[])
     parser.AddOptions(
       { pathOption, clipboardOption, delayOption, rawImageOption },
       fullArgument);
+    parser.AddOptions(
+      { pathOption, clipboardOption, delayOption, rawImageOption, pinOption },
+      scrollArgument);
     parser.AddOptions({ autostartOption,
                         notificationOption,
                         filenameOption,
@@ -570,6 +578,40 @@ int main(int argc, char* argv[])
             int fullExitCode = requestCaptureAndWait(req);
             delete qApp;
             return fullExitCode;
+        }
+    } else if (parser.isSet(scrollArgument)) { // SCROLL
+        reinitializeAsQApplication(argc, argv, translator, qtTranslator);
+
+        // Option values
+        QString path = parser.value(pathOption);
+        if (!path.isEmpty()) {
+            path = QDir(path).absolutePath();
+        }
+        int delay = parser.value(delayOption).toInt();
+        bool clipboard = parser.isSet(clipboardOption);
+        bool raw = parser.isSet(rawImageOption);
+        bool pin = parser.isSet(pinOption);
+
+        CaptureRequest req(CaptureRequest::SCROLL_MODE, delay);
+        if (clipboard) {
+            req.addTask(CaptureRequest::COPY);
+        }
+        if (raw) {
+            req.addTask(CaptureRequest::PRINT_RAW);
+        }
+        if (!path.isEmpty()) {
+            req.addSaveTask(path);
+        }
+        if (pin) {
+            req.addTask(CaptureRequest::PIN);
+        }
+        if (!clipboard && !raw && path.isEmpty() && !pin) {
+            req.addSaveTask();
+        }
+        {
+            int scrollExitCode = requestCaptureAndWait(req);
+            delete qApp;
+            return scrollExitCode;
         }
     } else if (parser.isSet(screenArgument)) { // SCREEN
         reinitializeAsQApplication(argc, argv, translator, qtTranslator);

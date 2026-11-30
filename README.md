@@ -150,6 +150,12 @@ Example commands:
     flameshot screen -n 1 -c
     ```
 
+- Scrolling capture (not available on Wayland): pick a window or select an area, then press *Start auto-scroll* (Windows scrolls it for you until the end of the page) or *Start manual* to scroll by hand and click *Finish*. The result is one tall image:
+
+    ```shell
+    flameshot scroll -c
+    ```
+
 In case of doubt choose the first or the second command as shortcut in your favorite desktop environment.
 
 A systray icon will be in your system's panel while Flameshot is running.

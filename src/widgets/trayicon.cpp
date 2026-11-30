@@ -135,6 +135,14 @@ void TrayIcon::initMenu()
             &QAction::triggered,
             Flameshot::instance(),
             &Flameshot::launcher);
+    m_scrollAction = new QAction(tr("Take &Scrolling Screenshot"), this);
+    connect(m_scrollAction, &QAction::triggered, this, [this]() {
+        // Wait 400 ms to hide the QMenu
+        CaptureRequest req(CaptureRequest::SCROLL_MODE, 400);
+        req.addSaveTask();
+        req.addTask(CaptureRequest::COPY);
+        Flameshot::instance()->requestCapture(req);
+    });
     auto* configAction = new QAction(tr("&Configuration"), this);
     connect(configAction,
             &QAction::triggered,
@@ -191,6 +199,7 @@ void TrayIcon::initMenu()
             &Flameshot::openSavePath);
 
     m_menu->addAction(m_captureAction);
+    m_menu->addAction(m_scrollAction);
     m_menu->addAction(m_launcherAction);
     m_menu->addSeparator();
 #ifdef ENABLE_IMGUR

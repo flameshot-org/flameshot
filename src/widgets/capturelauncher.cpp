@@ -6,6 +6,7 @@
 #include "config/cacheutils.h"
 #include "core/flameshot.h"
 #include "core/qguiappcurrentscreen.h"
+#include "utils/desktopinfo.h"
 #include "utils/globalvalues.h"
 #include "utils/screenshotsaver.h"
 
@@ -57,6 +58,11 @@ CaptureLauncher::CaptureLauncher(QDialog* parent)
         ui->monitorSelection->setCurrentIndex(currentIndex);
     }
 #endif
+
+    if (!DesktopInfo().waylandDetected()) {
+        ui->captureType->insertItem(
+          3, tr("Scrolling Capture"), CaptureRequest::SCROLL_MODE);
+    }
 
 #ifdef Q_OS_MACOS
     ui->monitorLabel->setVisible(false);
@@ -229,7 +235,8 @@ void CaptureLauncher::onCaptureTaken(QPixmap const& screenshot)
     auto mode = static_cast<CaptureRequest::CaptureMode>(
       ui->captureType->currentData().toInt());
 
-    if (mode == CaptureRequest::FULLSCREEN_MODE) {
+    if (mode == CaptureRequest::FULLSCREEN_MODE ||
+        mode == CaptureRequest::SCROLL_MODE) {
         saveToFilesystemGUI(screenshot);
     }
     ui->launchButton->setEnabled(true);

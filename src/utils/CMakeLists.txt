@@ -7,6 +7,7 @@ target_sources(
           systemnotification.h
           valuehandler.h
           strfparse.h
+          scrollstitcher.h
 )
 
 target_sources(
@@ -25,7 +26,10 @@ target_sources(
           pathinfo.cpp
           colorutils.cpp
           history.cpp
+          scrollstitcher.cpp
+          scrollinjector.cpp
           strfparse.cpp
+          windowpicker.cpp
 )
 
 IF (UNIX AND NOT APPLE)

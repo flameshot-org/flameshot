@@ -14,6 +14,7 @@ public:
     {
         FULLSCREEN_MODE,
         GRAPHICAL_MODE,
+        SCROLL_MODE,
         SCREEN_MODE,
     };
 

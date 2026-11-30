@@ -14,6 +14,7 @@
 class ConfigWindow;
 class InfoWindow;
 class CaptureLauncher;
+class ScrollCaptureWidget;
 class QWidget;
 #ifdef ENABLE_IMGUR
 class UploadHistory;
@@ -51,6 +52,7 @@ public slots:
       const CaptureRequest& req = CaptureRequest::GRAPHICAL_MODE);
     void screen(CaptureRequest req, int const screenNumber = -1);
     void full(const CaptureRequest& req);
+    void scrollCapture(const CaptureRequest& req);
     void launcher();
     void config();
 
@@ -92,6 +94,7 @@ private:
     QPointer<InfoWindow> m_infoWindow;
     QPointer<CaptureLauncher> m_launcherWindow;
     QPointer<ConfigWindow> m_configWindow;
+    QPointer<ScrollCaptureWidget> m_scrollWindow;
 
 #if defined(Q_OS_MACOS)
 public:
@@ -104,6 +107,7 @@ private:
 
 #if (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
     QHotkey* m_HotkeyScreenshotCapture;
+    QHotkey* m_HotkeyScrollCapture;
 #endif
 #if (defined(Q_OS_MACOS) && ENABLE_IMGUR)
     QHotkey* m_HotkeyScreenshotHistory;

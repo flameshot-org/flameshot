@@ -65,11 +65,13 @@ void raiseAboveMenuBar(QWidget* widget)
 #include "core/qguiappcurrentscreen.h"
 #include "utils/abstractlogger.h"
 #include "utils/confighandler.h"
+#include "utils/desktopinfo.h"
 #include "utils/screengrabber.h"
 #include "utils/screenshotsaver.h"
 #include "widgets/capture/capturewidget.h"
 #include "widgets/capturelauncher.h"
 #include "widgets/infowindow.h"
+#include "widgets/scrollcapturewidget.h"
 
 #ifdef ENABLE_IMGUR
 #include "tools/imgupload/imguploadermanager.h"
@@ -98,6 +100,7 @@ Flameshot::Flameshot()
   , m_captureWindow(nullptr)
 #if (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
   , m_HotkeyScreenshotCapture(nullptr)
+  , m_HotkeyScrollCapture(nullptr)
 #endif
 #if (defined(Q_OS_MACOS) && ENABLE_IMGUR)
   , m_HotkeyScreenshotHistory(nullptr)
@@ -120,6 +123,16 @@ Flameshot::Flameshot()
                      &QHotkey::activated,
                      qApp,
                      [this]() { gui(); });
+
+    m_HotkeyScrollCapture = new QHotkey(
+      QKeySequence(ConfigHandler().shortcut("SCROLL_SCREENSHOT")), true, this);
+    QObject::connect(
+      m_HotkeyScrollCapture, &QHotkey::activated, qApp, [this]() {
+          CaptureRequest req(CaptureRequest::SCROLL_MODE);
+          req.addTask(CaptureRequest::COPY);
+          req.addSaveTask();
+          requestCapture(req);
+      });
 #endif
 #if (defined(Q_OS_MACOS) && ENABLE_IMGUR)
     m_HotkeyScreenshotHistory = new QHotkey(
@@ -272,6 +285,47 @@ void Flameshot::full(const CaptureRequest& req)
         QRect selection; // `flameshot full` does not support region selection
         exportCapture(p, selection, req);
     } else {
+        emit captureFailed();
+    }
+}
+
+void Flameshot::scrollCapture(const CaptureRequest& req)
+{
+    if (!resolveAnyConfigErrors()) {
+        return;
+    }
+    if (m_scrollWindow != nullptr) {
+        emit captureFailed();
+        return;
+    }
+    if (DesktopInfo().waylandDetected()) {
+        AbstractLogger::error()
+          << tr("Scrolling capture is not supported on Wayland.");
+        emit captureFailed();
+        return;
+    }
+
+    const QList<QScreen*> screens = QGuiApplication::screens();
+    QScreen* screen = QGuiAppCurrentScreen().currentScreen();
+    if (req.hasSelectedMonitor() && req.selectedMonitor() >= 0 &&
+        req.selectedMonitor() < screens.size()) {
+        screen = screens[req.selectedMonitor()];
+    }
+
+    auto* widget = new ScrollCaptureWidget(screen);
+    m_scrollWindow = widget;
+    connect(widget,
+            &ScrollCaptureWidget::captured,
+            this,
+            [this, req](const QPixmap& pixmap, const QRect& geometry) {
+                QRect selection = geometry;
+                exportCapture(pixmap, selection, req);
+            });
+    connect(
+      widget, &ScrollCaptureWidget::cancelled, this, &Flameshot::captureFailed);
+    if (!widget->start()) {
+        AbstractLogger::error() << tr("Unable to capture screen");
+        delete widget;
         emit captureFailed();
     }
 }
@@ -461,6 +515,11 @@ void Flameshot::requestCapture(const CaptureRequest& request)
             });
             break;
         }
+        case CaptureRequest::SCROLL_MODE:
+            QTimer::singleShot(request.delay(), this, [this, request] {
+                scrollCapture(request);
+            });
+            break;
         case CaptureRequest::GRAPHICAL_MODE: {
             QTimer::singleShot(
               request.delay(), this, [this, request]() { gui(request); });

@@ -16,6 +16,7 @@ target_sources(
         loadspinner.h
         notificationwidget.h
         orientablepushbutton.h
+        scrollcapturewidget.h
 
         colorpickerwidget.h
         capture/capturetoolobjects.h
@@ -45,6 +46,7 @@ target_sources(
         notificationwidget.cpp
         orientablepushbutton.cpp
         colorpickerwidget.cpp
+        scrollcapturewidget.cpp
         capture/capturetoolobjects.cpp
 )
 

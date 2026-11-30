@@ -31,6 +31,7 @@ private:
     QMenu* m_screenMenu;
     QAction* m_captureAction;
     QAction* m_launcherAction;
+    QAction* m_scrollAction;
     QAction* m_infoAction;
 #if !defined(DISABLE_UPDATE_CHECKER)
     QAction* m_appUpdates;
