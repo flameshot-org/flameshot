@@ -218,6 +218,9 @@ private:
 
     // XYWH display position and timer
     bool m_xywhDisplay;
+#ifdef Q_OS_FREEBSD
+    QRect m_xywhPreviousSelection;
+#endif
     QTimer m_xywhTimer;
 
     QUndoStack m_undoStack;

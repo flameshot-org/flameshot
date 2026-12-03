@@ -461,7 +461,26 @@ void CaptureWidget::startColorGrab()
 void CaptureWidget::showxywh()
 {
     m_xywhDisplay = true;
+#ifdef Q_OS_FREEBSD
+    QRect selection = m_selection->geometry().normalized();
+    const qreal scale = m_context.screenshot.devicePixelRatio();
+    const QString xy =
+      QString("%1x%2+%3+%4")
+        .arg(QString::number(static_cast<int>(selection.width() * scale)),
+             QString::number(static_cast<int>(selection.height() * scale)),
+             QString::number(static_cast<int>(selection.left() * scale)),
+             QString::number(static_cast<int>(selection.top() * scale)));
+    const QRect textBounds =
+      fontMetrics().boundingRect(xy).adjusted(0, 0, 10, 12);
+    selection += QMargins(textBounds.width(),
+                          textBounds.height(),
+                          textBounds.width(),
+                          textBounds.height());
+    update(m_xywhPreviousSelection.united(selection));
+    m_xywhPreviousSelection = selection;
+#else
     update();
+#endif
     int timeout = m_config.showSelectionGeometryHideTime();
     if (timeout != 0) {
         m_xywhTimer.start(timeout);
