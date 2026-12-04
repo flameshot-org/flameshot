@@ -127,7 +127,7 @@ static QMap<class QString, QSharedPointer<ValueHandler>>
     OPTION("ignoreUpdateToVersion"       ,String             ( ""            )),
     OPTION("keepOpenAppLauncher"         ,Bool               ( false         )),
     OPTION("fontFamily"                  ,String             ( ""            )),
-    // PREDEFINED_COLOR_PALETTE_LARGE is defined in src/CMakeList.txt file and can be overwritten in GitHub actions
+    // PREDEFINED_COLOR_PALETTE_LARGE is defined in src/CMakeLists.txt file and can be overwritten in GitHub actions
     OPTION("predefinedColorPaletteLarge", Bool               ( PREDEFINED_COLOR_PALETTE_LARGE )),
     // NOTE: If another tool size is added besides drawThickness and
     // drawFontSize, remember to update ConfigHandler::toolSize
@@ -282,11 +282,11 @@ void ConfigHandler::setStartupLaunch(const bool start)
     }
     setValue(QStringLiteral("startupLaunch"), start);
 #if defined(Q_OS_MACOS)
-    /* TODO - there should be more correct way via API, but didn't find it
+    /* TODO - there should be a more correct way via API, but didn't find it
      without extra dependencies, there should be something like that:
      https://stackoverflow.com/questions/3358410/programmatically-run-at-startup-on-mac-os-x
-     But files with this features differs on different MacOS versions and it
-     doesn't work not on a BigSur at lease.
+     But files with this feature differ on different macOS versions and it
+     doesn't work on Big Sur at least.
      */
     QProcess process;
     if (start) {
@@ -304,7 +304,7 @@ void ConfigHandler::setStartupLaunch(const bool start)
                                        "delete login item \"Flameshot\"");
     }
     if (!process.waitForFinished()) {
-        qWarning() << "Login items is changed. " << process.errorString();
+        qWarning() << "Login items changed. " << process.errorString();
     } else {
         qWarning() << "Unable to change login items, error:"
                    << process.readAll();

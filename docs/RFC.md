@@ -9,8 +9,7 @@ Some changes though are "substantial", and we ask that these be put through a
 bit of a design process and produce a consensus among the Flameshot community and development team.
 
 The "RFC" (request for comments) process is intended to provide a consistent
-and controlled path for new features to enter the language and standard
-libraries, so that all stakeholders can be confident about the direction the
+and controlled path for new features to enter Flameshot, so that all stakeholders can be confident about the direction the
 project is evolving in.
 
 ## Table of Contents
@@ -76,7 +75,7 @@ beforehand, to ascertain that the RFC may be desirable; having a consistent
 impact on the project requires concerted effort toward consensus-building.
 
 The most common preparations for writing and submitting an RFC include talking
-the idea over on our [official Matrix Space](https://matrix.to/#/#flameshot-org:matrix.org) in the [Developers](https://matrix.to/#/!AYbNXDGTDwApLwzkNg:feneas.org?via=kde.org&via=matrix.org&via=ryan77627.xyz), or opening an issue on [Github Discussions](https://github.com/flameshot-org/flameshot/discussions).
+the idea over on our [official Matrix Space](https://matrix.to/#/#flameshot-org:matrix.org) in the [Developers room](https://matrix.to/#/!AYbNXDGTDwApLwzkNg:feneas.org?via=kde.org&via=matrix.org&via=ryan77627.xyz), or opening an issue on [GitHub Discussions](https://github.com/flameshot-org/flameshot/discussions).
 
 ## What the process is
 
@@ -89,7 +88,7 @@ merged into the RFC repository as a markdown file. At that point the RFC is
   + Fork the Flameshot repo
   + Copy `docs/0000-template.md` to `docs/RFC/0000-my-feature.md` (where "my-feature" is
 
-    descriptive). Don't assign an RFC number yet; This is going to be the PR
+    descriptive). Don't assign an RFC number yet; this is going to be the PR
     number and we'll rename the file accordingly if the RFC is accepted.
 
   + Fill in the RFC. Put care into the details: RFCs that do not present
@@ -129,7 +128,7 @@ merged into the RFC repository as a markdown file. At that point the RFC is
 
     - This step is taken when enough of the tradeoffs have been discussed that
 
-    the development is in a position to make a decision. That does not require
+    the development team is in a position to make a decision. That does not require
     consensus amongst all participants in the RFC thread (which is usually
     impossible). However, the argument supporting the disposition on the RFC
     needs to have already been clearly articulated, and there should not be a
@@ -178,7 +177,7 @@ as a "very minor change" is up to the development team.
 
 [Reviewing RFCs]: #reviewing-rfcs
 
-The preferred method of discussing RFC's is the Github issue. However, the development team may schedule meetings with the
+The preferred method of discussing RFCs is the GitHub issue. However, the development team may schedule meetings with the
 author and/or relevant stakeholders to discuss the issues in greater detail. In either
 case a summary from the meeting will be posted back to the RFC pull request.
 

@@ -84,7 +84,7 @@ std::string format_time_string(std::string const& specifier)
 
     auto overlap = match_specifiers(specifier, allowed_specifier);
 
-    // Create "Safe" string for strftime which is the specfiers delimited by *
+    // Create "Safe" string for strftime which is the specifiers delimited by *
     std::string lookup_string;
     for (auto const& e : overlap) {
         lookup_string.push_back('%');

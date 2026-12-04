@@ -25,7 +25,7 @@ For small fixes or incremental improvements simply fork the repo and follow the 
     - Commit messages should:
         - Header line: explain the commit in one line (use the imperative)
         - Be descriptive.
-        - Have a first line with less than *80 characters* and have a second line that is *empty* if you want to add a description.
+        - Have a first line with fewer than *80 characters* and have a second line that is *empty* if you want to add a description.
 
 4. Once you are happy with your changes, submit a pull request.
      - Open the pull-request.
@@ -44,4 +44,4 @@ After reporting you should aim to answer questions or clarifications as this hel
 
 ## Donations
 
-Please refer to [the donation page on website]() for details, but as a brief recap, Flameshot does **not** accept financial donations, but we encourage you to put code bounty on the platform of your choice on the issues you like to be addressed.
+Please refer to [the donation page on the website]() for details, but as a brief recap, Flameshot does **not** accept financial donations, but we encourage you to put a code bounty on the platform of your choice on the issues you would like addressed.

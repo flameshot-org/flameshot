@@ -67,7 +67,7 @@ public:
         REQ_REDO_MODIFICATION,
         // Open the color picker under the mouse.
         REQ_SHOW_COLOR_PICKER,
-        // Notify is the screenshot has been saved.
+        // Notify if the screenshot has been saved.
         REQ_CAPTURE_DONE_OK,
         // Notify to redraw screenshot with tools without object selection.
         REQ_CLEAR_SELECTION,
@@ -141,7 +141,7 @@ public:
     virtual void setEditMode(bool b) { m_editMode = b; };
     virtual bool editMode() { return m_editMode; };
 
-    // return true if object was change after editMode
+    // return true if object was changed after editMode
     virtual bool isChanged() { return true; };
 
     // Counter for all object types (currently is used for the CircleCounter
@@ -195,7 +195,7 @@ protected:
 public slots:
     // On mouse release.
     virtual void drawEnd(const QPoint& p) = 0;
-    // Mouse pressed and moving, called once a pixel.
+    // Mouse pressed and moving, called once per pixel.
     virtual void drawMove(const QPoint& p) = 0;
     // Called when drawMove is needed with an adjustment;
     // should be overridden in case an adjustment is applicable.
@@ -206,7 +206,7 @@ public slots:
     virtual void pressed(CaptureContext& context) = 0;
     // Called when the color is changed in the editor.
     virtual void onColorChanged(const QColor& c) = 0;
-    // Called when the size the tool size is changed by the user.
+    // Called when the tool size is changed by the user.
     virtual void onSizeChanged(int size) = 0;
     virtual int size() const { return -1; };
 

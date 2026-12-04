@@ -7,7 +7,7 @@
 #include <QPoint>
 #include <QScreen>
 
-// ButtonHandler is a handler for every active button. It makes easier to
+// ButtonHandler is a handler for every active button. It makes it easier to
 // manipulate the buttons as a unit.
 
 ButtonHandler::ButtonHandler(const QVector<CaptureToolButton*>& v,
@@ -101,16 +101,16 @@ void ButtonHandler::updatePosition(const QRect& selection)
         int maxExtra = 2;
         if (m_oneHorizontalBlocked) {
             maxExtra = 1;
-        } else if (m_horizontalyBlocked) {
+        } else if (m_horizontallyBlocked) {
             maxExtra = 0;
         }
         int elemCornersTop = qBound(0, elemsAtCorners, maxExtra);
         elemsAtCorners -= elemCornersTop;
-        int elemCornersBotton = qBound(0, elemsAtCorners, maxExtra);
+        int elemCornersBottom = qBound(0, elemsAtCorners, maxExtra);
 
-        // Add buttons at the button of the selection
-        if (!m_blockedBotton) {
-            int addCounter = buttonsPerRow + elemCornersBotton;
+        // Add buttons at the bottom of the selection
+        if (!m_blockedBottom) {
+            int addCounter = buttonsPerRow + elemCornersBottom;
             // Don't add more than we have
             addCounter = qBound(0, addCounter, vecLength - elemIndicator);
             QPoint center = QPoint(m_selection.center().x(),
@@ -267,7 +267,7 @@ void ButtonHandler::updateBlockedSides()
     // Bottom
     pointA = QPoint(m_selection.left(), m_selection.bottom() + EXTENSION);
     pointB = QPoint(m_selection.right(), pointA.y());
-    m_blockedBotton =
+    m_blockedBottom =
       !(screenRegion.contains(pointA) && screenRegion.contains(pointB));
     // Top
     pointA.setY(m_selection.top() - EXTENSION);
@@ -277,9 +277,9 @@ void ButtonHandler::updateBlockedSides()
     // Auxiliary
     m_oneHorizontalBlocked =
       (!m_blockedRight && m_blockedLeft) || (m_blockedRight && !m_blockedLeft);
-    m_horizontalyBlocked = (m_blockedRight && m_blockedLeft);
+    m_horizontallyBlocked = (m_blockedRight && m_blockedLeft);
     m_allSidesBlocked =
-      (m_blockedBotton && m_horizontalyBlocked && m_blockedTop);
+      (m_blockedBottom && m_horizontallyBlocked && m_blockedTop);
 }
 
 void ButtonHandler::expandSelection()
@@ -291,7 +291,7 @@ void ButtonHandler::expandSelection()
 
 void ButtonHandler::positionButtonsInside(int index)
 {
-    // Position the buttons in the botton-center of the main but inside of the
+    // Position the buttons in the bottom-center of the main but inside of the
     // selection.
     QRect mainArea = m_selection;
     mainArea = intersectWithAreas(mainArea);
@@ -316,7 +316,7 @@ void ButtonHandler::positionButtonsInside(int index)
 void ButtonHandler::ensureSelectionMinimumSize()
 {
     // Detect if a side is smaller than a button in order to prevent collision
-    // and redimension the base area to the base size of a single button per
+    // and resize the base area to the base size of a single button per
     // side
     if (m_selection.width() < m_buttonBaseSize) {
         if (!m_blockedLeft) {
@@ -377,10 +377,10 @@ bool ButtonHandler::contains(const QPoint& p) const
     QPoint last(m_vectorButtons.last()->pos());
     bool firstIsTopLeft = (first.x() <= last.x() && first.y() <= last.y());
     QPoint topLeft = firstIsTopLeft ? first : last;
-    QPoint bottonRight = firstIsTopLeft ? last : first;
+    QPoint bottomRight = firstIsTopLeft ? last : first;
     topLeft += QPoint(-m_separator, -m_separator);
-    bottonRight += QPoint(m_buttonExtendedSize, m_buttonExtendedSize);
-    QRegion r(QRect(topLeft, bottonRight).normalized());
+    bottomRight += QPoint(m_buttonExtendedSize, m_buttonExtendedSize);
+    QRegion r(QRect(topLeft, bottomRight).normalized());
     return r.contains(p);
 }
 
