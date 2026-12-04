@@ -349,10 +349,11 @@ void GeneralConf::initShowTrayIcon()
 void GeneralConf::initHistoryConfirmationToDelete()
 {
     m_historyConfirmationToDelete = new QCheckBox(
-      tr("Confirmation required to delete a screenshot from the latest uploads"),
+      tr(
+        "Confirmation required to delete a screenshot from the latest uploads"),
       this);
-    m_historyConfirmationToDelete->setToolTip(
-      tr("Ask for confirmation to delete a screenshot from the latest uploads"));
+    m_historyConfirmationToDelete->setToolTip(tr(
+      "Ask for confirmation to delete a screenshot from the latest uploads"));
     m_scrollAreaLayout->addWidget(m_historyConfirmationToDelete);
 
     connect(m_historyConfirmationToDelete,
@@ -498,8 +499,7 @@ void GeneralConf::initCopyOnDoubleClick()
 void GeneralConf::initCopyAndCloseAfterUpload()
 {
     m_copyURLAfterUpload = new QCheckBox(tr("Copy URL after upload"), this);
-    m_copyURLAfterUpload->setToolTip(
-      tr("Copy URL after a successful upload"));
+    m_copyURLAfterUpload->setToolTip(tr("Copy URL after a successful upload"));
     m_scrollAreaLayout->addWidget(m_copyURLAfterUpload);
 
     connect(m_copyURLAfterUpload, &QCheckBox::clicked, [](bool checked) {
