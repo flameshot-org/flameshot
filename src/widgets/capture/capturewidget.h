@@ -217,7 +217,11 @@ private:
     QPoint m_activeToolOffsetToMouseOnStart;
 
     // XYWH display position and timer
+    std::pair<QString, QRect> selectionLabel(const QFontMetrics& fm);
     bool m_xywhDisplay;
+#ifdef Q_OS_FREEBSD
+    QRect m_xywhPreviousLabel;
+#endif
     QTimer m_xywhTimer;
 
     QUndoStack m_undoStack;
