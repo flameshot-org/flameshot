@@ -55,15 +55,12 @@ bool verifyLaunchFile()
  *             misbehave.
  */
 #define OPTION(KEY, TYPE)                                                      \
-    {                                                                          \
-        QStringLiteral(KEY), QSharedPointer<ValueHandler>(new TYPE)            \
-    }
+    { QStringLiteral(KEY), QSharedPointer<ValueHandler>(new TYPE) }
 
 #define SHORTCUT(NAME, DEFAULT_VALUE)                                          \
-    {                                                                          \
-        QStringLiteral(NAME), QSharedPointer<KeySequence>(new KeySequence(     \
-                                QKeySequence(QLatin1String(DEFAULT_VALUE))))   \
-    }
+    { QStringLiteral(NAME),                                                    \
+      QSharedPointer<KeySequence>(                                             \
+        new KeySequence(QKeySequence(QLatin1String(DEFAULT_VALUE)))) }
 
 /**
  * This map contains all the information that is needed to parse, verify and
@@ -127,7 +124,7 @@ static QMap<class QString, QSharedPointer<ValueHandler>>
     OPTION("ignoreUpdateToVersion"       ,String             ( ""            )),
     OPTION("keepOpenAppLauncher"         ,Bool               ( false         )),
     OPTION("fontFamily"                  ,String             ( ""            )),
-    // PREDEFINED_COLOR_PALETTE_LARGE is defined in src/CMakeList.txt file and can be overwritten in GitHub actions
+    // PREDEFINED_COLOR_PALETTE_LARGE is defined in src/CMakeLists.txt file and can be overwritten in GitHub actions
     OPTION("predefinedColorPaletteLarge", Bool               ( PREDEFINED_COLOR_PALETTE_LARGE )),
     // NOTE: If another tool size is added besides drawThickness and
     // drawFontSize, remember to update ConfigHandler::toolSize
@@ -236,7 +233,7 @@ ConfigHandler::ConfigHandler()
         QObject::connect(m_configWatcher.data(),
                          &QFileSystemWatcher::fileChanged,
                          [](const QString& fileName) {
-                             emit getInstance()->fileChanged();
+                             emit getInstance() -> fileChanged();
 
                              if (QFile(fileName).exists()) {
                                  m_configWatcher->addPath(fileName);
@@ -282,11 +279,11 @@ void ConfigHandler::setStartupLaunch(const bool start)
     }
     setValue(QStringLiteral("startupLaunch"), start);
 #if defined(Q_OS_MACOS)
-    /* TODO - there should be more correct way via API, but didn't find it
+    /* TODO - there should be a more correct way via API, but didn't find it
      without extra dependencies, there should be something like that:
      https://stackoverflow.com/questions/3358410/programmatically-run-at-startup-on-mac-os-x
-     But files with this features differs on different MacOS versions and it
-     doesn't work not on a BigSur at lease.
+     But files with this feature differ on different macOS versions and it
+     doesn't work on Big Sur at least.
      */
     QProcess process;
     if (start) {
@@ -304,7 +301,7 @@ void ConfigHandler::setStartupLaunch(const bool start)
                                        "delete login item \"Flameshot\"");
     }
     if (!process.waitForFinished()) {
-        qWarning() << "Login items is changed. " << process.errorString();
+        qWarning() << "Login items changed. " << process.errorString();
     } else {
         qWarning() << "Unable to change login items, error:"
                    << process.readAll();
@@ -738,12 +735,12 @@ void ConfigHandler::setErrorState(bool error) const
     if (!hadError && m_hasError) {
         QString msg = errorMessage();
         AbstractLogger::error() << msg;
-        emit getInstance()->error();
+        emit getInstance() -> error();
     } else if (hadError && !m_hasError) {
         auto msg =
           tr("You have successfully resolved the configuration error.");
         AbstractLogger::info() << msg;
-        emit getInstance()->errorResolved();
+        emit getInstance() -> errorResolved();
     }
 }
 

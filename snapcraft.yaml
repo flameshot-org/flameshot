@@ -1,7 +1,7 @@
 name: flameshot
 version: '15.0.0'
 base: core24
-summary: Powerful yet simple to use screenshot software
+summary: Powerful yet simple-to-use screenshot software
 description: |
   A powerful open source screenshot and annotation tool for Linux, Flameshot
   has a varied set of markup tools available, which include Freehand drawing,

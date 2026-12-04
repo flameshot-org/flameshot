@@ -40,7 +40,7 @@ TerminalLauncher::TerminalLauncher(QObject* parent)
   : QObject(parent)
 {}
 
-TerminalApp TerminalLauncher::getPreferedTerminal()
+TerminalApp TerminalLauncher::getPreferredTerminal()
 {
     TerminalApp res;
     for (const TerminalApp& app : terminalApps) {
@@ -55,7 +55,7 @@ TerminalApp TerminalLauncher::getPreferedTerminal()
 
 bool TerminalLauncher::launchDetached(const QStringList& args)
 {
-    TerminalApp app = getPreferedTerminal();
+    TerminalApp app = getPreferredTerminal();
     if (app.name.isEmpty())
         return false;
     QStringList termArgs = { app.arg };

@@ -101,8 +101,8 @@ void UIcolorEditor::initColorWheel()
     m_colorWheel->setMinimumSize(size, size);
     m_colorWheel->setMaximumSize(size * 2, size * 2);
     m_colorWheel->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    m_colorWheel->setToolTip(tr("Change the color moving the selectors and see"
-                                " the changes in the preview buttons."));
+    m_colorWheel->setToolTip(tr("Change the color by moving the selectors and"
+                                " see the changes in the preview buttons."));
 
     m_hLayout->addWidget(m_colorWheel);
 }
@@ -112,7 +112,7 @@ void UIcolorEditor::initButtons()
     const int extraSize = GlobalValues::buttonBaseSize() / 3;
     int frameSize = GlobalValues::buttonBaseSize() + extraSize;
 
-    m_vLayout->addWidget(new QLabel(tr("Select a Button to modify it"), this));
+    m_vLayout->addWidget(new QLabel(tr("Select a button to modify it"), this));
 
     auto* frame = new QGroupBox();
     frame->setFixedSize(frameSize, frameSize);
@@ -126,8 +126,8 @@ void UIcolorEditor::initButtons()
     h1->addWidget(m_labelMain);
     m_vLayout->addLayout(h1);
 
-    m_buttonMainColor->setToolTip(tr("Click on this button to set the edition"
-                                     " mode of the main color."));
+    m_buttonMainColor->setToolTip(tr("Click on this button to edit the main"
+                                     " color."));
 
     auto* frame2 = new QGroupBox();
     m_buttonContrast = new CaptureToolButton(m_buttonIconType, frame2);
@@ -142,8 +142,8 @@ void UIcolorEditor::initButtons()
     h2->addWidget(m_labelContrast);
     m_vLayout->addLayout(h2);
 
-    m_buttonContrast->setToolTip(tr("Click on this button to set the edition"
-                                    " mode of the contrast color."));
+    m_buttonContrast->setToolTip(tr("Click on this button to edit the"
+                                    " contrast color."));
 
     connect(m_buttonMainColor,
             &CaptureToolButton::pressedButtonLeftClick,

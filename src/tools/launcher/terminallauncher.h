@@ -20,5 +20,5 @@ public:
     static bool launchDetached(const QStringList& args);
 
 private:
-    static TerminalApp getPreferedTerminal();
+    static TerminalApp getPreferredTerminal();
 };

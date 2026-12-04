@@ -8,11 +8,11 @@ code is run when a user performs an action in Flameshot.
 
     **Please read this entire page. It will make your life a whole lot easier when
     contributing to Flameshot. If you know exactly what you want to work on, you
-    should look at [FAQ](./faq) **
+    should look at [FAQ](./faq).**
 
 ## Project structure
 
-Flameshot is built on C++/Qt5 with CMake as its build system. The source code is
+Flameshot is built on C++/Qt6 with CMake as its build system. The source code is
 located under `src/`. The entrypoint is `src/main.cpp`.
 
 ### `main.cpp`
@@ -62,7 +62,7 @@ during initialization.
 The daemon has the following purposes:
 
 - Run in the background, wait for the user to press a hotkey, and perform
-  corresponding action.
+  the corresponding action.
 
     This is true for **Windows** and **macOS**, but not for **Linux**. On Linux, hotkeys
     are meant to be handled by the desktop environment or equivalent.
@@ -72,7 +72,7 @@ The daemon has the following purposes:
 
 - Periodically check for updates and notify the user
 
-- Act as a host for persistent phenomena. Example: On X11 (linux), when a program
+- Act as a host for persistent phenomena. Example: On X11 (Linux), when a program
   inserts content into the clipboard, it must keep running so the content
   persists in the clipboard.
 

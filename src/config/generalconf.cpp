@@ -349,10 +349,11 @@ void GeneralConf::initShowTrayIcon()
 void GeneralConf::initHistoryConfirmationToDelete()
 {
     m_historyConfirmationToDelete = new QCheckBox(
-      tr("Confirmation required to delete screenshot from the latest uploads"),
+      tr(
+        "Confirmation required to delete a screenshot from the latest uploads"),
       this);
-    m_historyConfirmationToDelete->setToolTip(
-      tr("Ask for confirmation to delete screenshot from the latest uploads"));
+    m_historyConfirmationToDelete->setToolTip(tr(
+      "Ask for confirmation to delete a screenshot from the latest uploads"));
     m_scrollAreaLayout->addWidget(m_historyConfirmationToDelete);
 
     connect(m_historyConfirmationToDelete,
@@ -459,10 +460,10 @@ void GeneralConf::initShowStartupLaunchMessage()
 
 void GeneralConf::initShowQuitPrompt()
 {
-    m_showQuitPrompt = new QCheckBox(tr("Ask before quit capture"), this);
+    m_showQuitPrompt = new QCheckBox(tr("Ask before quitting capture"), this);
     ConfigHandler config;
     m_showQuitPrompt->setToolTip(
-      tr("Show the confirmation prompt before ESC quit"));
+      tr("Show the confirmation prompt before quitting with Esc"));
     m_scrollAreaLayout->addWidget(m_showQuitPrompt);
 
     connect(m_showQuitPrompt, &QCheckBox::clicked, [](bool checked) {
@@ -498,8 +499,7 @@ void GeneralConf::initCopyOnDoubleClick()
 void GeneralConf::initCopyAndCloseAfterUpload()
 {
     m_copyURLAfterUpload = new QCheckBox(tr("Copy URL after upload"), this);
-    m_copyURLAfterUpload->setToolTip(
-      tr("Copy URL after uploading was successful"));
+    m_copyURLAfterUpload->setToolTip(tr("Copy URL after a successful upload"));
     m_scrollAreaLayout->addWidget(m_copyURLAfterUpload);
 
     connect(m_copyURLAfterUpload, &QCheckBox::clicked, [](bool checked) {
@@ -542,7 +542,7 @@ void GeneralConf::initSaveAfterCopy()
             &GeneralConf::changeSavePath);
 
     m_screenshotPathFixedCheck =
-      new QCheckBox(tr("Use fixed path for screenshots to save"), this);
+      new QCheckBox(tr("Use a fixed path for saving screenshots"), this);
     connect(m_screenshotPathFixedCheck,
             &QCheckBox::toggled,
             this,
@@ -700,8 +700,8 @@ void GeneralConf::changeSavePath()
 void GeneralConf::initCopyPathAfterSave()
 {
     m_copyPathAfterSave = new QCheckBox(tr("Copy file path after save"), this);
-    m_copyPathAfterSave->setToolTip(tr("Copy the file path to clipboard after "
-                                       "the file is saved"));
+    m_copyPathAfterSave->setToolTip(tr("Copy the file path to the clipboard "
+                                       "after the file is saved"));
     m_scrollAreaLayout->addWidget(m_copyPathAfterSave);
     connect(m_copyPathAfterSave, &QCheckBox::clicked, [](bool checked) {
         ConfigHandler().setCopyPathAfterSave(checked);
@@ -711,9 +711,9 @@ void GeneralConf::initCopyPathAfterSave()
 void GeneralConf::initAntialiasingPinZoom()
 {
     m_antialiasingPinZoom =
-      new QCheckBox(tr("Anti-aliasing image when zoom the pinned image"), this);
+      new QCheckBox(tr("Anti-alias the pinned image when zooming"), this);
     m_antialiasingPinZoom->setToolTip(
-      tr("After zooming the pinned image, should the image get smoothened or "
+      tr("After zooming the pinned image, should the image be smoothed or "
          "stay pixelated"));
     m_scrollAreaLayout->addWidget(m_antialiasingPinZoom);
     connect(m_antialiasingPinZoom, &QCheckBox::clicked, [](bool checked) {
@@ -772,8 +772,8 @@ void GeneralConf::initShowMagnifier()
 
 void GeneralConf::initSquareMagnifier()
 {
-    m_squareMagnifier = new QCheckBox(tr("Square shaped magnifier"), this);
-    m_squareMagnifier->setToolTip(tr("Make the magnifier to be square-shaped"));
+    m_squareMagnifier = new QCheckBox(tr("Square-shaped magnifier"), this);
+    m_squareMagnifier->setToolTip(tr("Make the magnifier square-shaped"));
     m_scrollAreaLayout->addWidget(m_squareMagnifier);
     connect(m_squareMagnifier, &QCheckBox::clicked, [](bool checked) {
         ConfigHandler().setSquareMagnifier(checked);
@@ -844,7 +844,7 @@ void GeneralConf::initJpegQuality()
     int quality = ConfigHandler().value("jpegQuality").toInt();
     m_jpegQuality = new QSpinBox();
     m_jpegQuality->setRange(0, 100);
-    m_jpegQuality->setToolTip(tr("Quality range of 0-100; Higher number is "
+    m_jpegQuality->setToolTip(tr("Quality range of 0-100; higher number is "
                                  "better quality and larger file size"));
     m_jpegQuality->setValue(quality);
     tobox->addWidget(m_jpegQuality);
@@ -885,7 +885,7 @@ void GeneralConf::initInsecurePixelate()
 {
     m_insecurePixelate = new QCheckBox(tr("Insecure Pixelate"), this);
     m_insecurePixelate->setToolTip(
-      tr("Draw the pixelation effect in an insecure but more asethetic way."));
+      tr("Draw the pixelation effect in an insecure but more aesthetic way."));
     m_insecurePixelate->setChecked(ConfigHandler().insecurePixelate());
     m_scrollAreaLayout->addWidget(m_insecurePixelate);
 
@@ -940,7 +940,7 @@ void GeneralConf::setInsecurePixelate(bool checked)
 void GeneralConf::initCaptureActiveMonitor()
 {
     m_captureActiveMonitor = new QCheckBox(
-      tr("Capture active monitor in X11 and Windows (skip monitor selection)"),
+      tr("Capture active monitor on X11 and Windows (skip monitor selection)"),
       this);
     m_captureActiveMonitor->setToolTip(
       tr("Automatically capture the monitor where the cursor is located "

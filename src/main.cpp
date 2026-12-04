@@ -74,7 +74,7 @@ int requestCaptureAndWait(const CaptureRequest& req)
             qApp->exit(0);
         }
 #else
-        // if this instance is not daemon, make sure it exit after caputre finish
+        // if this is not the daemon, make sure it exits after capture finishes
         if (FlameshotDaemon::instance() == nullptr && !Flameshot::instance()->haveExternalWidget()) {
             qApp->exit(E_OK);
         }
@@ -281,12 +281,12 @@ int main(int argc, char* argv[])
     CommandLineParser parser;
     // Add description
     parser.setDescription(
-      QObject::tr("Powerful yet simple to use screenshot software."));
+      QObject::tr("Powerful yet simple-to-use screenshot software."));
     parser.setGeneralErrorMessage(QObject::tr("See") + " flameshot --help.");
     // Arguments
     CommandArgument fullArgument(
       QStringLiteral("full"),
-      QObject::tr("Capture screenshot of all monitors at the same time."));
+      QObject::tr("Capture a screenshot of all monitors at the same time."));
     CommandArgument launcherArgument(QStringLiteral("launcher"),
                                      QObject::tr("Open the capture launcher."));
     CommandArgument guiArgument(
@@ -325,7 +325,7 @@ int main(int argc, char* argv[])
       { "s", "accept-on-select" },
       QObject::tr("Accept capture as soon as a selection is made"));
     CommandOption trayOption({ "t", "trayicon" },
-                             QObject::tr("Enable or disable the trayicon"),
+                             QObject::tr("Enable or disable the tray icon"),
                              QStringLiteral("bool"));
     CommandOption autostartOption(
       { "a", "autostart" },
@@ -381,7 +381,7 @@ int main(int argc, char* argv[])
     const QString delayErr =
       QObject::tr("Invalid delay, it must be a number greater than 0");
     const QString numberErr =
-      QObject::tr("Invalid screen number, it must be non negative");
+      QObject::tr("Invalid screen number, it must be non-negative");
     const QString regionErr = QObject::tr(
       "Invalid region, use 'WxH+X+Y' or 'all' or 'screen0/screen1/...'.");
     auto numericChecker = [](const QString& delayValue) -> bool {

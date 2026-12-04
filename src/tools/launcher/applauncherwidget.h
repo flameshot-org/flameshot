@@ -3,7 +3,7 @@
 
 #pragma once
 
-// Must be included before #if def, otherwise Q_OS_WIN is unknown
+// Must be included before #ifdef, otherwise Q_OS_WIN is unknown
 #include <QSysInfo>
 
 #if defined(Q_OS_WIN)

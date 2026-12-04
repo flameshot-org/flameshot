@@ -249,7 +249,7 @@ QPixmap ScreenGrabber::selectMonitorAndCrop(const QPixmap& fullScreenshot,
         if (m_info.waylandDetected()) {
             AbstractLogger::error()
               << tr("Capture Active Monitor is not supported on Wayland due to "
-                    "Wayland security model.");
+                    "the Wayland security model.");
             ok = false;
             return QPixmap();
         }
@@ -873,7 +873,7 @@ QPixmap ScreenGrabber::x11LegacyScreenshot()
     // Composite all screens using logical geometry.
     // On i3 (tested) DPR is uniform so we don't need the per-screen
     // physical pixel math that the Windows backend does. Not sure if this is
-    // true for other DE's like xmonad.
+    // true for other WMs like xmonad.
     QRect totalGeom;
     for (QScreen* s : screens) {
         totalGeom = totalGeom.united(s->geometry());

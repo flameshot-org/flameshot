@@ -7,7 +7,7 @@
       <br />
       Flameshot
     </h1>
-    <h4>Powerful yet simple to use screenshot software.</h4>
+    <h4>Powerful yet simple-to-use screenshot software.</h4>
   </p>
   <p>
     <a href="https://github.com/flameshot-org/flameshot/actions?query=workflow%3APackaging%28Linux%29">
@@ -17,7 +17,7 @@
       <img src="https://img.shields.io/github/actions/workflow/status/flameshot-org/flameshot/Windows-pack.yml?branch=master&label=windows" alt="Windows Build Status" />
     </a>
     <a href="https://github.com/flameshot-org/flameshot/actions?query=workflow%3APackaging%28MacOS%29">
-      <img src="https://img.shields.io/github/actions/workflow/status/flameshot-org/flameshot/MacOS-pack.yml?branch=master&label=macos" alt="MacOS Build Status" />
+      <img src="https://img.shields.io/github/actions/workflow/status/flameshot-org/flameshot/MacOS-pack.yml?branch=master&label=macos" alt="macOS Build Status" />
     </a>
     <a href="https://flameshot.org/docs/installation/development-build/">
       <img src="https://img.shields.io/badge/nightly%20builds-available-%23AA00FF" alt="Nightly Build" />
@@ -62,7 +62,7 @@
   - [Usage on minimal X11 window managers](#usage-on-minimal-x11-window-managers)
   - [CLI configuration](#cli-configuration)
   - [Config file](#config-file)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
+- [Keyboard shortcuts](#keyboard-shortcuts)
   - [Local](#local)
   - [Global](#global)
     - [On KDE Plasma desktop](#on-kde-plasma-desktop)
@@ -71,9 +71,9 @@
     - [On Fluxbox](#on-fluxbox)
 - [Considerations](#considerations)
 - [Installation](#installation)
-  - [Prebuilt Packages](#prebuilt-packages)
+  - [Prebuilt packages](#prebuilt-packages)
   - [Packages from Repository](#packages-from-repository)
-  - [MacOS](#macos)
+  - [macOS](#macos)
   - [Windows](#windows)
 - [Compilation](#compilation)
   - [Dependencies](#dependencies)
@@ -103,7 +103,7 @@
 
 Executing the command `flameshot` without parameters will launch a running
 instance of the program in the background without taking actions.
-If your desktop environment provides tray area, a tray icon will also
+If your desktop environment provides a tray area, a tray icon will also
 appear in the tray for users to perform configuration and management.
 
 Example commands:
@@ -120,7 +120,7 @@ Example commands:
     flameshot gui -p ~/myStuff/captures
     ```
 
-- Capture with GUI after 2 seconds delay (can be useful to take screenshots of mouse hover tooltips, etc.):
+- Capture with GUI after a 2-second delay (can be useful to take screenshots of mouse hover tooltips, etc.):
 
     ```shell
     flameshot gui -d 2000
@@ -244,7 +244,7 @@ These shortcuts are available in GUI mode:
 | <kbd>Ctrl</kbd> + drawing *line*, *arrow* or *marker*      | Drawing only horizontally, vertically or diagonally |
 | <kbd>Ctrl</kbd> + drawing *rectangle* or *circle*      | Keeping aspect ratio |
 
-<kbd>Shift</kbd> + drag a handler of the selection area: mirror redimension in the opposite handler.
+<kbd>Shift</kbd> + drag a handler of the selection area: mirror the resize on the opposite handle.
 
 ### Global
 
@@ -278,9 +278,9 @@ Steps for using the configuration:
 
     ```shell
     cd ~/Desktop
-    wget https://raw.githubusercontent.com/flameshot-org/flameshot/master/docs/shortcuts-config/flameshot-shortcuts-kde.khotkeys
+    wget https://raw.githubusercontent.com/flameshot-org/flameshot/master/docs/shortcuts-config/flameshot-shortcuts-kde.kksrc
     ```
-3. Make sure you have the `khotkeys` installed using your package manager to enable custom shortcuts in KDE Plasma.
+3. Make sure you have `khotkeys` installed using your package manager to enable custom shortcuts in KDE Plasma.
 4. Go to _System Settings_ → _Shortcuts_ → _Custom Shortcuts_.
 5. If an entry exists for Spectacle (the default KDE screenshot utility), you'll need to disable it because its shortcuts might conflict with Flameshot's. Do this by unchecking the _Spectacle_ entry.
 6. Click _Edit_ → _Import..._, navigate to the configuration file and open it.
@@ -306,7 +306,7 @@ To use Flameshot instead of the default screenshot application in Gnome we need 
 
 3. Name the command as you like it, e.g. `flameshot`. And in the command insert `/usr/bin/flameshot gui` or `flatpak run org.flameshot.Flameshot gui` if installed via flatpak.
 
-4. Then click "_Set Shortcut.._" and press <kbd>Prt Sc</kbd>. This will show as "_print_".
+4. Then click "_Set Shortcut..._" and press <kbd>Prt Sc</kbd>. This will show as "_print_".
 
 Now every time you press <kbd>Prt Sc</kbd>, it will start the Flameshot GUI instead of the default application.
 
@@ -345,7 +345,7 @@ Now every time you press <kbd>Prt Sc</kbd> it will start Flameshot GUI instead o
 - Flameshot works best with a desktop environment that includes D-Bus. See this [article](https://wiki.archlinux.org/title/Flameshot#Troubleshooting) for tips on using Flameshot in a minimal window manager (dwm, i3, xmonad, etc).
 
 - In order to speed up the first launch of Flameshot (D-Bus init of the app can be slow), consider starting the application automatically on boot.
-    - Quick tip: If you don't have Flameshot to autostart at boot and you want to set keyboard shortcut, use the following as the command for the keybinding:
+    - Quick tip: If you don't have Flameshot set to autostart at boot and you want to set a keyboard shortcut, use the following as the command for the keybinding:
     ```sh
     ( flameshot &; ) && ( sleep 0.5s && flameshot gui )
     ```
@@ -386,28 +386,28 @@ There are packages available in the repository of some Linux distributions:
 ```
 brew tap flameshot-org/flameshot
 brew trust --cask flameshot-org/flameshot/flameshot-org-flameshot
-brew install  flameshot-org-flameshot
+brew install flameshot-org-flameshot
 ```
 
 **Note** that because of macOS security features, you may not be able to open flameshot when installed using brew.
 If you see the message `“flameshot” cannot be opened because the developer cannot be verified.` you will need to
 follow the steps below:
 1. Go to the Applications folder (Finder > Go > Applications, or <kbd>Shift</kbd>+<kbd>Command</kbd>+<kbd>A</kbd>)
-1. Right-Click on "flameshot.app" and choose "Open" from the context menu
-2. In the dialog click "Open"
+2. Right-Click on "flameshot.app" and choose "Open" from the context menu
+3. In the dialog click "Open"
 
-On MacOs 15 and above, you will have to go to system settings -> privacy and security after doing this and click "Open Anyway" or you can open flameshot first time with the following command.
+On macOS 15 and above, you will have to go to system settings -> privacy and security after doing this and click "Open Anyway" or you can open flameshot for the first time with the following command.
 
 ```sudo xattr -rd com.apple.quarantine /Applications/flameshot.app```
 
-After following all those steps above, `flameshot` will open without problems in your Mac.
+After following all those steps above, `flameshot` will open without problems on your Mac.
 
 ### Windows
 
 - [Scoop](https://github.com/ScoopInstaller/Extras/blob/master/bucket/flameshot.json): `scoop install flameshot`
 
 <details>
-  <summary>Expand this section to see what distros are using an up to date version of flameshot</summary>
+  <summary>Expand this section to see what distros are using an up-to-date version of flameshot</summary>
   <a href="https://repology.org/metapackage/flameshot/versions">
     <img src="https://repology.org/badge/vertical-allrepos/flameshot.svg" alt="Packaging status">
   </a>
@@ -415,7 +415,7 @@ After following all those steps above, `flameshot` will open without problems in
 
 ### Tray icon
 
-**Note** that for the Flameshot icon to appear in your tray area, you should have a systray software installed. This is especially true for users who use minimal [window managers](https://wiki.archlinux.org/title/window_manager) such as [dwm](https://dwm.suckless.org/). In some [Desktop Environment](https://wiki.archlinux.org/title/Desktop_environment) installations (e.g Gnome), the systray might be missing and you can install an application or plugin (e.g [Gnome shell extension](https://extensions.gnome.org/extension/1503/tray-icons/)) to add the systray to your setup. It has been [reported](https://github.com/flameshot-org/flameshot/issues/1009#issuecomment-700781081)) that icon of some software, including Flameshot, does not show in [gnome-shell-extension-appindicator](https://github.com/ubuntu/gnome-shell-extension-appindicator).
+**Note** that for the Flameshot icon to appear in your tray area, you should have systray software installed. This is especially true for users who use minimal [window managers](https://wiki.archlinux.org/title/window_manager) such as [dwm](https://dwm.suckless.org/). In some [Desktop Environment](https://wiki.archlinux.org/title/Desktop_environment) installations (e.g. GNOME), the systray might be missing and you can install an application or plugin (e.g. [GNOME Shell extension](https://extensions.gnome.org/extension/1503/tray-icons/)) to add the systray to your setup. It has been [reported](https://github.com/flameshot-org/flameshot/issues/1009#issuecomment-700781081) that the icon of some software, including Flameshot, does not show in [gnome-shell-extension-appindicator](https://github.com/ubuntu/gnome-shell-extension-appindicator).
 
 
 Alternatively, in case you don't want to have a systray, you can always call Flameshot from the terminal. See [Usage section](#usage).
@@ -424,7 +424,7 @@ Alternatively, in case you don't want to have a systray, you can always call Fla
 
 To build the application in your system, you'll need to install the dependencies needed for it and package names might be different for each distribution, see [Dependencies](#dependencies) below for more information. You can also install most of the Qt dependencies via [their installer](https://www.qt.io/download-qt-installer). If you were developing Qt apps before, you probably already have them.
 
-This project uses [CMake](https://cmake.org/) build system, so you need to install it in order to build the project (on most Linux distributions it is available in the standard repositories as a package called `cmake`). If your distribution provides too old version of CMake (e.g. Ubuntu or Debian) you can [download it on the official website](https://cmake.org/download/).
+This project uses the [CMake](https://cmake.org/) build system, so you need to install it in order to build the project (on most Linux distributions it is available in the standard repositories as a package called `cmake`). If your distribution provides too old a version of CMake (e.g. Ubuntu or Debian) you can [download it on the official website](https://cmake.org/download/).
 
 Also you can open and build/debug the project in a C++ IDE. For example, in Qt Creator you should be able to simply open `CMakeLists.txt` via `Open File or Project` in the menu after installing CMake into your system. [More information about CMake projects in Qt Creator](https://doc.qt.io/qtcreator/creator-project-cmake.html).
 
@@ -531,14 +531,14 @@ export BUILD_DIR=build
 # install, comment this environment variable.
 # This excludes the bin/flameshot part of the install,
 # e.g. in /opt/flameshot/bin/flameshot, the CMAKE_INSTALL_PREFIX is /opt/flameshot
-# This must be an absolute path. Requires CMAKE 3.29.
+# This must be an absolute path. Requires CMake 3.29.
 export CMAKE_INSTALL_PREFIX=/opt/flameshot
 
 # Linux
 cmake -S . -B "$BUILD_DIR" \
     && cmake --build "$BUILD_DIR"
 
-#MacOS
+#macOS
 cmake -S . -B "$BUILD_DIR" \
     -DQt6_DIR="$(brew --prefix qt6)/lib/cmake/Qt6" \
     && cmake --build "$BUILD_DIR"
