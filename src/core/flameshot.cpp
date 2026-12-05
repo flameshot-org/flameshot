@@ -496,11 +496,12 @@ void Flameshot::exportCapture(const QPixmap& capture,
         }
     }
 
+    bool saveFailed = false;
     if (tasks & CR::SAVE) {
         if (req.path().isEmpty()) {
             saveToFilesystemGUI(capture);
         } else {
-            saveToFilesystem(capture, path);
+            saveFailed = !saveToFilesystem(capture, path);
         }
     }
 
@@ -514,6 +515,11 @@ void Flameshot::exportCapture(const QPixmap& capture,
             AbstractLogger::info()
               << QObject::tr("Full screen screenshot pinned to screen");
         }
+    }
+
+    if (saveFailed) {
+        emit captureFailed();
+        return;
     }
 
 #ifdef ENABLE_IMGUR
