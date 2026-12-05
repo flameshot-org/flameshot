@@ -11,8 +11,14 @@
 #include <QApplication>
 #include <QClipboard>
 #include <QIODevice>
+#include <QMimeData>
 #include <QPixmap>
 #include <QRect>
+
+#if defined(USE_WAYLAND_CLIPBOARD)
+#include <KSystemClipboard>
+#include <QGuiApplication>
+#endif
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 #include <QDBusConnection>
@@ -86,7 +92,6 @@ void readPin(QDataStream& stream, QPixmap& pixmap, QRect& geometry)
 FlameshotDaemon::FlameshotDaemon()
   : m_persist(false)
   , m_hostingClipboard(false)
-  , m_clipboardSignalBlocked(false)
   , m_trayIcon(nullptr)
 #if !defined(DISABLE_UPDATE_CHECKER)
   , m_appLatestVersion(QStringLiteral(APP_VERSION).replace("v", ""))
@@ -96,8 +101,10 @@ FlameshotDaemon::FlameshotDaemon()
 {
     connect(
       QApplication::clipboard(), &QClipboard::dataChanged, this, [this]() {
-          if (!m_hostingClipboard || m_clipboardSignalBlocked) {
-              m_clipboardSignalBlocked = false;
+          // Counting signals is unreliable: replacing content we already own
+          // can emit several notifications (old data dropped, new data set),
+          // which used to make the daemon quit on the second copy.
+          if (!m_hostingClipboard || ownsClipboard()) {
               return;
           }
           m_hostingClipboard = false;
@@ -317,6 +324,28 @@ void FlameshotDaemon::quitIfIdle()
     }
 }
 
+/**
+ * @brief Does this daemon still own the clipboard contents?
+ */
+bool FlameshotDaemon::ownsClipboard() const
+{
+    if (QApplication::clipboard()->ownsClipboard()) {
+        return true;
+    }
+#if defined(USE_WAYLAND_CLIPBOARD)
+    // Images are set through KSystemClipboard on Wayland, which QClipboard
+    // doesn't report as owned. Recognize our data by the marker format that
+    // saveToClipboardMime() adds.
+    if (QGuiApplication::platformName() == QLatin1String("wayland")) {
+        const QMimeData* data =
+          KSystemClipboard::instance()->mimeData(QClipboard::Clipboard);
+        return data &&
+               data->hasFormat(QStringLiteral("x-kde-force-image-copy"));
+    }
+#endif
+    return false;
+}
+
 // SERVICE METHODS
 
 void FlameshotDaemon::attachPin(const QPixmap& pixmap, QRect geometry)
@@ -337,9 +366,6 @@ void FlameshotDaemon::attachScreenshotToClipboard(const QPixmap& pixmap)
     m_hostingClipboard = true;
     QClipboard* clipboard = QApplication::clipboard();
     clipboard->blockSignals(true);
-    // This variable is necessary because the signal doesn't get blocked on
-    // windows for some reason
-    m_clipboardSignalBlocked = true;
     saveToClipboard(pixmap);
     clipboard->blockSignals(false);
 }
@@ -378,9 +404,6 @@ void FlameshotDaemon::attachTextToClipboard(const QString& text,
     QClipboard* clipboard = QApplication::clipboard();
 
     clipboard->blockSignals(true);
-    // This variable is necessary because the signal doesn't get blocked on
-    // windows for some reason
-    m_clipboardSignalBlocked = true;
     clipboard->setText(text);
     clipboard->blockSignals(false);
 }
