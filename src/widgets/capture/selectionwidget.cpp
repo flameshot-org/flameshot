@@ -26,7 +26,12 @@ SelectionWidget::SelectionWidget(QColor c, QWidget* parent)
     setAttribute(Qt::WA_TransparentForMouseEvents);
     parent->installEventFilter(this);
 
+#ifdef Q_OS_FREEBSD
+    QWidget::resize(0, 0);
+    m_animation = new QPropertyAnimation(this, "selectionGeometry", this);
+#else
     m_animation = new QPropertyAnimation(this, "geometry", this);
+#endif
     m_animation->setEasingCurve(QEasingCurve::InOutQuad);
     m_animation->setDuration(200);
     connect(m_animation, &QPropertyAnimation::finished, this, [this]() {
@@ -56,7 +61,7 @@ SelectionWidget::SideType SelectionWidget::getMouseSide(
     if (!isVisible()) {
         return NO_SIDE;
     }
-    QPoint localPos = mapFromParent(mousePos);
+    QPoint localPos = mousePos - fullGeometry().topLeft();
     if (m_TLArea.contains(localPos)) {
         return TOPLEFT_SIDE;
     } else if (m_TRArea.contains(localPos)) {
@@ -132,7 +137,19 @@ void SelectionWidget::setGeometryAnimated(const QRect& r)
 
 void SelectionWidget::setGeometry(const QRect& r)
 {
+#ifdef Q_OS_FREEBSD
+    const QRect previous = geometry();
+    QRegion damage = decorationRegion();
+    m_selectionGeometry = r;
+    updateAreas();
+    if (isVisible()) {
+        damage |= decorationRegion();
+        damage |= QRegion(previous).xored(QRegion(r));
+        parentWidget()->update(damage);
+    }
+#else
     QWidget::setGeometry(r + QMargins(MARGIN, MARGIN, MARGIN, MARGIN));
+#endif
     updateCursor();
     if (isVisible()) {
         emit geometryChanged();
@@ -141,17 +158,26 @@ void SelectionWidget::setGeometry(const QRect& r)
 
 QRect SelectionWidget::geometry() const
 {
+#ifdef Q_OS_FREEBSD
+    return m_selectionGeometry;
+#else
     return QWidget::geometry() - QMargins(MARGIN, MARGIN, MARGIN, MARGIN);
+#endif
 }
 
 QRect SelectionWidget::fullGeometry() const
 {
+#ifdef Q_OS_FREEBSD
+    return geometry() + QMargins(MARGIN, MARGIN, MARGIN, MARGIN);
+#else
     return QWidget::geometry();
+#endif
 }
 
 QRect SelectionWidget::rect() const
 {
-    return QWidget::rect() - QMargins(MARGIN, MARGIN, MARGIN, MARGIN);
+    return QRect(QPoint(), fullGeometry().size()) -
+           QMargins(MARGIN, MARGIN, MARGIN, MARGIN);
 }
 
 bool SelectionWidget::eventFilter(QObject* obj, QEvent* event)
@@ -359,7 +385,11 @@ void SelectionWidget::parentMouseMoveEvent(QMouseEvent* e)
             break;
         default:
             if (m_activeSide) {
+#ifdef Q_OS_FREEBSD
+                setGeometry(geom.translated(pos - m_dragStartPos));
+#else
                 move(this->pos() + pos - m_dragStartPos);
+#endif
                 m_dragStartPos = pos;
                 /* do nothing special in case of preserveAspect */
             }
@@ -387,7 +417,35 @@ void SelectionWidget::paintEvent(QPaintEvent*)
     if (!p.isActive()) {
         return;
     }
+    paintHandles(p);
+}
+
+#ifdef Q_OS_FREEBSD
+QRegion SelectionWidget::decorationRegion()
+{
+    const QRect bounds = rect();
+    QRegion damage(bounds.adjusted(-1, -1, 1, 1));
+    damage -= bounds.adjusted(1, 1, -1, -1);
+    for (const QRect& handle : handlerAreas()) {
+        damage |= handle.adjusted(-2, -2, 2, 2);
+    }
+    return damage.translated(fullGeometry().topLeft());
+}
+
+void SelectionWidget::paintSelection(QPainter& painter)
+{
+    painter.save();
+    painter.setClipRect(fullGeometry(), Qt::IntersectClip);
+    painter.translate(fullGeometry().topLeft());
+    paintHandles(painter);
+    painter.restore();
+}
+#endif
+
+void SelectionWidget::paintHandles(QPainter& p)
+{
     p.setPen(m_color);
+    p.setBrush(Qt::NoBrush);
     p.drawRect(rect() + QMargins(0, 0, -1, -1));
     p.setRenderHint(QPainter::Antialiasing);
     p.setBrush(m_color);
@@ -414,11 +472,17 @@ void SelectionWidget::moveEvent(QMoveEvent*)
 
 void SelectionWidget::showEvent(QShowEvent*)
 {
+#ifdef Q_OS_FREEBSD
+    parentWidget()->update(fullGeometry());
+#endif
     emit visibilityChanged();
 }
 
 void SelectionWidget::hideEvent(QHideEvent*)
 {
+#ifdef Q_OS_FREEBSD
+    parentWidget()->update(fullGeometry());
+#endif
     emit visibilityChanged();
 }
 
