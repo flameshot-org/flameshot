@@ -2104,5 +2104,7 @@ void CaptureWidget::drawInactiveRegion(QPainter* painter)
     grey = grey.subtracted(r);
 
     painter->setClipRegion(grey);
-    painter->drawRect(-1, -1, rect().width() + 1, rect().height() + 1);
+    // No outline: at DPR > 1 it leaks onto the bottom/right screen edges
+    painter->setPen(Qt::NoPen);
+    painter->drawRect(rect());
 }
