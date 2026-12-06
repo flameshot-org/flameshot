@@ -461,7 +461,13 @@ void CaptureWidget::startColorGrab()
 void CaptureWidget::showxywh()
 {
     m_xywhDisplay = true;
+#ifdef Q_OS_FREEBSD
+    const QRect label = selectionLabel(fontMetrics()).second;
+    update(QRegion(m_xywhPreviousLabel) | label);
+    m_xywhPreviousLabel = label;
+#else
     update();
+#endif
     int timeout = m_config.showSelectionGeometryHideTime();
     if (timeout != 0) {
         m_xywhTimer.start(timeout);
@@ -657,6 +663,58 @@ void CaptureWidget::closeEvent(QCloseEvent* event)
     QWidget::closeEvent(event);
 }
 
+std::pair<QString, QRect> CaptureWidget::selectionLabel(const QFontMetrics& fm)
+{
+    const auto position = static_cast<GeneralConf::xywh_position>(
+      m_config.showSelectionGeometry());
+    const QRect& selection = m_selection->geometry().normalized();
+    const qreal scale = m_context.screenshot.devicePixelRatio();
+    QRect xybox;
+
+    QString xy =
+      QString("%1x%2+%3+%4")
+        .arg(QString::number(static_cast<int>(selection.width() * scale)),
+             QString::number(static_cast<int>(selection.height() * scale)),
+             QString::number(static_cast<int>(selection.left() * scale)),
+             QString::number(static_cast<int>(selection.top() * scale)));
+
+    xybox = fm.boundingRect(xy);
+    // the small numbers here are just margins so the text doesn't
+    // smack right up to the box; they aren't critical and the box
+    // size itself is tied to the font metrics
+    xybox.adjust(0, 0, 10, 12);
+    // in anticipation of making the position adjustable
+    int x0, y0;
+    // Move these to header
+
+    switch (position) {
+        case GeneralConf::xywh_top_left:
+            x0 = selection.left();
+            y0 = selection.top();
+            break;
+        case GeneralConf::xywh_bottom_left:
+            x0 = selection.left();
+            y0 = selection.bottom() - xybox.height();
+            break;
+        case GeneralConf::xywh_top_right:
+            x0 = selection.right() - xybox.width();
+            y0 = selection.top();
+            break;
+        case GeneralConf::xywh_bottom_right:
+            x0 = selection.right() - xybox.width();
+            y0 = selection.bottom() - xybox.height();
+            break;
+        case GeneralConf::xywh_center:
+        default:
+            x0 = selection.left() + (selection.width() - xybox.width()) / 2;
+            y0 =
+              selection.top() + (selection.height() - xybox.height()) / 2;
+    }
+
+    xybox.moveTo(x0, y0);
+    return { xy, xybox };
+}
+
 void CaptureWidget::paintEvent(QPaintEvent* paintEvent)
 {
     Q_UNUSED(paintEvent)
@@ -664,8 +722,6 @@ void CaptureWidget::paintEvent(QPaintEvent* paintEvent)
     if (!painter.isActive()) {
         return;
     }
-    GeneralConf::xywh_position position =
-      static_cast<GeneralConf::xywh_position>(m_config.showSelectionGeometry());
     /* QPainter::save and restore is somewhat costly so we try to guess
        if we need to do it here. What that means is that if you add
        anything to the paintEvent and want to save/restore you should
@@ -684,50 +740,8 @@ void CaptureWidget::paintEvent(QPaintEvent* paintEvent)
     }
     painter.drawPixmap(0, 0, m_context.screenshot);
     if (m_selection && m_xywhDisplay) {
-        const QRect& selection = m_selection->geometry().normalized();
-        const qreal scale = m_context.screenshot.devicePixelRatio();
-        QRect xybox;
-        QFontMetrics fm = painter.fontMetrics();
-
-        QString xy =
-          QString("%1x%2+%3+%4")
-            .arg(QString::number(static_cast<int>(selection.width() * scale)),
-                 QString::number(static_cast<int>(selection.height() * scale)),
-                 QString::number(static_cast<int>(selection.left() * scale)),
-                 QString::number(static_cast<int>(selection.top() * scale)));
-
-        xybox = fm.boundingRect(xy);
-        // the small numbers here are just margins so the text doesn't
-        // smack right up to the box; they aren't critical and the box
-        // size itself is tied to the font metrics
-        xybox.adjust(0, 0, 10, 12);
-        // in anticipation of making the position adjustable
-        int x0, y0;
-        // Move these to header
-
-        switch (position) {
-            case GeneralConf::xywh_top_left:
-                x0 = selection.left();
-                y0 = selection.top();
-                break;
-            case GeneralConf::xywh_bottom_left:
-                x0 = selection.left();
-                y0 = selection.bottom() - xybox.height();
-                break;
-            case GeneralConf::xywh_top_right:
-                x0 = selection.right() - xybox.width();
-                y0 = selection.top();
-                break;
-            case GeneralConf::xywh_bottom_right:
-                x0 = selection.right() - xybox.width();
-                y0 = selection.bottom() - xybox.height();
-                break;
-            case GeneralConf::xywh_center:
-            default:
-                x0 = selection.left() + (selection.width() - xybox.width()) / 2;
-                y0 =
-                  selection.top() + (selection.height() - xybox.height()) / 2;
-        }
+        const auto [xy, xybox] = selectionLabel(painter.fontMetrics());
+        const auto [x0, y0] = std::pair(xybox.x(), xybox.y());
 
         QColor uicolor = ConfigHandler().uiColor();
         uicolor.setAlpha(200);
@@ -790,6 +804,12 @@ void CaptureWidget::paintEvent(QPaintEvent* paintEvent)
                             "gui` again to apply it."),
                          &painter);
     }
+#ifdef Q_OS_FREEBSD
+    if (m_selection && m_selection->isVisible()) {
+        painter.setClipping(false);
+        m_selection->paintSelection(painter);
+    }
+#endif
 }
 
 void CaptureWidget::showColorPicker(const QPoint& pos)
@@ -1352,6 +1372,11 @@ void CaptureWidget::initSelection()
     m_selection = new SelectionWidget(m_uiColor, this);
     QRect initialSelection = m_context.request.initialSelection();
     connect(m_selection, &SelectionWidget::geometryChanged, this, [this]() {
+#ifdef Q_OS_FREEBSD
+        if (m_displayGrid) {
+            update();
+        }
+#endif
         QRect constrainedToCaptureArea =
           m_selection->geometry().intersected(rect());
         m_context.selection = extendedRect(constrainedToCaptureArea);
