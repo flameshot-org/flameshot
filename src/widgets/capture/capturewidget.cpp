@@ -206,7 +206,8 @@ CaptureWidget::CaptureWidget(const CaptureRequest& req,
 
     QVector<QRect> areas;
     if (m_context.fullscreen) {
-        // Always display on a single screen, normalized to (0, 0)
+        // The capture overlay covers one screen. Toolbar coordinates are local
+        // to that screen, including any inset reserved for system UI.
         QScreen* screenForAreas = selectedScreen;
         if (!screenForAreas) {
             screenForAreas = QGuiAppCurrentScreen().currentScreen();
@@ -214,9 +215,15 @@ CaptureWidget::CaptureWidget(const CaptureRequest& req,
         if (!screenForAreas) {
             screenForAreas = QGuiApplication::primaryScreen();
         }
-        QRect r = screenForAreas ? screenForAreas->geometry() : QRect();
-        r.moveTo(0, 0);
-        areas.append(r);
+        const QRect screenGeometry =
+          screenForAreas ? screenForAreas->geometry() : QRect();
+        QRect buttonArea = screenGeometry;
+#if defined(Q_OS_MACOS)
+        if (screenForAreas && !screenForAreas->availableGeometry().isEmpty()) {
+            buttonArea = screenForAreas->availableGeometry();
+        }
+#endif
+        areas.append(buttonArea.translated(-screenGeometry.topLeft()));
     } else {
         areas.append(rect());
     }
