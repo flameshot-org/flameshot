@@ -28,8 +28,9 @@ public:
     static void setVisibility(bool visible);
     static OverlayMessage* instance();
 
-    static void pushKeyMap(const QList<QPair<QString, QString>>& map);
-    static QString compileFromKeyMap(const QList<QPair<QString, QString>>& map);
+    static void pushKeyMap(const QList<std::pair<QString, QString>>& map);
+    static QString compileFromKeyMap(
+      const QList<std::pair<QString, QString>>& map);
 
 private:
     QStack<QString> m_messageStack;
