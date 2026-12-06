@@ -532,7 +532,7 @@ cmake -S . -B build -DENABLE_IMGUR=ON
 cmake --build build
 ```
 
-This builds Flameshot with Imgur uploading enabled. If you already have Flameshot installed, you'll need to build it again with this option to use the feature.
+This builds Flameshot with Imgur uploading enabled. If you previously installed Flameshot through a method other than building from source, uninstall the existing version before building and installing Flameshot with this option. This avoids having two versions of Flameshot installed on the same system.
 
 #### Installation/build dir
 For the translations to be loaded correctly, the build process needs to be aware of where you want
