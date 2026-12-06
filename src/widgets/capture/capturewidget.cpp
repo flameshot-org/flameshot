@@ -470,7 +470,7 @@ void CaptureWidget::showxywh()
 
 void CaptureWidget::initHelpMessage()
 {
-    QList<QPair<QString, QString>> keyMap;
+    QList<std::pair<QString, QString>> keyMap;
     keyMap << std::pair(tr("Mouse"), tr("Select screenshot area"));
     using CT = CaptureTool;
     for (auto toolType : { CT::TYPE_ACCEPT, CT::TYPE_SAVE, CT::TYPE_COPY }) {

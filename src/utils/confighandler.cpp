@@ -13,6 +13,7 @@
 #include <QFileSystemWatcher>
 #include <QKeySequence>
 #include <QMap>
+#include <QSet>
 #include <QSharedPointer>
 #include <QStandardPaths>
 #include <QVector>

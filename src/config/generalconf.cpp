@@ -880,9 +880,10 @@ void GeneralConf::initDrawCircleCounterOutline()
          "visible on any background"));
     m_scrollAreaLayout->addWidget(m_drawCircleCounterOutline);
 
-    connect(m_drawCircleCounterOutline, &QCheckBox::clicked, [](bool checked) {
-        ConfigHandler().setDrawCircleCounterOutline(checked);
-    });
+    connect(
+      m_drawCircleCounterOutline, &QCheckBox::clicked, this, [](bool checked) {
+          ConfigHandler().setDrawCircleCounterOutline(checked);
+      });
 }
 
 void GeneralConf::initInsecurePixelate()
