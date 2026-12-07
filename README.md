@@ -519,6 +519,21 @@ brew install cmake
 
 After installing all the dependencies, Flameshot can be built.
 
+#### Optional Imgur uploads
+
+Imgur uploading is disabled by default in Flameshot. If you want to use it, you can enable it when building Flameshot from source.
+
+To do this, add `-DENABLE_IMGUR=ON` to the CMake command.
+
+For example:
+
+```shell
+cmake -S . -B build -DENABLE_IMGUR=ON
+cmake --build build
+```
+
+This builds Flameshot with Imgur uploading enabled. If you previously installed Flameshot through a method other than building from source, uninstall the existing version before building and installing Flameshot with this option. This avoids having two versions of Flameshot installed on the same system.
+
 #### Installation/build dir
 For the translations to be loaded correctly, the build process needs to be aware of where you want
 to install Flameshot.
