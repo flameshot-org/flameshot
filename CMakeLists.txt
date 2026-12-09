@@ -184,6 +184,8 @@ if(WIN32)
     set(CPACK_CREATE_DESKTOP_LINKS ${PROJECT_NAME})
 
     # WIX (Windows .msi installer)
+    # Register the installer and its shortcuts for every user on the machine.
+    set(CPACK_WIX_INSTALL_SCOPE "perMachine")
     # 48x48 pixels
     set(CPACK_WIX_PRODUCT_ICON "${CMAKE_SOURCE_DIR}/data/img/app/flameshot.ico")
     # Supported languages can be found at http://wixtoolset.org/documentation/manual/v3/wixui/wixui_localization.html
