@@ -8,6 +8,7 @@
 #include "utils/pathinfo.h"
 
 #include <QIcon>
+#include <QObject>
 #include <QPainter>
 
 class CaptureTool : public QObject

@@ -432,7 +432,7 @@ bool Flameshot::resolveAnyConfigErrors()
         !confighandler.checkSemantics()) {
         auto* resolver = new ConfigResolver();
         QObject::connect(
-          resolver, &ConfigResolver::rejected, [resolver, &resolved]() {
+          resolver, &ConfigResolver::rejected, this, [resolver, &resolved]() {
               resolved = false;
               resolver->deleteLater();
               if (origin() == CLI) {
@@ -440,7 +440,7 @@ bool Flameshot::resolveAnyConfigErrors()
               }
           });
         QObject::connect(
-          resolver, &ConfigResolver::accepted, [resolver, &resolved]() {
+          resolver, &ConfigResolver::accepted, this, [resolver, &resolved]() {
               resolved = true;
               resolver->close();
               resolver->deleteLater();
@@ -802,7 +802,7 @@ void Flameshot::exportCapture(const QPixmap& capture,
         return;
     }
 
-    if (tasks & CR::PRINT_GEOMETRY) {
+    if ((tasks & CR::PRINT_GEOMETRY) && !(tasks & CR::PRINT_RAW)) {
         QTextStream(stdout)
           << selection.width() << "x" << selection.height() << "+"
           << selection.x() << "+" << selection.y() << "\n";
