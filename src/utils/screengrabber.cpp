@@ -87,8 +87,10 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
 
     QEventLoop loop;
 
-    const auto onPortalResponse = [&res, &loop, this](uint status,
-                                                      const QVariantMap& map) {
+    uint responseStatus = 0;
+    const auto onPortalResponse = [&res, &loop, &responseStatus, this](
+                                    uint status, const QVariantMap& map) {
+        responseStatus = status;
         if (status == 0) {
             // Parse this as URI to handle unicode properly
             QUrl uri(map.value("uri").toString());
@@ -172,6 +174,12 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
     }
 
     if (res.isNull()) {
+        if (responseStatus != 0) {
+            errorDetail =
+              tr("The screenshot request was rejected by the portal "
+                 "(response %1)")
+                .arg(responseStatus);
+        }
         return PortalStatus::Failed;
     }
 
@@ -207,12 +215,26 @@ QPixmap ScreenGrabber::unixScreenshot(bool& ok)
     const PortalStatus status = freeDesktopPortal(screenshot, portalError);
     ok = status == PortalStatus::Success;
 
-    if (status == PortalStatus::Unavailable && !m_info.waylandDetected()) {
-        // The portal cannot take screenshots here, which is common on X11
-        // window managers such as i3 or XMonad, so take the native X11
-        // grab instead.
-        AbstractLogger::info(AbstractLogger::Stderr | AbstractLogger::LogFile)
-          << tr("Screenshot portal unavailable, using direct X11 capture");
+    if (!ok && !m_info.waylandDetected()) {
+        // The portal cannot take screenshots here (unavailable, rejected by
+        // the backend, or denied by a stored permission), which is common on
+        // X11 window managers such as i3 or XMonad. On X11 the portal is not
+        // a security boundary, so take the native X11 grab instead of
+        // failing the capture.
+        if (status == PortalStatus::Unavailable) {
+            AbstractLogger::info(AbstractLogger::Stderr |
+                                 AbstractLogger::LogFile)
+              << tr("Screenshot portal unavailable, using direct X11 capture");
+        } else {
+            AbstractLogger::info(AbstractLogger::Stderr |
+                                 AbstractLogger::LogFile)
+              << tr("Screenshot portal failed, using direct X11 capture");
+        }
+        if (!portalError.isEmpty()) {
+            AbstractLogger::info(AbstractLogger::Stderr |
+                                 AbstractLogger::LogFile)
+              << portalError;
+        }
         screenshot = x11LegacyScreenshot();
         ok = !screenshot.isNull();
     }
