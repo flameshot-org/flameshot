@@ -563,6 +563,19 @@ GifRecordingBorder::GifRecordingBorder(const QRect& region, QWidget* parent)
     setAttribute(Qt::WA_TransparentForMouseEvents);
     setAttribute(Qt::WA_ShowWithoutActivating);
     setGeometry(region.adjusted(-margin, -margin, margin, margin));
+
+#if !defined(FLAMESHOT_HAVE_X11)
+    // QXcbWindow applies Qt::WindowTransparentForInput only when the window
+    // flags change, not when the native window is created. Without an explicit
+    // input shape this window, which covers the whole recorded region, would
+    // swallow the clicks meant for the applications below, so force the input
+    // shape once by toggling the flag.
+    if (QGuiApplication::platformName() == QLatin1String("xcb")) {
+        winId();
+        setWindowFlag(Qt::WindowTransparentForInput, false);
+        setWindowFlag(Qt::WindowTransparentForInput, true);
+    }
+#endif
 }
 
 void GifRecordingBorder::showEvent(QShowEvent* event)
