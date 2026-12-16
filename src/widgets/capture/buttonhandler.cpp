@@ -76,8 +76,31 @@ void ButtonHandler::updatePosition(const QRect& selection)
     }
     // Copy of the selection area for internal modifications
     m_selection = intersectWithAreas(selection);
+    const QRect* area =
+      m_screenRegions.size() == 1 && !m_screenRegions.first().isEmpty()
+        ? &m_screenRegions.first()
+        : nullptr;
+    if (m_selection.isEmpty() && area) {
+        // A selection can lie entirely in the area reserved for the Dock.
+        // Start placing buttons from the nearest point in the usable area.
+        const QPoint center = selection.center();
+        m_selection =
+          QRect(QPoint(qBound(area->left(), center.x(), area->right()),
+                       qBound(area->top(), center.y(), area->bottom())),
+                QSize(1, 1));
+    }
     updateBlockedSides();
     ensureSelectionMinimumSize();
+    if (area && area->width() >= m_selection.width() &&
+        area->height() >= m_selection.height()) {
+        m_selection.moveLeft(qBound(area->left(),
+                                    m_selection.left(),
+                                    area->right() - m_selection.width() + 1));
+        m_selection.moveTop(qBound(area->top(),
+                                   m_selection.top(),
+                                   area->bottom() - m_selection.height() + 1));
+        updateBlockedSides();
+    }
     // Indicates the actual button to be moved
     int elemIndicator = 0;
 
@@ -337,9 +360,23 @@ void ButtonHandler::ensureSelectionMinimumSize()
 void ButtonHandler::moveButtonsToPoints(const QVector<QPoint>& points,
                                         int& index)
 {
+    QRect allowedOrigins;
+    if (m_screenRegions.size() == 1) {
+        // Centering on an odd-sized selection can round a button's position
+        // past the screen edge. Keep its entire rectangle in the usable area.
+        allowedOrigins = m_screenRegions.first().adjusted(
+          0, 0, 1 - m_buttonBaseSize, 1 - m_buttonBaseSize);
+    }
     for (const QPoint& p : points) {
         auto* button = m_vectorButtons[index];
-        button->move(p);
+        QPoint position = p;
+        if (allowedOrigins.isValid()) {
+            position.setX(
+              qBound(allowedOrigins.left(), p.x(), allowedOrigins.right()));
+            position.setY(
+              qBound(allowedOrigins.top(), p.y(), allowedOrigins.bottom()));
+        }
+        button->move(position);
         ++index;
     }
 }
