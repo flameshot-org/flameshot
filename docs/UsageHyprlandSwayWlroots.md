@@ -113,6 +113,10 @@ Q) Flameshot takes one screenshot, then won't take anymore!
 
 A) There is a bug in xdg-desktop-portal-wlr and Flameshot causing calls with the same token to fail. If you see a sdbus vtable error in the xdpw logs, either used the [patched version](https://github.com/nullobsi/xdg-desktop-portal-wlr/tree/improve-screenshot) or update Flameshot to the latest master.
 
+Q) Flameshot opens, but keyboard shortcuts stop responding until I switch focus or workspaces!
+
+A) Aggressive autotiling rules can interfere with focus detection in Sway. If you use rules such as `for_window [tiling] split` or a separate autotiling daemon, temporarily disable them and test Flameshot again. If that restores keyboard shortcuts, adjust your autotiling configuration so it does not tile or refocus the Flameshot window while the capture overlay is active.
+
 # River wlroots support
 
 Like mentioned above, Flameshot now works on wlroots based Wayland compositors, however, there is a weird problem with river and that is when setting `XDG_CURRENT_DESKTOP=river`, Flameshot won't work. The fix is you need to trick Flameshot that you are on `sway`. Hence, you need to run river like so:
