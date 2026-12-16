@@ -10,6 +10,7 @@
 #if defined(Q_OS_MACOS)
 #include <QWindow>
 #include <objc/message.h>
+#include <unistd.h>
 
 namespace {
 
@@ -33,6 +34,43 @@ void setActivationPolicyRegular()
 void setActivationPolicyAccessory()
 {
     setActivationPolicy(NSApplicationActivationPolicyAccessory);
+}
+
+pid_t frontmostApplicationPid()
+{
+    auto send = reinterpret_cast<id (*)(id, SEL)>(objc_msgSend);
+    auto sendPid = reinterpret_cast<pid_t (*)(id, SEL)>(objc_msgSend);
+    id workspace = send(reinterpret_cast<id>(objc_getClass("NSWorkspace")),
+                        sel_registerName("sharedWorkspace"));
+    id app = send(workspace, sel_registerName("frontmostApplication"));
+    return app != nullptr ? sendPid(app, sel_registerName("processIdentifier"))
+                          : 0;
+}
+
+// Cooperative activation (macOS 14+): the active app yields to the target
+// before activating it, otherwise the system may refuse the request.
+void activateApplication(pid_t pid)
+{
+    auto send = reinterpret_cast<id (*)(id, SEL)>(objc_msgSend);
+    auto sendId = reinterpret_cast<id (*)(id, SEL, id)>(objc_msgSend);
+    auto appWithPid = reinterpret_cast<id (*)(id, SEL, pid_t)>(objc_msgSend);
+    auto respondsTo = reinterpret_cast<BOOL (*)(id, SEL, SEL)>(objc_msgSend);
+    auto activate =
+      reinterpret_cast<BOOL (*)(id, SEL, unsigned long)>(objc_msgSend);
+    id app =
+      appWithPid(reinterpret_cast<id>(objc_getClass("NSRunningApplication")),
+                 sel_registerName("runningApplicationWithProcessIdentifier:"),
+                 pid);
+    if (app == nullptr) {
+        return;
+    }
+    id nsApp = send(reinterpret_cast<id>(objc_getClass("NSApplication")),
+                    sel_registerName("sharedApplication"));
+    SEL yield = sel_registerName("yieldActivationToApplication:");
+    if (respondsTo(nsApp, sel_registerName("respondsToSelector:"), yield)) {
+        sendId(nsApp, yield, app);
+    }
+    activate(app, sel_registerName("activateWithOptions:"), 0);
 }
 
 constexpr const char* visibleInDockProperty = "_visibleInDock";
@@ -139,6 +177,10 @@ Flameshot* Flameshot::instance()
 
 CaptureWidget* Flameshot::gui(const CaptureRequest& req)
 {
+#if defined(Q_OS_MACOS)
+    pid_t frontmostPid = frontmostApplicationPid();
+#endif
+
     if (!resolveAnyConfigErrors()) {
         return nullptr;
     }
@@ -156,6 +198,7 @@ CaptureWidget* Flameshot::gui(const CaptureRequest& req)
     // to switch back to the Flameshot Desktop manually. It is not obvious and a
     // large number of users are confused and report a bug.
     if (m_captureWindow != nullptr) {
+        disconnect(m_captureWindow, &QObject::destroyed, this, nullptr);
         m_captureWindow->close();
         delete m_captureWindow;
         m_captureWindow = nullptr;
@@ -182,7 +225,22 @@ CaptureWidget* Flameshot::gui(const CaptureRequest& req)
             return nullptr;
         }
 
+#if defined(Q_OS_MACOS)
+        if (frontmostPid != 0 && frontmostPid != getpid()) {
+            m_appToRestore = frontmostPid;
+        }
+#endif
+
         m_captureWindow = new CaptureWidget(request);
+
+#if defined(Q_OS_MACOS)
+        connect(m_captureWindow, &QObject::destroyed, this, [this]() {
+            if (m_appToRestore != 0) {
+                activateApplication(m_appToRestore);
+                m_appToRestore = 0;
+            }
+        });
+#endif
 
 #ifdef Q_OS_WIN
         m_captureWindow->show();
