@@ -203,6 +203,21 @@ target_link_libraries(
 )
 endif()
 
+# The GIF recording overlay needs an explicit X11 input shape so its windows
+# stay click-through: Qt 6.4 only applies Qt::WindowTransparentForInput when
+# the window flags change, not when the native window is created.
+if (UNIX AND NOT APPLE)
+  find_package(X11)
+  if (X11_FOUND AND X11_Xext_FOUND)
+    target_compile_definitions(flameshot PRIVATE FLAMESHOT_HAVE_X11)
+    target_include_directories(flameshot PRIVATE
+      ${X11_INCLUDE_DIR} ${X11_Xext_INCLUDE_PATH})
+    target_link_libraries(flameshot ${X11_LIBRARIES} ${X11_Xext_LIB})
+  else()
+    message(STATUS "X11 shape support not found, using the Qt input fallback")
+  endif()
+endif()
+
 if (USE_KDSINGLEAPPLICATION)
   message(STATUS "KDSingleApplication is used!")
   add_compile_definitions(USE_KDSINGLEAPPLICATION=1)
