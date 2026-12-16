@@ -21,6 +21,63 @@
 #include <QTimer>
 #include <QWidget>
 #include <algorithm>
+#include <utility>
+
+#if defined(Q_OS_MACOS)
+#include <CoreGraphics/CoreGraphics.h>
+#include <QColorSpace>
+
+namespace {
+
+QColorSpace displayColorSpace(const QScreen* screen)
+{
+    const QPoint center = screen->geometry().center();
+    CGDirectDisplayID display;
+    uint32_t count = 0;
+    if (CGGetDisplaysWithPoint(
+          CGPointMake(center.x(), center.y()), 1, &display, &count) !=
+          kCGErrorSuccess ||
+        count == 0) {
+        return {};
+    }
+
+    CGColorSpaceRef colorSpace = CGDisplayCopyColorSpace(display);
+    if (!colorSpace) {
+        return {};
+    }
+    CFDataRef profile = CGColorSpaceCopyICCData(colorSpace);
+    CGColorSpaceRelease(colorSpace);
+    if (!profile) {
+        return {};
+    }
+
+    const QColorSpace result = QColorSpace::fromIccProfile(
+      QByteArray(reinterpret_cast<const char*>(CFDataGetBytePtr(profile)),
+                 CFDataGetLength(profile)));
+    CFRelease(profile);
+    return result;
+}
+
+QPixmap grabMacScreen(QScreen* screen)
+{
+    QPixmap pixmap = screen->grabWindow(0);
+    if (pixmap.isNull()) {
+        return pixmap;
+    }
+
+    // Qt's Cocoa grabber labels the display's pixels as sRGB without
+    // converting them. Restore their original color space for export.
+    const QColorSpace colorSpace = displayColorSpace(screen);
+    if (colorSpace.isValid()) {
+        QImage image = pixmap.toImage();
+        image.setColorSpace(colorSpace);
+        pixmap = QPixmap::fromImage(std::move(image));
+    }
+    return pixmap;
+}
+
+} // namespace
+#endif
 
 #ifdef FLAMESHOT_DEBUG_CAPTURE
 #include <QDebug>
@@ -322,11 +379,7 @@ QPixmap ScreenGrabber::grabEntireDesktop(bool& ok, int preSelectedMonitor)
         ok = false;
         return QPixmap();
     }
-    const QRect geom = currentScreen->geometry();
-    screenshot = currentScreen->grabWindow(
-      wid, geom.x(), geom.y(), geom.width(), geom.height());
-    screenshot.setDevicePixelRatio(currentScreen->devicePixelRatio());
-    return screenshot;
+    return grabScreen(currentScreen, ok);
 
 #elif defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
     screenshot = unixScreenshot(ok);
@@ -355,28 +408,38 @@ QPixmap ScreenGrabber::grabFullDesktop(bool& ok)
     QPixmap screenshot;
 
 #if defined(Q_OS_MACOS)
-    // On macOS, composite all screens into a single pixmap.
     const QList<QScreen*> screens = QGuiApplication::screens();
-    QRect totalGeom;
-    for (QScreen* s : screens) {
-        totalGeom = totalGeom.united(s->geometry());
+    if (screens.size() == 1) {
+        return grabScreen(screens.first(), ok);
     }
+    QRect totalGeom;
     qreal maxDpr = 1.0;
     for (QScreen* s : screens) {
+        totalGeom = totalGeom.united(s->geometry());
         maxDpr = qMax(maxDpr, s->devicePixelRatio());
     }
-    screenshot = QPixmap(qRound(totalGeom.width() * maxDpr),
-                         qRound(totalGeom.height() * maxDpr));
-    screenshot.setDevicePixelRatio(maxDpr);
-    screenshot.fill(Qt::black);
-    QPainter painter(&screenshot);
+    QImage composite(qRound(totalGeom.width() * maxDpr),
+                     qRound(totalGeom.height() * maxDpr),
+                     QImage::Format_RGB32);
+    const QColorSpace colorSpace(QColorSpace::DisplayP3);
+    composite.setColorSpace(colorSpace);
+    composite.setDevicePixelRatio(maxDpr);
+    composite.fill(Qt::black);
+    QPainter painter(&composite);
     for (QScreen* s : screens) {
-        QRect geom = s->geometry();
-        QPixmap p = s->grabWindow(0);
-        QPoint offset = geom.topLeft() - totalGeom.topLeft();
-        painter.drawPixmap(offset, p);
+        QImage image = grabMacScreen(s).toImage();
+        if (image.isNull()) {
+            continue;
+        }
+        if (!image.colorSpace().isValid()) {
+            image.setColorSpace(QColorSpace::SRgb);
+        }
+        image.convertToColorSpace(colorSpace);
+        const QPoint offset = s->geometry().topLeft() - totalGeom.topLeft();
+        painter.drawImage(offset, image);
     }
     painter.end();
+    screenshot = QPixmap::fromImage(std::move(composite));
 #elif defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
     screenshot = unixScreenshot(ok);
 #elif defined(Q_OS_WIN)
@@ -398,19 +461,23 @@ QRect ScreenGrabber::screenGeometry(QScreen* screen)
 
 QPixmap ScreenGrabber::grabScreen(QScreen* screen, bool& ok)
 {
-    QPixmap p;
-    QRect geometry = screenGeometry(screen);
-#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+#if defined(Q_OS_MACOS)
+    QPixmap capture = grabMacScreen(screen);
+    ok = !capture.isNull();
+    if (!ok) {
+        AbstractLogger::error() << tr("Unable to capture screen");
+    }
+    return capture;
+#elif defined(Q_OS_UNIX)
     const QList<QScreen*> screens = QGuiApplication::screens();
     int screenIndex = screens.indexOf(screen);
-
-    p = grabEntireDesktop(ok, screenIndex);
+    return grabEntireDesktop(ok, screenIndex);
 #else
+    const QRect geometry = screenGeometry(screen);
     ok = true;
     return screen->grabWindow(
       0, geometry.x(), geometry.y(), geometry.width(), geometry.height());
 #endif
-    return p;
 }
 
 QRect ScreenGrabber::desktopGeometry()
