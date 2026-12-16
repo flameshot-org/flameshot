@@ -10,6 +10,7 @@
 #include <QEventLoop>
 #include <QGuiApplication>
 #include <QHBoxLayout>
+#include <QImage>
 #include <QImageReader>
 #include <QKeyEvent>
 #include <QLabel>
@@ -21,6 +22,7 @@
 #include <QTimer>
 #include <QWidget>
 #include <algorithm>
+#include <utility>
 
 #ifdef FLAMESHOT_DEBUG_CAPTURE
 #include <QDebug>
@@ -189,6 +191,20 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
 #endif
 }
 
+#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+static QPixmap withSquarePixels(const QPixmap& screenshot)
+{
+    // Mixed monitor orientations can give a capture different X and Y
+    // densities. Document renderers then stretch the screenshot on import.
+    QImage image = screenshot.toImage();
+    if (image.dotsPerMeterX() == image.dotsPerMeterY()) {
+        return screenshot;
+    }
+    image.setDotsPerMeterY(image.dotsPerMeterX());
+    return QPixmap::fromImage(std::move(image));
+}
+#endif
+
 QPixmap ScreenGrabber::unixScreenshot(bool& ok)
 {
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
@@ -200,7 +216,7 @@ QPixmap ScreenGrabber::unixScreenshot(bool& ok)
         if (!ok) {
             AbstractLogger::error() << tr("Unable to capture screen");
         }
-        return screenshot;
+        return withSquarePixels(screenshot);
     }
 
     QString portalError;
@@ -224,7 +240,7 @@ QPixmap ScreenGrabber::unixScreenshot(bool& ok)
         AbstractLogger::error() << tr("Unable to capture screen");
     }
 
-    return screenshot;
+    return withSquarePixels(screenshot);
 #else
     ok = false;
     return QPixmap();
