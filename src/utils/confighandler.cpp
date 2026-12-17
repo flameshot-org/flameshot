@@ -13,6 +13,7 @@
 #include <QFileSystemWatcher>
 #include <QKeySequence>
 #include <QMap>
+#include <QSet>
 #include <QSharedPointer>
 #include <QStandardPaths>
 #include <QVector>
@@ -235,7 +236,8 @@ ConfigHandler::ConfigHandler()
         ensureFileWatched();
         QObject::connect(m_configWatcher.data(),
                          &QFileSystemWatcher::fileChanged,
-                         [](const QString& fileName) {
+                         this,
+                         [this](const QString& fileName) {
                              emit getInstance()->fileChanged();
 
                              if (QFile(fileName).exists()) {
