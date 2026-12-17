@@ -28,7 +28,7 @@ QString optionsToString(const QList<CommandOption>& options,
 {
     int size = 0; // track the largest size
     QStringList dashedOptionList;
-    // save the dashed options and its size in order to print the description
+    // save the dashed options and their sizes in order to print the description
     // of every option at the same horizontal character position.
     for (auto const& option : options) {
         QStringList dashedOptions = option.dashedNames();
@@ -191,7 +191,7 @@ bool CommandLineParser::parse(const QStringList& args)
     bool ok = true;
     Node* actualNode = &m_parseTree;
     auto it = ++args.cbegin();
-    // check  version option
+    // check version option
     QStringList dashedVersion = versionOption.dashedNames();
     if (m_withVersion && args.length() > 1 &&
         dashedVersion.contains(args.at(1))) {
@@ -204,7 +204,7 @@ bool CommandLineParser::parse(const QStringList& args)
         }
         return ok;
     }
-    // check  help option
+    // check help option
     ok = processIfOptionIsHelp(args, it, actualNode);
     // process the other args
     for (; it != args.cend() && ok; ++it) {
@@ -331,7 +331,7 @@ void CommandLineParser::printHelp(QStringList args, const Node* node)
                   .arg(args.join(QStringLiteral(" ")), argName, argText);
 
     // short section about default behavior
-    helpText += QObject::tr("Per default runs Flameshot in the background and "
+    helpText += QObject::tr("By default, Flameshot runs in the background and "
                             "adds a tray icon for configuration.");
     helpText += "\n\n";
 

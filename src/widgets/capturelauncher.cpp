@@ -208,7 +208,7 @@ void CaptureLauncher::disconnectCaptureSlots() const
     // for some strange reasons MacOS sends multiple "captureTaken" signals
     // (random number, usually from 1 up to 20).
     // So now it enables signal on "Capture new screenshot" button and disables
-    // on first success of fail.
+    // on first success or fail.
     disconnect(Flameshot::instance(),
                &Flameshot::captureTaken,
                this,

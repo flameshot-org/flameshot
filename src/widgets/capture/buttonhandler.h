@@ -61,10 +61,10 @@ private:
     bool m_buttonsAreInside;
     bool m_blockedRight;
     bool m_blockedLeft;
-    bool m_blockedBotton;
+    bool m_blockedBottom;
     bool m_blockedTop;
     bool m_oneHorizontalBlocked;
-    bool m_horizontalyBlocked;
+    bool m_horizontallyBlocked;
     bool m_allSidesBlocked;
 
     // aux methods

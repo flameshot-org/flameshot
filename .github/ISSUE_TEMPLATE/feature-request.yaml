@@ -6,9 +6,9 @@ body:
   attributes:
     value: |
       1. Please write in English, this is the language all maintainers can speak and write.
-      2. Please only use this form to submit feature request and **not** bugs or questions.
+      2. Please only use this form to submit feature requests and **not** bugs or questions.
       3. Please take a moment to check that your feature hasn't already been suggested.
-      4. One picture worth a thousand words. If you think you can convey the message better by a drawing or pictrure, consider adding one.
+      4. A picture is worth a thousand words. If you think you can convey the message better by a drawing or picture, consider adding one.
 - type: textarea
   id: description
   attributes:
