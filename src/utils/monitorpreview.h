@@ -5,7 +5,6 @@
 
 #include <QWidget>
 
-class QScreen;
 class QPixmap;
 class QLabel;
 class QEnterEvent;
@@ -15,7 +14,7 @@ class MonitorPreview : public QWidget
     Q_OBJECT
 public:
     MonitorPreview(int monitorIndex,
-                   QScreen* screen,
+                   const QString& screenName,
                    const QPixmap& thumbnail,
                    QWidget* parent = nullptr);
 

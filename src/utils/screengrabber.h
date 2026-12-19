@@ -31,6 +31,9 @@ public:
     QRect screenGeometry(QScreen* screen);
     QPixmap grabScreen(QScreen* screenNumber, bool& ok);
     PortalStatus freeDesktopPortal(QPixmap& res, QString& errorDetail);
+    // Sentinel monitor index meaning "capture all monitors at once" instead
+    // of cropping the screenshot down to a single screen.
+    static constexpr int ALL_MONITORS = -2;
     QRect desktopGeometry();
     QRect logicalDesktopGeometry();
     int getSelectedMonitor() const { return m_selectedMonitor; }

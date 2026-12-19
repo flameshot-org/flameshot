@@ -223,6 +223,10 @@ void Flameshot::screen(CaptureRequest req, const int screenNumber)
             QScreen* selectedScreen = grabber.getSelectedScreen();
             if (selectedScreen) {
                 geometry = ScreenGrabber().screenGeometry(selectedScreen);
+            } else if (grabber.getSelectedMonitor() ==
+                       ScreenGrabber::ALL_MONITORS) {
+                // "All monitors": the capture is the whole desktop image
+                geometry = QRect(QPoint(0, 0), p.size() / p.devicePixelRatio());
             } else {
                 ok = false;
             }
