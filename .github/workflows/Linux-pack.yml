@@ -390,7 +390,7 @@ jobs:
           rm -rf ${APPIMAGE_DST_PATH}/usr/include
           rm -rf ${APPIMAGE_DST_PATH}/usr/lib
 
-          export EXTRA_PLATFORM_PLUGINS="libqwayland-generic.so"
+          export EXTRA_PLATFORM_PLUGINS="libqwayland.so"
           export EXTRA_QT_MODULES="waylandcompositor"
           export QMAKE=/usr/lib/qt6/bin/qmake
           ${PWD}/linuxdeploy-x86_64.AppImage --appdir ${APPIMAGE_DST_PATH} --plugin qt --output appimage
