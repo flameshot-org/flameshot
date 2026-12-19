@@ -291,6 +291,11 @@ QPixmap ScreenGrabber::selectMonitorAndCrop(const QPixmap& fullScreenshot,
     m_highlightedMonitorPreview = -1;
     m_monitorSelectionActive = false;
 
+    if (m_selectedMonitor == ALL_MONITORS) {
+        // User chose to capture every monitor: keep the full desktop image.
+        return fullScreenshot;
+    }
+
     if (m_selectedMonitor >= 0) {
         return cropToMonitor(fullScreenshot, m_selectedMonitor);
     } else {
@@ -472,6 +477,22 @@ QWidget* ScreenGrabber::createMonitorPreviews(const QPixmap& fullScreenshot)
     containerLayout->setSpacing(20);
     containerLayout->setContentsMargins(20, 20, 20, 20);
 
+    // "All monitors" option: the whole desktop (every monitor) in one image.
+    // Shown first in the selection UI.
+    {
+        QPixmap allThumbnail = fullScreenshot.scaled(
+          400, 250, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        allThumbnail.setDevicePixelRatio(1.0);
+        MonitorPreview* allPreview = new MonitorPreview(
+          ALL_MONITORS, tr("All monitors"), allThumbnail, monitorPreviews);
+        connect(allPreview,
+                &MonitorPreview::monitorSelected,
+                this,
+                [this](int index) { selectMonitor(index); });
+        m_monitorPreviews.append(allPreview);
+        containerLayout->addWidget(allPreview);
+    }
+
     // Build list of screen indices sorted by X position (left to right)
     QList<int> sortedIndices;
     for (int i = 0; i < screens.size(); ++i) {
@@ -491,7 +512,7 @@ QWidget* ScreenGrabber::createMonitorPreviews(const QPixmap& fullScreenshot)
         thumbnail.setDevicePixelRatio(1.0);
 
         MonitorPreview* preview =
-          new MonitorPreview(i, screen, thumbnail, monitorPreviews);
+          new MonitorPreview(i, screen->name(), thumbnail, monitorPreviews);
 
         connect(preview,
                 &MonitorPreview::monitorSelected,

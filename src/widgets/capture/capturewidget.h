@@ -233,4 +233,11 @@ private:
     int m_gridSize{ 10 };
 
     bool m_clipboardWorkaroundDone{ false };
+
+    // "All monitors" was picked in the monitor selector: export the whole
+    // desktop image as-is instead of opening the editor. A fullscreen window
+    // cannot span several outputs on Wayland, so there is no editor to show.
+    bool m_exportAllMonitors{ false };
+    bool m_allMonitorsCloseQueued{ false };
+    void exportAllMonitors();
 };

@@ -130,6 +130,8 @@ CaptureWidget::CaptureWidget(const CaptureRequest& req,
         m_context.origScreenshot = m_context.screenshot;
 
         selectedScreen = grabber.getSelectedScreen();
+        m_exportAllMonitors =
+          ok && grabber.getSelectedMonitor() == ScreenGrabber::ALL_MONITORS;
 
 #if defined(Q_OS_WIN)
 #if !defined(FLAMESHOT_DEBUG_CAPTURE)
@@ -299,6 +301,47 @@ CaptureWidget::CaptureWidget(const CaptureRequest& req,
     initQuitPrompt();
 
     updateCursor();
+
+    if (m_exportAllMonitors) {
+        exportAllMonitors();
+    }
+}
+
+void CaptureWidget::exportAllMonitors()
+{
+    using CR = CaptureRequest;
+    // Without an explicit output (plain `flameshot gui`) do what the Copy
+    // button does: copy to the clipboard, and also save when "Save image
+    // after copy" is enabled.
+    const CR::ExportTask outputs =
+      CR::COPY | CR::SAVE | CR::PRINT_RAW | CR::PIN | CR::UPLOAD;
+    if ((m_context.request.tasks() & outputs) == CR::NO_TASK) {
+        m_context.request.addTask(CR::COPY);
+    }
+    m_captureDone = true;
+
+    // closeEvent() puts the image on the clipboard. Wayland compositors
+    // (GNOME at least) ignore a clipboard offer from a window without
+    // keyboard focus, so close only once gui() has shown this window and it
+    // has been activated. Close anyway after a timeout so a refused
+    // activation cannot leave the window up.
+    auto closeOnce = [this]() {
+        if (m_allMonitorsCloseQueued) {
+            return;
+        }
+        m_allMonitorsCloseQueued = true;
+        // Let the activation (keyboard enter) finish before closing
+        QTimer::singleShot(0, this, [this]() { close(); });
+    };
+    connect(qApp,
+            &QGuiApplication::focusWindowChanged,
+            this,
+            [this, closeOnce](QWindow* focusWindow) {
+                if (focusWindow != nullptr && focusWindow == windowHandle()) {
+                    closeOnce();
+                }
+            });
+    QTimer::singleShot(1500, this, closeOnce);
 }
 
 CaptureWidget::~CaptureWidget()
@@ -314,7 +357,14 @@ CaptureWidget::~CaptureWidget()
         }
     }
 #endif
-    if (m_captureDone) {
+    if (m_captureDone && m_exportAllMonitors) {
+        // The whole desktop, not a selection: leave the saved last region
+        // alone.
+        const qreal dpr = m_context.screenshot.devicePixelRatio();
+        QRect geometry(QPoint(0, 0), m_context.screenshot.size() / dpr);
+        Flameshot::instance()->exportCapture(
+          pixmap(), geometry, m_context.request);
+    } else if (m_captureDone) {
         auto lastRegion = m_selection->geometry();
         const qreal scale = m_context.screenshot.devicePixelRatio();
         lastRegion.setTop(lastRegion.top() * scale);
@@ -496,6 +546,10 @@ void CaptureWidget::initHelpMessage()
 
 QPixmap CaptureWidget::pixmap()
 {
+    if (m_exportAllMonitors) {
+        // Ignore any (e.g. last-region) selection: export every monitor
+        return m_context.screenshot;
+    }
     return m_context.selectedScreenshotArea();
 }
 

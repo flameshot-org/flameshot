@@ -11,7 +11,7 @@
 #include <QVBoxLayout>
 
 MonitorPreview::MonitorPreview(int monitorIndex,
-                               QScreen* screen,
+                               const QString& screenName,
                                const QPixmap& thumbnail,
                                QWidget* parent)
   : QWidget(parent)
@@ -31,7 +31,9 @@ MonitorPreview::MonitorPreview(int monitorIndex,
     m_imageLabel->setPixmap(thumbnail);
     m_imageLabel->setScaledContents(false);
 
-    if (m_monitorIndex < 9) {
+    // The "all monitors" preview (negative index) has no number key; real
+    // monitors only get a key badge when the index maps to keys 1..9.
+    if (m_monitorIndex >= 0 && m_monitorIndex < 9) {
         m_keyLabel =
           new QLabel(QString::number(m_monitorIndex + 1), m_imageLabel);
         m_keyLabel->setAlignment(Qt::AlignCenter);
@@ -41,13 +43,18 @@ MonitorPreview::MonitorPreview(int monitorIndex,
         m_keyLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
     }
 
-    const QString labelText =
-      m_monitorIndex < 9 ? tr("Monitor %1: %2\nClick or press %1 to select")
-                             .arg(m_monitorIndex + 1)
-                             .arg(screen->name())
-                         : tr("Monitor %1: %2\nClick to select")
-                             .arg(m_monitorIndex + 1)
-                             .arg(screen->name());
+    QString labelText;
+    if (m_monitorIndex < 0) {
+        labelText = tr("All monitors\nClick to select");
+    } else if (m_monitorIndex < 9) {
+        labelText = tr("Monitor %1: %2\nClick or press %1 to select")
+                      .arg(m_monitorIndex + 1)
+                      .arg(screenName);
+    } else {
+        labelText = tr("Monitor %1: %2\nClick to select")
+                      .arg(m_monitorIndex + 1)
+                      .arg(screenName);
+    }
     m_textLabel = new QLabel(labelText, this);
     m_textLabel->setAlignment(Qt::AlignCenter);
 
