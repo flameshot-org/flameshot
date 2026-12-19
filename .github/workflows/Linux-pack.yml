@@ -305,9 +305,9 @@ jobs:
       matrix:
         config:
           - {
-              name: ubuntu-24.04,
+              name: ubuntu-26.04,
               os: ubuntu,
-              symbol: noble,
+              symbol: resolute,
               arch: amd64,
               image_repo: quay.io/flameshot-org/ci-building
             }
@@ -360,7 +360,7 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get -y -qq update
-          sudo apt-get -y --no-install-recommends install fuse cmake extra-cmake-modules build-essential qt6-base-dev qt6-tools-dev qt6-tools-dev-tools libqt6svg6-dev qt6-l10n-tools qt6-wayland libgl-dev appstream hicolor-icon-theme openssl ca-certificates jq
+          sudo apt-get -y --no-install-recommends install fuse cmake extra-cmake-modules build-essential qt6-base-dev qt6-tools-dev qt6-tools-dev-tools libqt6svg6-dev qt6-l10n-tools qt6-wayland libkf6guiaddons-dev libgl-dev appstream hicolor-icon-theme openssl ca-certificates jq
 
       - name: Download linuxdeploy
         run: |
@@ -385,7 +385,7 @@ jobs:
           mkdir -p ${APPIMAGE_DST_PATH}
 
           cd $GITHUB_WORKSPACE
-          cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr -DUSE_LAUNCHER_ABSOLUTE_PATH:BOOL=OFF
+          cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX=/usr -DUSE_LAUNCHER_ABSOLUTE_PATH:BOOL=OFF -DUSE_WAYLAND_CLIPBOARD=ON
           make -j$(nproc) DESTDIR=${APPIMAGE_DST_PATH} install
           rm -rf ${APPIMAGE_DST_PATH}/usr/include
           rm -rf ${APPIMAGE_DST_PATH}/usr/lib
