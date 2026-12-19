@@ -305,9 +305,9 @@ jobs:
       matrix:
         config:
           - {
-              name: ubuntu-24.04,
+              name: ubuntu-26.04,
               os: ubuntu,
-              symbol: noble,
+              symbol: resolute,
               arch: amd64,
               image_repo: quay.io/flameshot-org/ci-building
             }
