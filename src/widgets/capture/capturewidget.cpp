@@ -15,6 +15,9 @@
 #include "core/flameshot.h"
 #include "core/qguiappcurrentscreen.h"
 #include "tools/copy/copytool.h"
+#ifdef ENABLE_PRINTING
+#include "tools/print/printtool.h"
+#endif
 #include "utils/abstractlogger.h"
 #include "utils/screengrabber.h"
 #include "utils/screenshotsaver.h"
@@ -344,6 +347,9 @@ void CaptureWidget::initButtons()
         for (auto* buttonList : { &allButtonTypes, &visibleButtonTypes }) {
             buttonList->removeOne(CaptureTool::TYPE_SAVE);
             buttonList->removeOne(CaptureTool::TYPE_COPY);
+#ifdef ENABLE_PRINTING
+            buttonList->removeOne(CaptureTool::TYPE_PRINT);
+#endif
 #ifdef ENABLE_IMGUR
             buttonList->removeOne(CaptureTool::TYPE_IMAGEUPLOADER);
 #endif
@@ -1467,6 +1473,14 @@ void CaptureWidget::handleToolSignal(CaptureTool::Request r)
                 drawToolsData(false);
             }
             break;
+#ifdef ENABLE_PRINTING
+        case CaptureTool::REQ_PRINT:
+            if (PrintTool::print(pixmap(), this)) {
+                m_captureDone = true;
+                close();
+            }
+            break;
+#endif
         case CaptureTool::REQ_ADD_CHILD_WIDGET:
             if (!m_activeTool) {
                 break;

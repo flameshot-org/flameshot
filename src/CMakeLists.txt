@@ -19,6 +19,10 @@ find_package(
 )
 endif()
 
+if (ENABLE_PRINTING)
+    find_package(Qt${QT_VERSION_MAJOR} CONFIG REQUIRED PrintSupport)
+endif()
+
 if (USE_WAYLAND_CLIPBOARD)
     find_package(KF6GuiAddons)
 endif()
@@ -215,6 +219,11 @@ if (USE_KDSINGLEAPPLICATION)
           flameshot
           KDAB::kdsingleapplication
   )
+endif()
+
+if (ENABLE_PRINTING)
+  target_compile_definitions(flameshot PRIVATE ENABLE_PRINTING=1)
+  target_link_libraries(flameshot Qt${QT_VERSION_MAJOR}::PrintSupport)
 endif()
 
 if (USE_WAYLAND_CLIPBOARD)
