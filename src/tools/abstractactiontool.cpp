@@ -40,27 +40,3 @@ void AbstractActionTool::paintMousePreview(QPainter& painter,
     Q_UNUSED(context)
 }
 
-void AbstractActionTool::drawEnd(const QPoint& p)
-{
-    Q_UNUSED(p)
-}
-
-void AbstractActionTool::drawMove(const QPoint& p)
-{
-    Q_UNUSED(p)
-}
-
-void AbstractActionTool::drawStart(const CaptureContext& context)
-{
-    Q_UNUSED(context)
-}
-
-void AbstractActionTool::onColorChanged(const QColor& c)
-{
-    Q_UNUSED(c)
-}
-
-void AbstractActionTool::onSizeChanged(int size)
-{
-    Q_UNUSED(size)
-}

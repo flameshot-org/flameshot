@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "capturetool.h"
+#include "abstractdrawingtool.h"
 
-class AbstractPathTool : public CaptureTool
+class AbstractPathTool : public AbstractDrawingTool
 {
     Q_OBJECT
 public:
@@ -33,7 +33,6 @@ protected:
 
     // class members
     QRect m_pathArea;
-    QColor m_color;
     QVector<QPoint> m_points;
     // use m_padding to extend the area of the backup
     int m_padding;

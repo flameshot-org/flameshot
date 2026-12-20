@@ -30,9 +30,7 @@ enum DIAG_UNIT
 }
 
 AbstractTwoPointTool::AbstractTwoPointTool(QObject* parent)
-  : CaptureTool(parent)
-  , m_thickness(1)
-  , m_padding(0)
+  : AbstractDrawingTool(parent)
 {}
 
 void AbstractTwoPointTool::copyParams(const AbstractTwoPointTool* from,
@@ -126,7 +124,6 @@ void AbstractTwoPointTool::paintMousePreview(QPainter& painter,
 
 void AbstractTwoPointTool::drawStart(const CaptureContext& context)
 {
-    onColorChanged(context.color);
     m_points.first = context.mousePos;
     m_points.second = context.mousePos;
     onSizeChanged(context.toolSize);
