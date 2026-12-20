@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "printtool.h"
+#include "utils/filenamehandler.h"
 
 #include <QImage>
 #include <QMessageBox>
@@ -69,6 +70,7 @@ bool PrintTool::print(const QPixmap& capture, QWidget* parent)
           parent, tr("Print Error"), tr("Unable to print the screenshot."));
     };
 
+    printer.setDocName(FileNameHandler().parsedPattern());
     printer.setFullPage(false);
     QPainter painter;
     if (!printer.isValid() || !painter.begin(&printer)) {
