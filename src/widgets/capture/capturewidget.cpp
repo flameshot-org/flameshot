@@ -14,8 +14,8 @@
 #include "config/generalconf.h"
 #include "core/flameshot.h"
 #include "core/qguiappcurrentscreen.h"
-#include "tools/copy/copytool.h"
 #include "tools/abstracttwopointtool.h"
+#include "tools/copy/copytool.h"
 #include "utils/abstractlogger.h"
 #include "utils/screengrabber.h"
 #include "utils/screenshotsaver.h"
@@ -328,7 +328,7 @@ CaptureWidget::~CaptureWidget()
         Flameshot::instance()->exportCapture(
           pixmap(), geometry, m_context.request);
     } else {
-        emit Flameshot::instance()->captureFailed();
+        emit Flameshot::instance() -> captureFailed();
     }
 }
 
@@ -821,7 +821,8 @@ bool CaptureWidget::startDrawObjectTool(const QPoint& pos)
             return false;
         }
         m_activeTool = m_activeButton->tool()->copy(this);
-        AbstractDrawingTool* drawingTool = qobject_cast<AbstractDrawingTool*>(m_activeTool);
+        AbstractDrawingTool* drawingTool =
+          qobject_cast<AbstractDrawingTool*>(m_activeTool);
         connect(this,
                 &CaptureWidget::colorChanged,
                 drawingTool,
@@ -1003,13 +1004,14 @@ void CaptureWidget::mouseMoveEvent(QMouseEvent* e)
             drawToolsData();
         }
     } else if (m_activeTool) {
-        AbstractDrawingTool* drawingTool = qobject_cast<AbstractDrawingTool*>(m_activeTool);
+        AbstractDrawingTool* drawingTool =
+          qobject_cast<AbstractDrawingTool*>(m_activeTool);
         // drawing with a tool
         if (m_adjustmentButtonPressed) {
             drawingTool->drawMoveWithAdjustment(e->pos());
         } else {
             drawingTool->drawMove(m_displayGrid ? snapToGrid(e->pos())
-                                                 : e->pos());
+                                                : e->pos());
         }
         // update drawing object
         updateTool(m_activeTool);
@@ -1043,7 +1045,8 @@ void CaptureWidget::mouseReleaseEvent(QMouseEvent* e)
             m_panel->show();
         }
     } else if (m_mouseIsClicked) {
-        AbstractDrawingTool* drawingTool = qobject_cast<AbstractDrawingTool*>(m_activeTool);
+        AbstractDrawingTool* drawingTool =
+          qobject_cast<AbstractDrawingTool*>(m_activeTool);
         if (drawingTool) {
             // end draw/edit
             drawingTool->drawEnd(m_context.mousePos);
@@ -1426,9 +1429,9 @@ void CaptureWidget::setState(CaptureToolButton* b)
             if (m_activeButton) {
                 m_activeButton->setColor(m_uiColor);
             }
-            AbstractDrawingTool* drawingTool = qobject_cast<AbstractDrawingTool*>(b->tool());
-            if(drawingTool)
-            {
+            AbstractDrawingTool* drawingTool =
+              qobject_cast<AbstractDrawingTool*>(b->tool());
+            if (drawingTool) {
                 QColor color = drawingTool->color();
                 m_sidePanel->onColorChanged(color);
             }
@@ -1548,7 +1551,7 @@ void CaptureWidget::onToolSizeChanged(int t)
     if (tool && tool->showMousePreview()) {
         setCursor(Qt::BlankCursor);
         auto drawingTool = qobject_cast<AbstractDrawingTool*>(tool);
-        if(drawingTool)
+        if (drawingTool)
             drawingTool->onSizeChanged(t);
     }
 
@@ -1581,8 +1584,9 @@ void CaptureWidget::setDrawColor(const QColor& c)
         ConfigHandler().setDrawColor(m_context.color);
         emit colorChanged(c);
         // Update mouse preview
-        AbstractDrawingTool* activeDrawingTool = qobject_cast<AbstractDrawingTool*>(activeButtonTool());
-        if(activeDrawingTool)
+        AbstractDrawingTool* activeDrawingTool =
+          qobject_cast<AbstractDrawingTool*>(activeButtonTool());
+        if (activeDrawingTool)
             activeDrawingTool->onColorChanged(c);
         updateTool(activeDrawingTool);
 
@@ -1590,8 +1594,9 @@ void CaptureWidget::setDrawColor(const QColor& c)
         auto toolItem = activeToolObject();
         if (toolItem) {
             // Change color
-            AbstractDrawingTool* drawingTool = qobject_cast<AbstractDrawingTool*>(toolItem.data());
-            if(drawingTool)
+            AbstractDrawingTool* drawingTool =
+              qobject_cast<AbstractDrawingTool*>(toolItem.data());
+            if (drawingTool)
                 drawingTool->onColorChanged(c);
             drawToolsData();
         }
@@ -1847,9 +1852,9 @@ void CaptureWidget::pushToolToStack()
 {
     // append current tool to the new state
     if (m_activeTool && m_activeButton) {
-        AbstractDrawingTool* drawingTool = qobject_cast<AbstractDrawingTool*>(m_activeTool);
-        if(drawingTool)
-        {
+        AbstractDrawingTool* drawingTool =
+          qobject_cast<AbstractDrawingTool*>(m_activeTool);
+        if (drawingTool) {
             disconnect(this,
                        &CaptureWidget::colorChanged,
                        drawingTool,
