@@ -39,4 +39,3 @@ void AbstractActionTool::paintMousePreview(QPainter& painter,
     Q_UNUSED(painter)
     Q_UNUSED(context)
 }
-
