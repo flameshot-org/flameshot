@@ -325,6 +325,9 @@ int main(int argc, char* argv[])
     CommandOption acceptOnSelectOption(
       { "s", "accept-on-select" },
       QObject::tr("Accept capture as soon as a selection is made"));
+    CommandOption captureCursorOption(
+      "capture-cursor",
+      QObject::tr("Capture the mouse pointer in the screenshot"));
     CommandOption trayOption({ "t", "trayicon" },
                              QObject::tr("Enable or disable the trayicon"),
                              QStringLiteral("bool"));
@@ -443,7 +446,8 @@ int main(int argc, char* argv[])
                         rawImageOption,
                         selectionOption,
                         pinOption,
-                        acceptOnSelectOption },
+                        acceptOnSelectOption,
+                        captureCursorOption },
                       guiArgument);
     parser.AddOptions({ screenNumberOption,
                         editOption,
@@ -452,10 +456,15 @@ int main(int argc, char* argv[])
                         delayOption,
                         regionOption,
                         rawImageOption,
+                        captureCursorOption,
                         pinOption },
                       screenArgument);
     parser.AddOptions(
-      { pathOption, clipboardOption, delayOption, rawImageOption },
+      { pathOption,
+        clipboardOption,
+        delayOption,
+        rawImageOption,
+        captureCursorOption },
       fullArgument);
     parser.AddOptions({ autostartOption,
                         notificationOption,
@@ -511,6 +520,9 @@ int main(int argc, char* argv[])
         bool pin = parser.isSet(pinOption);
         bool acceptOnSelect = parser.isSet(acceptOnSelectOption);
         CaptureRequest req(CaptureRequest::GRAPHICAL_MODE, delay, path);
+        if (parser.isSet(captureCursorOption)) {
+            req.setCaptureCursor(true);
+        }
         if (!region.isEmpty()) {
             auto selectionRegion = Region().value(region).toRect();
             req.setInitialSelection(selectionRegion);
@@ -555,6 +567,9 @@ int main(int argc, char* argv[])
         bool raw = parser.isSet(rawImageOption);
 
         CaptureRequest req(CaptureRequest::FULLSCREEN_MODE, delay);
+        if (parser.isSet(captureCursorOption)) {
+            req.setCaptureCursor(true);
+        }
         if (clipboard) {
             req.addTask(CaptureRequest::COPY);
         }
@@ -596,6 +611,9 @@ int main(int argc, char* argv[])
             if (screenNumber >= 0) {
                 req.setSelectedMonitor(screenNumber);
             }
+        }
+        if (parser.isSet(captureCursorOption)) {
+            req.setCaptureCursor(true);
         }
 
         if (!region.isEmpty()) {

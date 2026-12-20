@@ -20,6 +20,7 @@ class ScreenGrabber : public QObject
     Q_OBJECT
 public:
     explicit ScreenGrabber(QObject* parent = nullptr);
+    void setCaptureCursor(bool enabled);
     enum class PortalStatus
     {
         Success,
@@ -53,6 +54,7 @@ private:
     QPixmap windowsScreenshot(int wid);
     QPixmap x11LegacyScreenshot();
     QPixmap unixScreenshot(bool& ok);
+    void drawCursor(QPixmap& pixmap, const QRect& logicalArea) const;
 
     DesktopInfo m_info;
     QPixmap Screenshot;
@@ -61,5 +63,6 @@ private:
     QList<MonitorPreview*> m_monitorPreviews;
     QEventLoop* m_monitorSelectionLoop;
     bool m_userCancelled;
+    bool m_captureCursor;
     static bool m_monitorSelectionActive;
 };

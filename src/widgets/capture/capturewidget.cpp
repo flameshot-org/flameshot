@@ -107,6 +107,9 @@ CaptureWidget::CaptureWidget(const CaptureRequest& req,
     initContext(fullScreen, req);
 
     ScreenGrabber grabber;
+    grabber.setCaptureCursor(req.hasCaptureCursor()
+                               ? req.captureCursor()
+                               : ConfigHandler().captureCursor());
     QScreen* selectedScreen = nullptr;
 
 #if (defined(Q_OS_WIN) || defined(Q_OS_MACOS))
