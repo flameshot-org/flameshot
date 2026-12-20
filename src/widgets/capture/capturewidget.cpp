@@ -1431,7 +1431,7 @@ void CaptureWidget::setState(CaptureToolButton* b)
             }
             AbstractDrawingTool* drawingTool =
               qobject_cast<AbstractDrawingTool*>(b->tool());
-            if(drawingTool) {
+            if (drawingTool) {
                 QColor color = drawingTool->color();
                 m_sidePanel->onColorChanged(color);
             }
@@ -1854,8 +1854,7 @@ void CaptureWidget::pushToolToStack()
     if (m_activeTool && m_activeButton) {
         AbstractDrawingTool* drawingTool =
           qobject_cast<AbstractDrawingTool*>(m_activeTool);
-        if (drawingTool)
-        {
+        if (drawingTool) {
             disconnect(this,
                        &CaptureWidget::colorChanged,
                        drawingTool,

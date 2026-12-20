@@ -24,7 +24,7 @@ public slots:
     // Called when the size the tool size is changed by the user.
     virtual void onSizeChanged(int size) = 0;
 
-protected :
+protected:
     QColor m_color;
     int m_thickness;
     int m_padding;
