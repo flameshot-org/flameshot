@@ -1,5 +1,5 @@
-#ifndef ABSTRACTDRAWINGTOOL_H
-#define ABSTRACTDRAWINGTOOL_H
+#pragma once
+
 #include "capturetool.h"
 
 class AbstractDrawingTool : public CaptureTool
@@ -13,7 +13,7 @@ public slots:
     // On mouse release.
     virtual void drawEnd(const QPoint& p) = 0;
     // Mouse pressed and moving, called once a pixel.
-    virtual void  drawMove(const QPoint& p) = 0;
+    virtual void drawMove(const QPoint& p) = 0;
     // Called when drawMove is needed with an adjustment;
     // should be overridden in case an adjustment is applicable.
     virtual void drawMoveWithAdjustment(const QPoint& p) { drawMove(p); }
@@ -23,10 +23,9 @@ public slots:
     virtual void onColorChanged(const QColor& c) = 0;
     // Called when the size the tool size is changed by the user.
     virtual void onSizeChanged(int size) = 0;
+
 protected :
     QColor m_color;
     int m_thickness;
     int m_padding;
 };
-
-#endif // ABSTRACTDRAWINGTOOL_H
