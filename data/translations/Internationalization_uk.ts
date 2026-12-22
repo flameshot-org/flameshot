@@ -1230,7 +1230,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="425"/>
         <source>Automatically close daemon (background process) when it is not needed</source>
-        <translation>Автоматично закривати демон (фоновий процес), коли він не потрібен</translation>
+        <translation>Автоматично закривати фоновий процес, коли він не потрібен</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="436"/>
@@ -1240,7 +1240,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="437"/>
         <source>Launch Flameshot daemon (background process) when computer is booted</source>
-        <translation>Запускати демон Flameshot (фоновий процес) під час завантаження комп’ютера</translation>
+        <translation>Запускати Flameshot у фоні під час завантаження комп’ютера</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="462"/>
@@ -2010,12 +2010,12 @@ Click to select</source>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="298"/>
         <source>Rotate Right</source>
-        <translation>Повернути праворуч</translation>
+        <translation>Обернути праворуч</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="303"/>
         <source>Rotate Left</source>
-        <translation>Повернути ліворуч</translation>
+        <translation>Обернути ліворуч</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="308"/>
@@ -2025,7 +2025,7 @@ Click to select</source>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="315"/>
         <source>Decrease Opacity</source>
-        <translation>Зменшити непрозорість</translation>
+        <translation>Знизити непрозорість</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="322"/>
