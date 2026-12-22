@@ -52,6 +52,9 @@ public:
         TYPE_INVERT = 22,
         TYPE_ACCEPT = 23,
         TYPE_CANCEL = 24,
+#ifdef ENABLE_PRINTING
+        TYPE_PRINT = 25,
+#endif
     };
     Q_ENUM(Type);
 
@@ -81,7 +84,11 @@ public:
         // decrease tool size for all tools
         REQ_DECREASE_TOOL_SIZE,
         // Commit the active tool.
-        REQ_COMMIT_CURRENT_TOOL
+        REQ_COMMIT_CURRENT_TOOL,
+#ifdef ENABLE_PRINTING
+        // Print the annotated selection without closing on cancellation.
+        REQ_PRINT,
+#endif
     };
 
     explicit CaptureTool(QObject* parent = nullptr)
