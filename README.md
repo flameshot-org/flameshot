@@ -57,6 +57,7 @@
 
 - [Features](#features)
 - [Usage](#usage)
+  - [Screenshot file formats](#screenshot-file-formats)
   - [Usage on Windows](#usage-on-windows)
   - [Usage on Hyprland / Sway / wlroots](#usage-on-hyprland--sway--wlroots)
   - [Usage on minimal X11 window managers](#usage-on-minimal-x11-window-managers)
@@ -155,6 +156,21 @@ In case of doubt choose the first or the second command as shortcut in your favo
 A systray icon will be in your system's panel while Flameshot is running.
 Do a right click on the tray icon and you'll see some menu items to open the configuration window and the information window.
 Check out the About window to see all available shortcuts in the graphical capture mode.
+
+### Screenshot file formats
+
+Open **Configuration → General → Preferred save file extension** to see which formats Flameshot can write. The list depends on the image writers available to the Qt installation that Flameshot uses.
+
+For a native Debian 13 installation, run `flameshot --version` and look for `Compiled with Qt`. Install the package for your Qt version and desired format with `apt`.
+
+| Qt version | WebP | AVIF |
+| --- | --- | --- |
+| Qt 5 | `qt5-image-formats-plugins` | `kimageformat-plugins` |
+| Qt 6 | `qt6-image-formats-plugins` | `kimageformat6-plugins` |
+
+For example, to enable WebP with Qt 6, run `sudo apt install qt6-image-formats-plugins`. Quit Flameshot from the tray, restart it and check the list again. AVIF also requires an available AVIF encoder.
+
+For bundled builds such as Flatpak, AppImage, Windows and macOS packages, check which plugins the package includes. Installing a plugin on the host may have no effect on the bundled Qt.
 
 ### Usage on Windows
 
