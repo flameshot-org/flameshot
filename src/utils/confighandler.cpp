@@ -233,9 +233,10 @@ ConfigHandler::ConfigHandler()
         ensureFileWatched();
         QObject::connect(m_configWatcher.data(),
                          &QFileSystemWatcher::fileChanged,
-                         [](const QString& fileName) {
-                             emit getInstance() -> fileChanged();
-
+                         this,
+                         [this](const QString& fileName) {
+                             emit getInstance()->fileChanged();
+                             
                              if (QFile(fileName).exists()) {
                                  m_configWatcher->addPath(fileName);
                              }
