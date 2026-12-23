@@ -118,7 +118,7 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
                                                       const QVariantMap& map) {
         if (status == 0) {
             // Parse this as URI to handle unicode properly
-            QUrl uri = map.value("uri").toString();
+            QUrl uri(map.value("uri").toString());
             QString uriString = uri.toLocalFile();
             res = QPixmap(uriString);
             QFile imgFile(uriString);
@@ -128,8 +128,11 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
     };
 
     // prevent racy situations and listen before calling screenshot
-    QMetaObject::Connection conn = QObject::connect(
-      request, &org::freedesktop::portal::Request::Response, onPortalResponse);
+    QMetaObject::Connection conn =
+      QObject::connect(request,
+                       &org::freedesktop::portal::Request::Response,
+                       this,
+                       onPortalResponse);
 
     bool timedOut = false;
     QTimer timeout;

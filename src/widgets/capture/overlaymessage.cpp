@@ -99,7 +99,7 @@ OverlayMessage* OverlayMessage::instance()
     return m_instance;
 }
 
-void OverlayMessage::pushKeyMap(const QList<QPair<QString, QString>>& map)
+void OverlayMessage::pushKeyMap(const QList<std::pair<QString, QString>>& map)
 {
     push(compileFromKeyMap(map));
 }
@@ -109,7 +109,7 @@ void OverlayMessage::pushKeyMap(const QList<QPair<QString, QString>>& map)
  * @param map List of (shortcut, description) pairs
  */
 QString OverlayMessage::compileFromKeyMap(
-  const QList<QPair<QString, QString>>& map)
+  const QList<std::pair<QString, QString>>& map)
 {
     QString str = QStringLiteral("<table>");
     for (const auto& pair : map) {

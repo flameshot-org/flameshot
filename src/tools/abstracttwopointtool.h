@@ -26,7 +26,7 @@ public:
     void drawObjectSelection(QPainter& painter) override;
     int size() const override { return m_thickness; };
     const QColor& color() { return m_color; };
-    const QPair<QPoint, QPoint> points() const { return m_points; };
+    const std::pair<QPoint, QPoint> points() const { return m_points; };
     void paintMousePreview(QPainter& painter,
                            const CaptureContext& context) override;
 
@@ -50,7 +50,7 @@ private:
     int m_thickness;
     int m_padding;
     QColor m_color;
-    QPair<QPoint, QPoint> m_points;
+    std::pair<QPoint, QPoint> m_points;
 
 protected:
     // use m_padding to extend the area of the backup
