@@ -77,6 +77,7 @@ GeneralConf::GeneralConf(QWidget* parent)
 
     initShowMagnifier();
     initSquareMagnifier();
+    initShowCursorGuideLines();
     initJpegQuality();
     initReverseArrow();
     initDrawCircleCounterOutline();
@@ -112,6 +113,7 @@ void GeneralConf::_updateComponents(bool allowEmptySavePath)
     m_allowMultipleGuiInstances->setChecked(config.allowMultipleGuiInstances());
     m_showMagnifier->setChecked(config.showMagnifier());
     m_squareMagnifier->setChecked(config.squareMagnifier());
+    m_showCursorGuideLines->setChecked(config.showCursorGuideLines());
     m_saveLastRegion->setChecked(config.saveLastRegion());
     m_reverseArrow->setChecked(config.reverseArrow());
     m_drawCircleCounterOutline->setChecked(config.drawCircleCounterOutline());
@@ -782,6 +784,19 @@ void GeneralConf::initSquareMagnifier()
     connect(m_squareMagnifier, &QCheckBox::clicked, this, [](bool checked) {
         ConfigHandler().setSquareMagnifier(checked);
     });
+}
+
+void GeneralConf::initShowCursorGuideLines()
+{
+    m_showCursorGuideLines = new QCheckBox(tr("Show cursor guide lines"), this);
+    m_showCursorGuideLines->setToolTip(
+      tr("Draw a horizontal and a vertical line through the cursor while "
+         "selecting the screenshot area"));
+    m_scrollAreaLayout->addWidget(m_showCursorGuideLines);
+    connect(
+      m_showCursorGuideLines, &QCheckBox::clicked, this, [](bool checked) {
+          ConfigHandler().setShowCursorGuideLines(checked);
+      });
 }
 
 void GeneralConf::initShowSelectionGeometry()
