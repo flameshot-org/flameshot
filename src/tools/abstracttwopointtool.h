@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "capturetool.h"
+#include "abstractdrawingtool.h"
 
-class AbstractTwoPointTool : public CaptureTool
+class AbstractTwoPointTool : public AbstractDrawingTool
 {
     Q_OBJECT
 public:
@@ -20,11 +20,9 @@ public:
     void move(const QPoint& pos) override;
     const QPoint* pos() override;
     int size() const override { return m_thickness; };
-    const QColor& color() { return m_color; };
     const std::pair<QPoint, QPoint> points() const { return m_points; };
     void paintMousePreview(QPainter& painter,
                            const CaptureContext& context) override;
-
 public slots:
     void drawEnd(const QPoint& p) override;
     void drawMove(const QPoint& p) override;
@@ -41,10 +39,6 @@ protected:
     void setPadding(int padding) { m_padding = padding; };
 
 private:
-    // class members
-    int m_thickness;
-    int m_padding;
-    QColor m_color;
     std::pair<QPoint, QPoint> m_points;
 
 protected:

@@ -6,9 +6,7 @@
 #include <cmath>
 
 AbstractPathTool::AbstractPathTool(QObject* parent)
-  : CaptureTool(parent)
-  , m_thickness(1)
-  , m_padding(0)
+  : AbstractDrawingTool(parent)
 {}
 
 void AbstractPathTool::copyParams(const AbstractPathTool* from,
