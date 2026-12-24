@@ -10,6 +10,7 @@ find_package(
         LinguistTools
 )
 
+# this is a test Demo !!!
 if (UNIX)
 find_package(
         Qt${QT_VERSION_MAJOR}
