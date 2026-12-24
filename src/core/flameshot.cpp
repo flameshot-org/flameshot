@@ -245,9 +245,14 @@ void Flameshot::screen(CaptureRequest req, const int screenNumber)
         if (region.isNull()) {
             region = geometry;
         } else {
-            QRect screenGeom = geometry;
-            screenGeom.moveTopLeft({ 0, 0 });
-            region = region.intersected(screenGeom);
+            // The region and QPixmap::copy use pixels, while the screen
+            // geometry is in device-independent coordinates.
+            region = region.intersected(p.rect());
+            if (region.isEmpty()) {
+                // Passing a null rectangle to copy() copies the whole pixmap.
+                emit captureFailed();
+                return;
+            }
             p = p.copy(region);
         }
         if (req.tasks() & CaptureRequest::PIN) {
