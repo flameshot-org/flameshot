@@ -64,7 +64,7 @@ ColorPickerEditor::ColorPickerEditor(QWidget* parent)
 
     m_updatePresetButton = new QPushButton(tr("Update"), this);
     m_updatePresetButton->setToolTip(
-      tr("Press button to update the selected preset"));
+      tr("Press the button to update the selected preset"));
     connect(m_updatePresetButton,
             &QPushButton::pressed,
             this,
@@ -73,7 +73,7 @@ ColorPickerEditor::ColorPickerEditor(QWidget* parent)
 
     m_deletePresetButton = new QPushButton(tr("Delete"), this);
     m_deletePresetButton->setToolTip(
-      tr("Press button to delete the selected preset"));
+      tr("Press the button to delete the selected preset"));
     connect(m_deletePresetButton,
             &QPushButton::pressed,
             this,
@@ -93,7 +93,7 @@ ColorPickerEditor::ColorPickerEditor(QWidget* parent)
     m_colorInput = new QLineEdit(this);
     m_colorInput->setText(m_color.name(QColor::HexRgb));
     m_colorInput->setToolTip(
-      tr("Enter color manually or select it using the color-wheel"));
+      tr("Enter color manually or select it using the color wheel"));
     connect(m_colorWheel,
             &color_widgets::ColorWheel::colorSelected,
             this,
@@ -104,7 +104,7 @@ ColorPickerEditor::ColorPickerEditor(QWidget* parent)
     m_vLocalLayout2->addWidget(m_colorInput);
 
     m_addPresetButton = new QPushButton(tr("Add"), this);
-    m_addPresetButton->setToolTip(tr("Press button to add preset"));
+    m_addPresetButton->setToolTip(tr("Press the button to add preset"));
     connect(m_addPresetButton,
             &QPushButton::pressed,
             this,

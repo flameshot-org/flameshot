@@ -130,7 +130,7 @@ void ShortcutsWidget::populateInfoTable()
 void ShortcutsWidget::onShortcutCellClicked(int row, int col)
 {
     if (col == 1) {
-        // Ignore non-changable shortcuts
+        // Ignore non-changeable shortcuts
         if (Qt::ItemIsEnabled !=
             (Qt::ItemIsEnabled & m_table->item(row, col)->flags())) {
             return;
@@ -266,8 +266,8 @@ void ShortcutsWidget::checkPrintScreenForcesSnipping()
         QMessageBox msgBox;
         msgBox.setWindowTitle("Flameshot");
         msgBox.setIcon(QMessageBox::Question);
-        msgBox.setText(tr("It seems, that Windows forces to open its screenshot"
-                          " tool when the 'Print Screen' key is pressed. Would "
+        msgBox.setText(tr("It seems that Windows forces its screenshot tool to"
+                          " open when the 'Print Screen' key is pressed. Would "
                           "you like to disable this so that Flameshot can use "
                           "the 'Print Screen' key?") +
                        "\n\n" +

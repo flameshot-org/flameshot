@@ -19,7 +19,7 @@ Vcs-Git: https://github.com/flameshot-org/flameshot.git
 
 Package: flameshot
 Architecture: any
-# Ubuntu noble expanded shlibs are suffixed with t64 for Qt dependencies, later versions of Ubuntu reverted back without suffix so make it future proof
+# Ubuntu noble expanded shlibs are suffixed with t64 for Qt dependencies, later versions of Ubuntu reverted back without suffix so make it future-proof
 # ${shlibs:Depends},
 Depends:
  ${misc:Depends},
@@ -42,7 +42,7 @@ Suggests:
  openssl,
  qt6-image-formats-plugins,
 Description: Powerful yet simple-to-use screenshot software
- Flameshot is a powerful yet simple-to-use screenshot software.
+ Flameshot is a powerful yet simple-to-use screenshot tool.
  Notable features include customizable appearance, in-app screenshot editing,
  D-Bus interface, experimental GNOME/KDE Wayland support, integration with
- Imgur and support for both GUI and CLI interface.
+ Imgur and support for both GUI and CLI interfaces.

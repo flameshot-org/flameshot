@@ -145,7 +145,7 @@ QString ShowSaveFileDialog(const QString& title, const QString& directory)
     // Build string list of supported image formats
     QStringList mimeTypeList;
     for (const auto& mimeType : QImageWriter::supportedMimeTypes()) {
-        // image/heif has several aliases and they cause glitch in save dialog
+        // image/heif has several aliases and they cause a glitch in save dialog
         // It is necessary to keep the image/heif (otherwise HEIF plug-in from
         // kimageformats will not work) but the aliases could be filtered out.
         if (mimeType != "image/heic" && mimeType != "image/heic-sequence" &&

@@ -18,7 +18,7 @@ History::History()
     m_historyPath = cachepath + "/flameshot/history/";
 #endif
 
-    // Check if directory for history exists and create if doesn't
+    // Check if directory for history exists and create it if it doesn't
     QDir dir = QDir(m_historyPath);
     if (!dir.exists()) {
         dir.mkpath(".");
