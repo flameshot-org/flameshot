@@ -248,7 +248,11 @@ void Flameshot::screen(CaptureRequest req, const int screenNumber)
             QRect screenGeom = geometry;
             screenGeom.moveTopLeft({ 0, 0 });
             region = region.intersected(screenGeom);
+#if defined(Q_OS_MACOS)
+            p = cropScreenshot(p, region);
+#else
             p = p.copy(region);
+#endif
         }
         if (req.tasks() & CaptureRequest::PIN) {
             // change geometry for pin task
