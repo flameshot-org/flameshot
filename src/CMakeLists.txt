@@ -82,14 +82,20 @@ if(FLAMESHOT_ICON)
 endif()
 
 if (WIN32)
-    add_executable(flameshot-cli)
-    target_sources(
-        flameshot-cli
-        PRIVATE
-        windows-cli.cpp)
-    set_target_properties(flameshot-cli PROPERTIES OUTPUT_NAME "flameshot-cli")
-    target_link_options(flameshot-cli PRIVATE /SUBSYSTEM:CONSOLE)
-    set_property(TARGET flameshot PROPERTY WIN32_EXECUTABLE true)
+    # add_executable(flameshot-cli)
+    # target_sources(
+    #     flameshot-cli
+    #     PRIVATE
+    #     windows-cli.cpp)
+    # set_target_properties(flameshot-cli PROPERTIES OUTPUT_NAME "flameshot-cli")
+
+    # if(MSVC)
+    #     target_link_options(flameshot-cli PRIVATE /SUBSYSTEM:CONSOLE)
+    # else()
+    #     target_link_options(flameshot-cli PRIVATE -mconsole)
+    # endif()
+
+    #set_property(TARGET flameshot PROPERTY WIN32_EXECUTABLE true)
     # Getting error D8016 - /utf-8 automatically set by current cmake/msvc ?
     #if (MSVC)
     #    target_compile_options(flameshot PRIVATE /source-charset:utf-8)
@@ -170,7 +176,7 @@ target_sources(
         flameshot
         PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/../data/graphics.qrc
-        ${CMAKE_CURRENT_SOURCE_DIR}/../data/flameshot.rc # windows binary icon resource file
+        #${CMAKE_CURRENT_SOURCE_DIR}/../data/flameshot.rc # windows binary icon resource file
         ${QM_FILES}
         main.cpp)
 
@@ -191,6 +197,7 @@ target_link_libraries(
         flameshot
         project_warnings
         project_options
+        Qt${QT_VERSION_MAJOR}::Core
         Qt${QT_VERSION_MAJOR}::Svg
         Qt${QT_VERSION_MAJOR}::Network
         Qt${QT_VERSION_MAJOR}::Widgets
@@ -337,8 +344,8 @@ install(TARGETS flameshot
         BUNDLE DESTINATION ${CMAKE_INSTALL_BINDIR}
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 if (WIN32)
-    install(TARGETS flameshot-cli
-            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    # install(TARGETS flameshot-cli
+    #         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 endif ()
 
 if (UNIX)
@@ -396,7 +403,7 @@ if (UNIX)
 endif ()
 
 # windeployqt
-if (WIN32)
+if (FALSE)
     # Add CMAKE_PREFIX_PATH to search paths
     foreach(prefix ${CMAKE_PREFIX_PATH})
         list(APPEND WINDEPLOYQT_SEARCH_PATHS "${prefix}/bin")
