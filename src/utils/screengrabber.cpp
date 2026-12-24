@@ -38,6 +38,28 @@
 
 bool ScreenGrabber::m_monitorSelectionActive = false;
 
+namespace {
+
+// Return the screen rectangle in the coordinate space used to lay out the
+// desktop screenshot.
+// On Wayland QScreen::geometry() already uses logical coordinates for both
+// origin and size.
+// On X11 the top-left is in native/global pixels while the size is in
+// device-independent pixels, so convert the size back to native pixels.
+QRect screenLayoutGeometry(QScreen* screen, bool waylandDetected)
+{
+    const QRect geometry = screen->geometry();
+    if (waylandDetected) {
+        return geometry;
+    }
+    const qreal dpr = screen->devicePixelRatio();
+    return QRect(geometry.topLeft(),
+                 QSize(qRound(geometry.width() * dpr),
+                       qRound(geometry.height() * dpr)));
+}
+
+} // namespace
+
 ScreenGrabber::ScreenGrabber(QObject* parent)
   : QObject(parent)
   , m_selectedMonitor(-1)
@@ -653,13 +675,20 @@ QPixmap ScreenGrabber::cropToMonitor(const QPixmap& fullScreenshot,
     QScreen* targetScreen = screens[monitorIndex];
     QRect targetGeometry = targetScreen->geometry();
     qreal targetDpr = targetScreen->devicePixelRatio();
+    const bool wayland = m_info.waylandDetected();
 
-    // Calculate total logical dimensions and minimum coordinates
+    // Calculate total dimensions and minimum coordinates in the layout space
+    // of the desktop screenshot (native pixels on X11, logical coordinates on
+    // Wayland and Windows).
     int minX = INT_MAX, minY = INT_MAX;
     int maxX = INT_MIN, maxY = INT_MIN;
 
     for (QScreen* screen : screens) {
+#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+        QRect geo = screenLayoutGeometry(screen, wayland);
+#else
         QRect geo = screen->geometry();
+#endif
         minX = qMin(minX, geo.x());
         minY = qMin(minY, geo.y());
         maxX = qMax(maxX, geo.x() + geo.width());
@@ -683,9 +712,13 @@ QPixmap ScreenGrabber::cropToMonitor(const QPixmap& fullScreenshot,
     int cropX, cropY, cropWidth, cropHeight;
 
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
-    // Linux (both X11 and Wayland via freedesktop portal):
-    // Use logical coordinate-based cropping since portal returns full
-    // desktop
+    // Linux: map the target screen's layout rectangle onto the full desktop
+    // screenshot. On X11 the layout space is native pixels, while on Wayland
+    // it is logical pixels, where one logical pixel maps to targetDpr physical
+    // pixels in the final per-monitor image.
+    const QRect targetLayoutGeometry =
+      screenLayoutGeometry(targetScreen, wayland);
+    const qreal desiredScreenshotScale = wayland ? targetDpr : 1.0;
     qreal screenshotScaleX = (qreal)fullScreenshot.width() / totalLogicalWidth;
     qreal screenshotScaleY =
       (qreal)fullScreenshot.height() / totalLogicalHeight;
@@ -696,10 +729,10 @@ QPixmap ScreenGrabber::cropToMonitor(const QPixmap& fullScreenshot,
                   .arg(screenshotScaleY);
 #endif
 
-    cropX = qRound((targetGeometry.x() - minX) * screenshotScaleX);
-    cropY = qRound((targetGeometry.y() - minY) * screenshotScaleY);
-    cropWidth = qRound(targetGeometry.width() * screenshotScaleX);
-    cropHeight = qRound(targetGeometry.height() * screenshotScaleY);
+    cropX = qRound((targetLayoutGeometry.x() - minX) * screenshotScaleX);
+    cropY = qRound((targetLayoutGeometry.y() - minY) * screenshotScaleY);
+    cropWidth = qRound(targetLayoutGeometry.width() * screenshotScaleX);
+    cropHeight = qRound(targetLayoutGeometry.height() * screenshotScaleY);
 #else
     // Windows: Calculate physical pixel positions for mixed DPI
     cropX = 0;
@@ -760,10 +793,14 @@ QPixmap ScreenGrabber::cropToMonitor(const QPixmap& fullScreenshot,
     QPixmap cropped = fullScreenshot.copy(cropRect);
 
 #if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
-    // Linux: May need rescaling if scale factors don't match
-    if (qAbs(screenshotScaleX - targetDpr) > 0.01) {
-        int targetPhysicalWidth = qRound(targetGeometry.width() * targetDpr);
-        int targetPhysicalHeight = qRound(targetGeometry.height() * targetDpr);
+    // Linux: May need rescaling if the screenshot pixel scale does not match
+    // the monitor's expected physical pixel scale.
+    if (qAbs(screenshotScaleX - desiredScreenshotScale) > 0.01 ||
+        qAbs(screenshotScaleY - desiredScreenshotScale) > 0.01) {
+        int targetPhysicalWidth =
+          qRound(targetLayoutGeometry.width() * desiredScreenshotScale);
+        int targetPhysicalHeight =
+          qRound(targetLayoutGeometry.height() * desiredScreenshotScale);
         cropped = cropped.scaled(targetPhysicalWidth,
                                  targetPhysicalHeight,
                                  Qt::IgnoreAspectRatio,
@@ -873,25 +910,29 @@ QPixmap ScreenGrabber::x11LegacyScreenshot()
         return p;
     }
 
-    // Composite all screens using logical geometry.
+    // Composite all screens using native pixel geometry. QScreen::geometry()
+    // top-left is already in native/global pixels, while its size is in
+    // device-independent pixels (multiplied by DPR below).
     // On i3 (tested) DPR is uniform so we don't need the per-screen
     // physical pixel math that the Windows backend does. Not sure if this is
     // true for other DE's like xmonad.
     QRect totalGeom;
     for (QScreen* s : screens) {
-        totalGeom = totalGeom.united(s->geometry());
+        totalGeom = totalGeom.united(screenLayoutGeometry(s, false));
     }
 
     qreal dpr = screens.first()->devicePixelRatio();
-    QPixmap desktop(qRound(totalGeom.width() * dpr),
-                    qRound(totalGeom.height() * dpr));
+    QPixmap desktop(totalGeom.width(), totalGeom.height());
     desktop.setDevicePixelRatio(dpr);
     desktop.fill(Qt::black);
 
     QPainter painter(&desktop);
     for (QScreen* s : screens) {
         QPixmap p = s->grabWindow(0);
-        QPoint offset = s->geometry().topLeft() - totalGeom.topLeft();
+        QRect screenGeom = screenLayoutGeometry(s, false);
+        // QPainter operates in device-independent pixels for a high-DPI pixmap.
+        QPointF offset((screenGeom.x() - totalGeom.x()) / dpr,
+                       (screenGeom.y() - totalGeom.y()) / dpr);
         painter.drawPixmap(offset, p);
     }
     painter.end();
