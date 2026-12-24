@@ -54,6 +54,7 @@ GeneralConf::GeneralConf(QWidget* parent)
     initAntialiasingPinZoom();
     initUndoLimit();
     initInsecurePixelate();
+    initCaptureCursor();
 #if !defined(Q_OS_MACOS)
     initCaptureActiveMonitor();
 #endif
@@ -122,6 +123,7 @@ void GeneralConf::_updateComponents(bool allowEmptySavePath)
     m_showQuitPrompt->setChecked(config.showQuitPrompt());
     m_screenshotPathFixedCheck->setChecked(config.savePathFixed());
     m_undoLimit->setValue(config.undoLimit());
+    m_captureCursor->setChecked(config.captureCursor());
 
     if (allowEmptySavePath || !config.savePath().isEmpty()) {
         m_savePath->setText(config.savePath());
@@ -939,6 +941,27 @@ void GeneralConf::setReverseArrow(bool checked)
 void GeneralConf::setInsecurePixelate(bool checked)
 {
     ConfigHandler().setInsecurePixelate(checked);
+}
+
+void GeneralConf::initCaptureCursor()
+{
+    m_captureCursor =
+      new QCheckBox(tr("Capture the mouse pointer in screenshots"), this);
+    m_captureCursor->setToolTip(
+      tr("Draw the mouse pointer on top of the captured screenshot. "
+         "On X11 the real cursor is used when available, otherwise a "
+         "generic pointer is drawn."));
+    m_scrollAreaLayout->addWidget(m_captureCursor);
+
+    connect(m_captureCursor,
+            &QCheckBox::clicked,
+            this,
+            &GeneralConf::captureCursorChanged);
+}
+
+void GeneralConf::captureCursorChanged(bool checked)
+{
+    ConfigHandler().setCaptureCursor(checked);
 }
 
 #if !defined(Q_OS_MACOS)

@@ -16,6 +16,8 @@ CaptureRequest::CaptureRequest(CaptureRequest::CaptureMode mode,
   , m_data(std::move(data))
   , m_selectedMonitor(-1)
   , m_hasSelectedMonitor(false)
+  , m_captureCursor(false)
+  , m_hasCaptureCursor(false)
 {}
 
 CaptureRequest::CaptureMode CaptureRequest::captureMode() const
@@ -92,4 +94,20 @@ int CaptureRequest::selectedMonitor() const
 bool CaptureRequest::hasSelectedMonitor() const
 {
     return m_hasSelectedMonitor;
+}
+
+void CaptureRequest::setCaptureCursor(bool captureCursor)
+{
+    m_captureCursor = captureCursor;
+    m_hasCaptureCursor = true;
+}
+
+bool CaptureRequest::captureCursor() const
+{
+    return m_captureCursor;
+}
+
+bool CaptureRequest::hasCaptureCursor() const
+{
+    return m_hasCaptureCursor;
 }

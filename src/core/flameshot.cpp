@@ -215,9 +215,13 @@ void Flameshot::screen(CaptureRequest req, const int screenNumber)
     bool ok = false;
     QPixmap p;
     QRect geometry;
+    const bool captureCursor =
+      req.hasCaptureCursor() ? req.captureCursor()
+                             : ConfigHandler().captureCursor();
 
     if (screenNumber < 0) {
         ScreenGrabber grabber;
+        grabber.setCaptureCursor(captureCursor);
         p = grabber.grabEntireDesktop(ok);
         if (ok) {
             QScreen* selectedScreen = grabber.getSelectedScreen();
@@ -234,7 +238,9 @@ void Flameshot::screen(CaptureRequest req, const int screenNumber)
     } else {
         // Specific screen number provided - use grabScreen to bypass selector
         QScreen* screen = qApp->screens()[screenNumber];
-        p = ScreenGrabber().grabScreen(screen, ok);
+        ScreenGrabber grabber;
+        grabber.setCaptureCursor(captureCursor);
+        p = grabber.grabScreen(screen, ok);
         if (ok) {
             geometry = ScreenGrabber().screenGeometry(screen);
         }
@@ -267,7 +273,11 @@ void Flameshot::full(const CaptureRequest& req)
     }
 
     bool ok = true;
-    QPixmap p(ScreenGrabber().grabFullDesktop(ok));
+    ScreenGrabber grabber;
+    grabber.setCaptureCursor(req.hasCaptureCursor()
+                               ? req.captureCursor()
+                               : ConfigHandler().captureCursor());
+    QPixmap p(grabber.grabFullDesktop(ok));
     if (ok) {
         QRect selection; // `flameshot full` does not support region selection
         exportCapture(p, selection, req);

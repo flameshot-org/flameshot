@@ -12,9 +12,9 @@ _flameshot() {
 	prev="${COMP_WORDS[COMP_CWORD-1]}"
 	cur="${COMP_WORDS[COMP_CWORD]}"
 	cmd="gui full config launcher screen"
-	screen_opts="--number -n --edit -e --path -p --clipboard -c --delay -d --region --raw -r --pin --help"
-	gui_opts="--path -p --clipboard -c --delay -d --region --last-region --raw -r --print-geometry -g --pin --accept-on-select -s --help"
-	full_opts="--path -p --clipboard -c --delay -d --raw -r --help"
+	screen_opts="--number -n --edit -e --path -p --clipboard -c --delay -d --region --raw -r --pin --capture-cursor --help"
+	gui_opts="--path -p --clipboard -c --delay -d --region --last-region --raw -r --print-geometry -g --pin --accept-on-select -s --capture-cursor --help"
+	full_opts="--path -p --clipboard -c --delay -d --raw -r --capture-cursor --help"
 	config_opts="--autostart -a --filename -f --notifications -n --trayicon -t --showhelp -s --maincolor -m --contrastcolor -k --check"
 
 	case "${prev}" in

@@ -5,8 +5,10 @@
 #include "utils/confighandler.h"
 #include "utils/monitorpreview.h"
 #include "utils/systemnotification.h"
+#include "utils/x11cursor.h"
 
 #include <QApplication>
+#include <QCursor>
 #include <QEventLoop>
 #include <QGuiApplication>
 #include <QHBoxLayout>
@@ -16,6 +18,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPixmap>
+#include <QPolygonF>
 #include <QProcess>
 #include <QScreen>
 #include <QTimer>
@@ -38,17 +41,78 @@
 
 bool ScreenGrabber::m_monitorSelectionActive = false;
 
+namespace {
+
+// Generic arrow pointer with the hotspot at (0, 0), in logical pixels.
+void drawGenericCursor(QPainter& painter, const QPointF& tip, qreal scale)
+{
+    static const QPointF s_arrow[] = {
+        { 0.0, 0.0 },  { 0.0, 16.5 }, { 4.0, 12.5 }, { 7.0, 19.0 },
+        { 9.5, 18.0 }, { 6.5, 11.5 }, { 11.5, 11.5 },
+    };
+    QPolygonF polygon;
+    for (const QPointF& point : s_arrow) {
+        polygon << tip + point * scale;
+    }
+    painter.setPen(QPen(Qt::black, qMax<qreal>(1.0, scale)));
+    painter.setBrush(Qt::white);
+    painter.drawPolygon(polygon);
+}
+
+} // namespace
+
 ScreenGrabber::ScreenGrabber(QObject* parent)
   : QObject(parent)
   , m_selectedMonitor(-1)
   , m_highlightedMonitorPreview(-1)
   , m_monitorSelectionLoop(nullptr)
   , m_userCancelled(false)
+  , m_captureCursor(false)
 {
     // Increase image allocation limit for large screenshots
     // (multi-monitor/high-DPI) Default is 128MB, set to 1GB to handle 4K+
     // multi-monitor setups
     QImageReader::setAllocationLimit(1024);
+}
+
+void ScreenGrabber::setCaptureCursor(bool enabled)
+{
+    m_captureCursor = enabled;
+}
+
+void ScreenGrabber::drawCursor(QPixmap& pixmap, const QRect& logicalArea) const
+{
+    if (!m_captureCursor || pixmap.isNull() || logicalArea.isEmpty()) {
+        return;
+    }
+    const QPoint cursorPos = QCursor::pos();
+    if (!logicalArea.contains(cursorPos)) {
+        return;
+    }
+
+    const qreal scaleX = qreal(pixmap.width()) / logicalArea.width();
+    const qreal scaleY = qreal(pixmap.height()) / logicalArea.height();
+    const QPointF cursorPixel((cursorPos.x() - logicalArea.x()) * scaleX,
+                              (cursorPos.y() - logicalArea.y()) * scaleY);
+
+    QImage cursorImage;
+    QPoint hotspot;
+    const bool hasNativeCursor =
+      QGuiApplication::platformName() == QLatin1String("xcb") &&
+      captureX11Cursor(cursorImage, hotspot);
+
+    // Work in physical pixels while painting, then restore the DPR.
+    const qreal dpr = pixmap.devicePixelRatio();
+    pixmap.setDevicePixelRatio(1.0);
+    QPainter painter(&pixmap);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    if (hasNativeCursor) {
+        painter.drawImage(cursorPixel - QPointF(hotspot), cursorImage);
+    } else {
+        drawGenericCursor(painter, cursorPixel, qMax(scaleX, scaleY));
+    }
+    painter.end();
+    pixmap.setDevicePixelRatio(dpr);
 }
 
 ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
@@ -326,6 +390,7 @@ QPixmap ScreenGrabber::grabEntireDesktop(bool& ok, int preSelectedMonitor)
     screenshot = currentScreen->grabWindow(
       wid, geom.x(), geom.y(), geom.width(), geom.height());
     screenshot.setDevicePixelRatio(currentScreen->devicePixelRatio());
+    drawCursor(screenshot, currentScreen->geometry());
     return screenshot;
 
 #elif defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
@@ -342,17 +407,31 @@ QPixmap ScreenGrabber::grabEntireDesktop(bool& ok, int preSelectedMonitor)
         const QList<QScreen*> screens = QGuiApplication::screens();
         if (preSelectedMonitor < screens.size()) {
             m_selectedMonitor = preSelectedMonitor;
-            return cropToMonitor(screenshot, preSelectedMonitor);
+            QPixmap cropped = cropToMonitor(screenshot, preSelectedMonitor);
+            drawCursor(cropped, screens[preSelectedMonitor]->geometry());
+            return cropped;
         }
     }
 
-    return selectMonitorAndCrop(screenshot, ok);
+    QPixmap result = selectMonitorAndCrop(screenshot, ok);
+    if (ok) {
+        const QList<QScreen*> screens = QGuiApplication::screens();
+        QScreen* selectedScreen = getSelectedScreen();
+        if (!selectedScreen && screens.size() == 1) {
+            selectedScreen = screens.first();
+        }
+        if (selectedScreen) {
+            drawCursor(result, selectedScreen->geometry());
+        }
+    }
+    return result;
 }
 
 QPixmap ScreenGrabber::grabFullDesktop(bool& ok)
 {
     ok = true;
     QPixmap screenshot;
+    QRect logicalArea;
 
 #if defined(Q_OS_MACOS)
     // On macOS, composite all screens into a single pixmap.
@@ -377,11 +456,21 @@ QPixmap ScreenGrabber::grabFullDesktop(bool& ok)
         painter.drawPixmap(offset, p);
     }
     painter.end();
+    logicalArea = totalGeom;
 #elif defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
     screenshot = unixScreenshot(ok);
 #elif defined(Q_OS_WIN)
     screenshot = windowsScreenshot(0);
 #endif
+
+    if (ok) {
+        if (logicalArea.isEmpty()) {
+            for (QScreen* s : QGuiApplication::screens()) {
+                logicalArea = logicalArea.united(s->geometry());
+            }
+        }
+        drawCursor(screenshot, logicalArea);
+    }
 
     return screenshot;
 }
@@ -407,8 +496,9 @@ QPixmap ScreenGrabber::grabScreen(QScreen* screen, bool& ok)
     p = grabEntireDesktop(ok, screenIndex);
 #else
     ok = true;
-    return screen->grabWindow(
+    p = screen->grabWindow(
       0, geometry.x(), geometry.y(), geometry.width(), geometry.height());
+    drawCursor(p, geometry);
 #endif
     return p;
 }
