@@ -148,6 +148,8 @@ private:
     QRect paddedUpdateRect(const QRect& r) const;
     void drawErrorMessage(const QString& msg, QPainter* painter);
     void drawInactiveRegion(QPainter* painter);
+    void updateCursorGuideLines(const QPoint& pos);
+    void drawCursorGuideLines(QPainter* painter);
     void drawToolsData(bool drawSelection = true);
     void drawObjectSelection();
 
@@ -231,6 +233,10 @@ private:
     // Grid
     bool m_displayGrid{ false };
     int m_gridSize{ 10 };
+
+    // Cursor guide lines
+    bool m_showCursorGuideLines;
+    QPoint m_cursorGuideLinesPos{ -1, -1 };
 
     bool m_clipboardWorkaroundDone{ false };
 };

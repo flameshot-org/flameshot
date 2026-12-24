@@ -103,6 +103,7 @@ CaptureWidget::CaptureWidget(const CaptureRequest& req,
     m_opacity = m_config.contrastOpacity();
     m_uiColor = m_config.uiColor();
     m_contrastUiColor = m_config.contrastUiColor();
+    m_showCursorGuideLines = m_config.showCursorGuideLines();
     setMouseTracking(true);
     initContext(fullScreen, req);
 
@@ -790,6 +791,10 @@ void CaptureWidget::paintEvent(QPaintEvent* paintEvent)
                             "gui` again to apply it."),
                          &painter);
     }
+
+    if (m_showCursorGuideLines && !m_activeButton) {
+        drawCursorGuideLines(&painter);
+    }
 }
 
 void CaptureWidget::showColorPicker(const QPoint& pos)
@@ -960,6 +965,10 @@ void CaptureWidget::mouseMoveEvent(QMouseEvent* e)
         } else {
             m_magnifier->hide();
         }
+    }
+
+    if (m_showCursorGuideLines) {
+        updateCursorGuideLines(e->pos());
     }
 
     m_context.mousePos = e->pos();
@@ -2105,4 +2114,29 @@ void CaptureWidget::drawInactiveRegion(QPainter* painter)
 
     painter->setClipRegion(grey);
     painter->drawRect(-1, -1, rect().width() + 1, rect().height() + 1);
+}
+
+void CaptureWidget::updateCursorGuideLines(const QPoint& pos)
+{
+    // Repaint only the lines at the old and the new position
+    for (const QPoint& p : { m_cursorGuideLinesPos, pos }) {
+        update(0, p.y() - 1, width(), 3);
+        update(p.x() - 1, 0, 3, height());
+    }
+    m_cursorGuideLinesPos = pos;
+}
+
+void CaptureWidget::drawCursorGuideLines(QPainter* painter)
+{
+    const QPoint& pos = m_cursorGuideLinesPos;
+    const QLine lines[] = { { 0, pos.y(), width(), pos.y() },
+                            { pos.x(), 0, pos.x(), height() } };
+
+    // Remove the clip region set by drawInactiveRegion
+    painter->setClipping(false);
+    // Dashes over a contrasting line are visible on any background
+    painter->setPen(ColorUtils::colorIsDark(m_uiColor) ? Qt::white : Qt::black);
+    painter->drawLines(lines, 2);
+    painter->setPen(QPen(m_uiColor, 1, Qt::DashLine));
+    painter->drawLines(lines, 2);
 }

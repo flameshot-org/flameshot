@@ -98,6 +98,7 @@ private:
     void initShowStartupLaunchMessage();
     void initShowTrayIcon();
     void initSquareMagnifier();
+    void initShowCursorGuideLines();
     void initUndoLimit();
     void initUploadWithoutConfirmation();
     void initUseJpgForClipboard();
@@ -159,6 +160,7 @@ private:
     QCheckBox* m_predefinedColorPaletteLarge;
     QCheckBox* m_showMagnifier;
     QCheckBox* m_squareMagnifier;
+    QCheckBox* m_showCursorGuideLines;
     QCheckBox* m_copyOnDoubleClick;
     QCheckBox* m_showSelectionGeometry;
     QComboBox* m_selectGeometryLocation;
