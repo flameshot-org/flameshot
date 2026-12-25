@@ -24,6 +24,7 @@
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 #include "core/flameshotdbusadapter.h"
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
 #include <QDBusMessage>
 #endif
 
@@ -247,6 +248,27 @@ int main(int argc, char* argv[])
 
         configureApp(true, translator, qtTranslator);
         auto c = Flameshot::instance();
+
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
+        // Take the D-Bus name before the daemon creates its tray icon, and
+        // after the object is there to answer the call that may have started
+        // us.
+        new FlameshotDBusAdapter(c);
+        QDBusConnection dbus = QDBusConnection::sessionBus();
+        if (!dbus.isConnected()) {
+            AbstractLogger::error()
+              << QObject::tr("Unable to connect via DBus");
+        }
+        const auto service = QStringLiteral("org.flameshot.Flameshot");
+        dbus.registerObject(QStringLiteral("/"), c);
+        // A sandbox may refuse the name too, so check that somebody has it.
+        if (!dbus.registerService(service) && dbus.isConnected() &&
+            dbus.interface()->isServiceRegistered(service) &&
+            !ConfigHandler().allowMultipleGuiInstances()) {
+            return 0; // Another daemon is running
+        }
+#endif
+
         FlameshotDaemon::start();
 
 #if defined(USE_KDSINGLEAPPLICATION) &&                                        \
@@ -260,16 +282,6 @@ int main(int argc, char* argv[])
         }
 #endif
 
-#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
-        new FlameshotDBusAdapter(c);
-        QDBusConnection dbus = QDBusConnection::sessionBus();
-        if (!dbus.isConnected()) {
-            AbstractLogger::error()
-              << QObject::tr("Unable to connect via DBus");
-        }
-        dbus.registerObject(QStringLiteral("/"), c);
-        dbus.registerService(QStringLiteral("org.flameshot.Flameshot"));
-#endif
         return qApp->exec();
     }
 
