@@ -22,6 +22,7 @@ private:
     QVBoxLayout* m_layout;
     QLineEdit* m_outputLabel;
     QLineEdit* m_nameEditor;
+    QString m_savedPattern;
     FileNameHandler* m_nameHandler;
     StrftimeChooserWidget* m_helperButtons;
     QPushButton* m_saveButton;
