@@ -233,24 +233,29 @@ ConfigHandler::ConfigHandler()
         ensureFileWatched();
         QObject::connect(m_configWatcher.data(),
                          &QFileSystemWatcher::fileChanged,
-                         this,
-                         [this](const QString& fileName) {
-                             emit getInstance()->fileChanged();
-                             
+                         // Not this object, the first one is often temporary
+                         m_configWatcher.data(),
+                         [](const QString& fileName) {
+                             // Watch it again first, to not miss a change that
+                             // happens in the meantime
                              if (QFile(fileName).exists()) {
                                  m_configWatcher->addPath(fileName);
                              }
                              if (m_skipNextErrorCheck) {
                                  m_skipNextErrorCheck = false;
-                                 return;
+                             } else {
+                                 ConfigHandler().checkAndHandleError();
+                                 if (!QFile(fileName).exists()) {
+                                     // File watcher stops watching a deleted
+                                     // file. Next time the config is accessed,
+                                     // force it to check for errors (and watch
+                                     // again).
+                                     m_errorCheckPending = true;
+                                 }
                              }
-                             ConfigHandler().checkAndHandleError();
-                             if (!QFile(fileName).exists()) {
-                                 // File watcher stops watching a deleted file.
-                                 // Next time the config is accessed, force it
-                                 // to check for errors (and watch again).
-                                 m_errorCheckPending = true;
-                             }
+                             // After the check, because all options have their
+                             // fallback value while there is an error
+                             emit getInstance()->fileChanged();
                          });
     }
     firstInitialization = false;

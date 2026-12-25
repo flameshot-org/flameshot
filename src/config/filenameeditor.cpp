@@ -115,6 +115,12 @@ void FileNameEditor::addToNameEditor(const QString& s)
 
 void FileNameEditor::updateComponents()
 {
-    m_nameEditor->setText(ConfigHandler().filenamePattern());
+    // Another option may have changed, keep a pattern that is not saved yet
+    const bool unsaved = m_nameEditor->text() != m_savedPattern;
+    m_savedPattern = ConfigHandler().filenamePattern();
+    if (unsaved) {
+        return;
+    }
+    m_nameEditor->setText(m_savedPattern);
     m_outputLabel->setText(m_nameHandler->parsedPattern());
 }
