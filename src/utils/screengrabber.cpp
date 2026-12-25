@@ -163,11 +163,11 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
 
     if (timedOut) {
         errorDetail =
-          tr("The xdg-desktop-portal backend did not respond "
-             "If you are on wayland make sure an xdg-desktop-portal backend "
+          tr("The xdg-desktop-portal backend did not respond. "
+             "If you are on Wayland, make sure an xdg-desktop-portal backend "
              "for your desktop is "
              "installed and properly configured.\n \n"
-             "If on X11 enable Legacy X11 method in the General Settings");
+             "If on X11, enable Legacy X11 method in the General Settings");
         return PortalStatus::Failed;
     }
 

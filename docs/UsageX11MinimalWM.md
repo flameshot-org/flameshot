@@ -17,11 +17,11 @@ flameshot: info: Screenshot aborted.
 When a portal backend is present but does not implement the Screenshot interface (for example only `xdg-desktop-portal-gtk` is installed):
 
 ```text
-flameshot: error: The xdg-desktop-portal backend did not respond If you are on
-wayland make sure an xdg-desktop-portal backend for your desktop is installed
+flameshot: error: The xdg-desktop-portal backend did not respond. If you are on
+Wayland, make sure an xdg-desktop-portal backend for your desktop is installed
 and properly configured.
 
-If on X11 enable Legacy X11 method in the General Settings
+If on X11, enable Legacy X11 method in the General Settings
 ```
 
 In both cases the Flameshot capture overlay never appears.
