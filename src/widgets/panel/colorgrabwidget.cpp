@@ -155,6 +155,34 @@ QPoint ColorGrabWidget::cursorPos() const
     return QCursor::pos(QGuiAppCurrentScreen().currentScreen());
 }
 
+QPoint ColorGrabWidget::mapToPixmapPoint(const QPoint& point,
+                                         const QRect& screenGeom,
+                                         qreal dpr,
+                                         const QSize& pixmapSize)
+{
+    const qreal scale = dpr > 0.0 ? dpr : 1.0;
+    const QPoint relative = point - screenGeom.topLeft();
+    int x = qRound(relative.x() * scale);
+    int y = qRound(relative.y() * scale);
+    if (!pixmapSize.isEmpty()) {
+        x = qBound(0, x, pixmapSize.width() - 1);
+        y = qBound(0, y, pixmapSize.height() - 1);
+    }
+    return QPoint(x, y);
+}
+
+QPoint ColorGrabWidget::mapToPixmapPoint(const QPoint& point) const
+{
+    QScreen* currentScreen = QGuiAppCurrentScreen().currentScreen(point);
+    const QRect screenGeom =
+      currentScreen ? currentScreen->geometry() : QRect();
+    qreal dpr = m_pixmap->devicePixelRatio();
+    if (dpr <= 0.0 && currentScreen) {
+        dpr = currentScreen->devicePixelRatio();
+    }
+    return mapToPixmapPoint(point, screenGeom, dpr, m_pixmap->size());
+}
+
 /// @note The point is in screen coordinates.
 QColor ColorGrabWidget::getColorAtPoint(const QPoint& p) const
 {
@@ -164,16 +192,10 @@ QColor ColorGrabWidget::getColorAtPoint(const QPoint& p) const
         return m_previewImage.pixel(
           QPoint(point.x() / ZOOM2, point.y() / ZOOM2));
     }
-    QPoint point = p;
-#if defined(Q_OS_MACOS)
-    QScreen* currentScreen = QGuiAppCurrentScreen().currentScreen();
-    if (currentScreen) {
-        point = QPoint((p.x() - currentScreen->geometry().x()) *
-                         currentScreen->devicePixelRatio(),
-                       (p.y() - currentScreen->geometry().y()) *
-                         currentScreen->devicePixelRatio());
+    if (m_pixmap->isNull() || m_pixmap->size().isEmpty()) {
+        return QColor();
     }
-#endif
+    QPoint point = mapToPixmapPoint(p);
     QPixmap pixel = m_pixmap->copy(QRect(point, point));
     return pixel.toImage().pixel(0, 0);
 }
@@ -206,18 +228,7 @@ void ColorGrabWidget::updateWidget()
     QRect rect(0, 0, width, width);
 
     auto realCursorPos = cursorPos();
-    auto adjustedCursorPos = realCursorPos;
-
-#if defined(Q_OS_MACOS)
-    QScreen* currentScreen = QGuiAppCurrentScreen().currentScreen();
-    if (currentScreen) {
-        adjustedCursorPos =
-          QPoint((realCursorPos.x() - currentScreen->geometry().x()) *
-                   currentScreen->devicePixelRatio(),
-                 (realCursorPos.y() - currentScreen->geometry().y()) *
-                   currentScreen->devicePixelRatio());
-    }
-#endif
+    auto adjustedCursorPos = mapToPixmapPoint(realCursorPos);
 
     rect.moveCenter(cursorPos());
     setGeometry(rect);

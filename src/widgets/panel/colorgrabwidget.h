@@ -26,6 +26,11 @@ private:
     void showEvent(QShowEvent* event) override;
 
     QPoint cursorPos() const;
+    static QPoint mapToPixmapPoint(const QPoint& point,
+                                   const QRect& screenGeom,
+                                   qreal dpr,
+                                   const QSize& pixmapSize);
+    QPoint mapToPixmapPoint(const QPoint& point) const;
     QColor getColorAtPoint(const QPoint& point) const;
     void setExtraZoomActive(bool active);
     void setMagnifierActive(bool active);
