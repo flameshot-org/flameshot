@@ -119,15 +119,19 @@ void AppLauncherWidget::launch(const QModelIndex& index)
                                         this);
         m_tempFile->setAutoRemove(false);
         if (!m_tempFile->open()) {
-            QMessageBox::about(
-              this, tr("Error"), tr("Unable to write in") + QDir::tempPath());
+            QMessageBox::about(this,
+                               tr("Error"),
+                               tr("Unable to write in") + " " +
+                                 QDir::tempPath());
             return;
         }
         m_tempFile->close();
         bool ok = m_pixmap.save(m_tempFile->fileName());
         if (!ok) {
-            QMessageBox::about(
-              this, tr("Error"), tr("Unable to write in") + QDir::tempPath());
+            QMessageBox::about(this,
+                               tr("Error"),
+                               tr("Unable to write in") + " " +
+                                 QDir::tempPath());
             return;
         }
     }
