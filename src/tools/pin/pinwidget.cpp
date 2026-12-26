@@ -23,6 +23,13 @@ constexpr int MARGIN = 7;
 constexpr int BLUR_RADIUS = 2 * MARGIN;
 constexpr qreal STEP = 0.03;
 constexpr qreal MIN_SIZE = 100.0;
+
+qreal minimumScale(const QPixmap& pixmap)
+{
+    // Limit the longer side without enlarging small pins or distorting wide
+    // ones.
+    return qMin(1.0, MIN_SIZE / qMax(pixmap.width(), pixmap.height()));
+}
 }
 
 PinWidget::PinWidget(const QPixmap& pixmap,
@@ -112,9 +119,11 @@ bool PinWidget::scrollEvent(QWheelEvent* event)
         if (angle.y() == 0) {
             return true;
         }
-        m_currentStepScaleFactor = angle.y() > 0
-                                     ? m_currentStepScaleFactor + STEP
-                                     : m_currentStepScaleFactor - STEP;
+        // Discard overscroll so the first reverse step changes the image.
+        const qreal minStep = minimumScale(m_pixmap) / m_scaleFactor;
+        const qreal delta = angle.y() > 0 ? STEP : -STEP;
+        m_currentStepScaleFactor =
+          qMax(minStep, m_currentStepScaleFactor + delta);
         m_expanding = m_currentStepScaleFactor >= 1.0;
     }
 #if defined(Q_OS_MACOS)
@@ -240,14 +249,12 @@ void PinWidget::paintEvent(QPaintEvent* event)
         const auto transformType = ConfigHandler().antialiasingPinZoom()
                                      ? Qt::SmoothTransformation
                                      : Qt::FastTransformation;
-        const qreal iw = m_pixmap.width();
-        const qreal ih = m_pixmap.height();
-        const qreal nw = qBound(MIN_SIZE,
-                                iw * m_currentStepScaleFactor * m_scaleFactor,
-                                static_cast<qreal>(maximumWidth()));
-        const qreal nh = qBound(MIN_SIZE,
-                                ih * m_currentStepScaleFactor * m_scaleFactor,
-                                static_cast<qreal>(maximumHeight()));
+        const qreal scale = qMax(minimumScale(m_pixmap),
+                                 m_currentStepScaleFactor * m_scaleFactor);
+        const int nw =
+          qBound(1, qRound(m_pixmap.width() * scale), maximumWidth());
+        const int nh =
+          qBound(1, qRound(m_pixmap.height() * scale), maximumHeight());
 
         const QPixmap pix = m_pixmap.scaled(nw, nh, aspectRatio, transformType);
 
