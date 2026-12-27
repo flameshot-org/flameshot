@@ -9,7 +9,6 @@ CircleTool::CircleTool(QObject* parent)
   : AbstractTwoPointTool(parent)
 {
     m_supportsDiagonalAdj = true;
-    m_resizeMode = ResizeMode::Box;
 }
 
 QIcon CircleTool::icon(const QColor& background, bool inEditor) const

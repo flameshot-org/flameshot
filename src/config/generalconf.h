@@ -28,11 +28,6 @@ public:
         xywh_bottom_right = 4,
         xywh_center = 5
     };
-    enum monitor_selection_mode
-    {
-        monitor_selection_picker = 0,
-        monitor_selection_follow_cursor = 1
-    };
 
 public slots:
     void updateComponents();
@@ -67,7 +62,7 @@ private slots:
     void setReverseArrow(bool checked);
     void setInsecurePixelate(bool checked);
 #if !defined(Q_OS_MACOS)
-    void setMonitorSelectionMode(int index);
+    void captureActiveMonitorChanged(bool checked);
 #endif
 #if defined(Q_OS_MACOS)
     void useNativeFullscreenChanged(bool checked);
@@ -115,7 +110,7 @@ private:
     void initDrawCircleCounterOutline();
     void initInsecurePixelate();
 #if !defined(Q_OS_MACOS)
-    void initMonitorSelectionMode();
+    void initCaptureActiveMonitor();
 #endif
 #if defined(Q_OS_MACOS)
     void initUseNativeFullscreen();
@@ -173,7 +168,7 @@ private:
     QCheckBox* m_drawCircleCounterOutline;
     QCheckBox* m_insecurePixelate;
 #if !defined(Q_OS_MACOS)
-    QComboBox* m_monitorSelectionMode;
+    QCheckBox* m_captureActiveMonitor;
 #endif
 #if defined(Q_OS_MACOS)
     QCheckBox* m_useNativeFullscreen;

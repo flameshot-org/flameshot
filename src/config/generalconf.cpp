@@ -55,7 +55,7 @@ GeneralConf::GeneralConf(QWidget* parent)
     initUndoLimit();
     initInsecurePixelate();
 #if !defined(Q_OS_MACOS)
-    initMonitorSelectionMode();
+    initCaptureActiveMonitor();
 #endif
 #if defined(Q_OS_MACOS)
     initUseNativeFullscreen();
@@ -130,8 +130,7 @@ void GeneralConf::_updateComponents(bool allowEmptySavePath)
     m_showTray->setChecked(!config.disabledTrayIcon());
 
 #if !defined(Q_OS_MACOS)
-    m_monitorSelectionMode->setCurrentIndex(
-      m_monitorSelectionMode->findData(config.monitorSelectionMode()));
+    m_captureActiveMonitor->setChecked(config.captureActiveMonitor());
 #endif
 #if defined(Q_OS_MACOS)
     m_useNativeFullscreen->setChecked(config.useNativeFullscreen());
@@ -943,45 +942,26 @@ void GeneralConf::setInsecurePixelate(bool checked)
 }
 
 #if !defined(Q_OS_MACOS)
-void GeneralConf::initMonitorSelectionMode()
+void GeneralConf::initCaptureActiveMonitor()
 {
-    auto* box = new QGroupBox(tr("Multiple Displays"));
-    box->setFlat(true);
-    m_scrollAreaLayout->addWidget(box);
+    m_captureActiveMonitor = new QCheckBox(
+      tr("Capture active monitor in X11 and Windows (skip monitor selection)"),
+      this);
+    m_captureActiveMonitor->setToolTip(
+      tr("Automatically capture the monitor where the cursor is located "
+         "instead of showing the monitor selection dialog. "
+         "This feature is not supported on macOS and Wayland."));
+    m_scrollAreaLayout->addWidget(m_captureActiveMonitor);
 
-    auto* vboxLayout = new QVBoxLayout();
-    box->setLayout(vboxLayout);
-
-    auto* rowLayout = new QHBoxLayout();
-    rowLayout->addWidget(new QLabel(tr("When capturing")));
-
-    m_monitorSelectionMode = new QComboBox(this);
-    m_monitorSelectionMode->addItem(tr("Ask which display to capture"),
-                                    GeneralConf::monitor_selection_picker);
-    m_monitorSelectionMode->addItem(
-      tr("Capture the display under the cursor"),
-      GeneralConf::monitor_selection_follow_cursor);
-    m_monitorSelectionMode->setToolTip(
-      tr("\"Ask\" shows a picker first. \"Under the cursor\" starts straight "
-         "away on the display the pointer is on, and follows the pointer to "
-         "another display until you begin selecting."));
-
-    m_monitorSelectionMode->setCurrentIndex(
-      m_monitorSelectionMode->findData(ConfigHandler().monitorSelectionMode()));
-
-    connect(m_monitorSelectionMode,
-            &QComboBox::currentIndexChanged,
+    connect(m_captureActiveMonitor,
+            &QCheckBox::clicked,
             this,
-            &GeneralConf::setMonitorSelectionMode);
-
-    rowLayout->addWidget(m_monitorSelectionMode);
-    vboxLayout->addLayout(rowLayout);
+            &GeneralConf::captureActiveMonitorChanged);
 }
 
-void GeneralConf::setMonitorSelectionMode(int index)
+void GeneralConf::captureActiveMonitorChanged(bool checked)
 {
-    ConfigHandler().setValue(QStringLiteral("monitorSelectionMode"),
-                             m_monitorSelectionMode->itemData(index));
+    ConfigHandler().setCaptureActiveMonitor(checked);
 }
 #endif
 
