@@ -24,7 +24,7 @@ bool isValidArrowStyle(int style)
 QPainterPath getArrowHead(QPoint p1, QPoint p2, const int thickness)
 {
     QLineF base(p1, p2);
-    // Create the vector for the position of the base  of the arrowhead
+    // Create the vector for the position of the base of the arrowhead
     QLineF temp(QPoint(0, 0), p2 - p1);
     int val = ArrowHeight + thickness * 4;
     if (base.length() < (val - thickness * 2)) {

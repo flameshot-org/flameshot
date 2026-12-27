@@ -1,5 +1,5 @@
 {
-  description = "Powerful yet simple to use screenshot software";
+  description = "Powerful yet simple-to-use screenshot software";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -100,7 +100,7 @@
             '';
 
             meta = {
-              description = "Powerful yet simple to use screenshot software";
+              description = "Powerful yet simple-to-use screenshot software";
               homepage = "https://github.com/flameshot-org/flameshot";
               license = pkgs.lib.licenses.gpl3Only;
               maintainers = [ "flameshot-org" ];

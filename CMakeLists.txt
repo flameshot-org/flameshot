@@ -88,7 +88,7 @@ option(GENERATE_TS "Regenerate translation source files" OFF)
 option(USE_KDSINGLEAPPLICATION "Use KDSingleApplication library" ON)
 option(USE_BUNDLED_KDSINGLEAPPLICATION "Use a bundled version of the KDSingleApplication library" ${USE_KDSINGLEAPPLICATION})
 option(USE_LAUNCHER_ABSOLUTE_PATH "Use absolute path for the desktop launcher" ON)
-option(USE_WAYLAND_CLIPBOARD "USE KF Gui Wayland Clipboard" OFF)
+option(USE_WAYLAND_CLIPBOARD "Use KF GUI Wayland clipboard" OFF)
 option(DISABLE_UPDATE_CHECKER "Disable check for updates" OFF)
 option(ENABLE_IMGUR "Enable Imgur Uploader" OFF)
 
@@ -139,7 +139,7 @@ if(USE_KDSINGLEAPPLICATION)
   endif()
 endif()
 
-# allow for static analysis options (include after kdsingleApplication because
+# allow for static analysis options (include after KDSingleApplication because
 # of potential conflict if ENABLE_QT_DEPRECATION_CHECK is used)
 include(cmake/StaticAnalyzers.cmake)
 
@@ -159,7 +159,7 @@ add_subdirectory(src)
 
 # CPack
 set(CPACK_PACKAGE_VENDOR "flameshot-org")
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Powerful yet simple to use screenshot software.")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Powerful yet simple-to-use screenshot software.")
 set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
 set(CPACK_PACKAGE_HOMEPAGE_URL "https://flameshot.org")
 set(CPACK_PACKAGE_CONTACT "flameshot-org developers <info@flameshot.org>")

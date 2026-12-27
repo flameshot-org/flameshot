@@ -57,7 +57,7 @@ void UploadHistory::loadHistory()
 void UploadHistory::setEmptyMessage()
 {
     auto* buttonEmpty = new QPushButton;
-    buttonEmpty->setText(tr("Screenshots history is empty"));
+    buttonEmpty->setText(tr("Screenshot history is empty"));
     buttonEmpty->setMinimumSize(1, HISTORYPIXMAP_MAX_PREVIEW_HEIGHT);
     connect(
       buttonEmpty, &QPushButton::clicked, this, [=, this]() { this->close(); });

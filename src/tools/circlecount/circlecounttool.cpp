@@ -227,7 +227,7 @@ void CircleCountTool::drawStart(const CaptureContext& context)
 {
     setCount(context.circleCount);
     // ------------------------------------------------------------------
-    // Temporary solution until the circle count variable removed from
+    // Temporary solution until the circle count variable is removed from
     // the context altogether and made part of Circle count tool
     CaptureContext& ctx = const_cast<CaptureContext&>(context);
     ctx.circleCount = qBound(MIN_COUNTER, ctx.circleCount + 1, MAX_COUNTER);

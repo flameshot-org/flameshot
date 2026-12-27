@@ -17,7 +17,7 @@
 
 ### Status: Draft ~~| Discussion | Active | Dropped | Superseded~~
 
-[Pr. Sunflower] This is the first time the authors are redacting a document of this sort and they kindly request to double-check their writings and to assist them in missing parts.
+[Pr. Sunflower] This is the first time the authors are drafting a document of this sort and they kindly request to double-check their writings and to assist them in missing parts.
 
 
 <br>
@@ -39,7 +39,7 @@ N/A
 
 ## Problem
 
-Currently the drawing and marking tools in Flameshot only have one, non-customisable opacity setting. This current setting is bad for highlighting text because the Marker tool looks very pale. To compensate the user often has to highlight multiple times which is not convenient and time-consuming.
+Currently the drawing and marking tools in Flameshot only have one, non-customisable opacity setting. This current setting is bad for highlighting text because the Marker tool looks very pale. To compensate, the user often has to highlight multiple times which is not convenient and time-consuming.
 
 Here is a comparison of Flameshot's Marker tool with Microsoft's **Snip & Sketch** Highlighter tool:
 

@@ -10,7 +10,7 @@ inline qreal getColorLuma(const QColor& c)
 
 bool ColorUtils::colorIsDark(const QColor& c)
 {
-    // when luma <= 0.5, we considor it as a dark color
+    // when luma <= 0.5, we consider it as a dark color
     return getColorLuma(c) <= 0.5;
 }
 

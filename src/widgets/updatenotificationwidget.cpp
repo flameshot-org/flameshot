@@ -121,8 +121,8 @@ void UpdateNotificationWidget::initInternalPanel()
 
     // buttons layout
     auto* buttonsLayout = new QHBoxLayout();
-    auto* bottonsSpacer = new QSpacerItem(1, 1, QSizePolicy::Expanding);
-    buttonsLayout->addSpacerItem(bottonsSpacer);
+    auto* buttonsSpacer = new QSpacerItem(1, 1, QSizePolicy::Expanding);
+    buttonsLayout->addSpacerItem(buttonsSpacer);
     m_layout->addLayout(buttonsLayout);
 
     // ignore

@@ -118,8 +118,8 @@ int CaptureToolObjects::findWithRadius(QPainter& painter,
                 continue;
             }
 
-            // Text has spaces inside to need to take a bigger currentRadius for
-            // text objects search
+            // Text has spaces inside, so we need to take a bigger
+            // currentRadius for text objects search
             currentRadius += SEARCH_RADIUS_TEXT_HANDICAP;
         }
 
@@ -129,7 +129,7 @@ int CaptureToolObjects::findWithRadius(QPainter& painter,
                  ++y) {
                 QRgb rgb = image.pixel(x, y);
                 if (rgb != 0) {
-                    // object was found, return it index (layer index)
+                    // object was found, return its index (layer index)
                     return index;
                 }
             }

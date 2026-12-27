@@ -1139,7 +1139,7 @@ void CaptureWidget::wheelEvent(QWheelEvent* e)
      * Touchpad gives the value 2 or more (usually 2-8), it doesn't give
      * too big values like mouse wheel on normal scrolling, so it is almost
      * impossible to scroll. It's easier to calculate number of requests and do
-     * not accept events faster that one in 200ms.
+     * not accept events faster than one in 200ms.
      * */
     int toolSizeOffset = 0;
     if (qAbs(e->angleDelta().y()) >= MOUSE_WHEEL_TRESHOLD) {

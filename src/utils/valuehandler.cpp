@@ -550,9 +550,9 @@ QVariant Region::process(const QVariant& val)
       "[x,\\.\\s]"    // separator ('x', ',', '.', or whitespace)
       "(-?\\d+)"      // number (any sign)
       "[\\+,\\.\\s]*" // separator ('+',',', '.', or whitespace)
-      "(-?\\d+)"      // number (non-negative)
+      "(-?\\d+)"      // number (any sign)
       "[\\+,\\.\\s]*" // separator ('+', ',', '.', or whitespace)
-      "(-?\\d+)"      // number (non-negative)
+      "(-?\\d+)"      // number (any sign)
     );
 
     if (!regex.match(str).hasMatch()) {

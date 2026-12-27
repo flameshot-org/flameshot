@@ -87,7 +87,7 @@ void PixelateTool::process(QPainter& painter, const QPixmap& pixmap)
 
             scene.render(&painter, selection, QRectF());
             blur->setBlurRadius(12);
-            // multiple repeat for make blur effect stronger
+            // repeat multiple times to make the blur effect stronger
             scene.render(&painter, selection, QRectF());
 
         } else {

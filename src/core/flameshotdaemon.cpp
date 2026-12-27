@@ -233,7 +233,7 @@ void FlameshotDaemon::showUpdateNotificationIfAvailable(CaptureWidget* widget)
 
 void FlameshotDaemon::getLatestAvailableVersion()
 {
-    // This features is required for MacOS and Windows user and for Linux users
+    // This feature is required for macOS and Windows users and for Linux users
     // who installed Flameshot not from the repository.
     QNetworkRequest requestCheckUpdates(QUrl(FLAMESHOT_APP_VERSION_URL));
     if (nullptr == m_networkCheckUpdates) {
@@ -284,7 +284,7 @@ void FlameshotDaemon::checkForUpdates()
  * @brief Return the daemon instance.
  *
  * If this instance of flameshot is the daemon, a singleton instance of
- * `FlameshotDaemon` is returned. As a side effect`start` will called if it
+ * `FlameshotDaemon` is returned. As a side effect, `start` will be called if it
  * wasn't called earlier. If this instance of flameshot is not the daemon,
  * `nullptr` is returned.
  *

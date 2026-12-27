@@ -1,7 +1,7 @@
 Name:    flameshot
 Version: 15.0.0
 Release: 1%{?dist}
-Summary: Powerful yet simple to use screenshot software
+Summary: Powerful yet simple-to-use screenshot software
 
 License: GPL-3.0-or-later
 URL:     https://github.com/flameshot-org/flameshot
@@ -63,7 +63,7 @@ Recommends: (xdg-desktop-portal-kde%{?_isa} if plasma-workspace-wayland%{?_isa})
 Recommends: (xdg-desktop-portal-wlr%{?_isa} if wlroots%{?_isa})
 
 %description
-Powerful and simple to use screenshot software with built-in
+Powerful and simple-to-use screenshot software with built-in
 editor with advanced features.
 
 Features:
