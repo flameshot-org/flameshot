@@ -11,6 +11,10 @@
 #include <QVersionNumber>
 #include <QWindow>
 
+#if defined(Q_OS_MACOS)
+#include <sys/types.h>
+#endif
+
 class ConfigWindow;
 class InfoWindow;
 class CaptureLauncher;
@@ -100,6 +104,7 @@ public:
 private:
     void onWindowVisibilityChanged(QWindow::Visibility newVisibility);
     int m_dockIconVisibleCount = 0;
+    pid_t m_appToRestore = 0;
 #endif
 
 #if (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
