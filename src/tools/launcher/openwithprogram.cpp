@@ -28,7 +28,7 @@ void showOpenWithMenu(const QPixmap& capture)
     if (!ok) {
         QMessageBox::about(nullptr,
                            QObject::tr("Error"),
-                           QObject::tr("Unable to write in") +
+                           QObject::tr("Unable to write in") + " " +
                              QDir::tempPath());
         return;
     }

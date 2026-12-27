@@ -241,8 +241,8 @@ ConfigHandler::ConfigHandler()
                          &QFileSystemWatcher::fileChanged,
                          this,
                          [this](const QString& fileName) {
-                             emit getInstance()->fileChanged();
-                             
+                             emit getInstance() -> fileChanged();
+
                              if (QFile(fileName).exists()) {
                                  m_configWatcher->addPath(fileName);
                              }
