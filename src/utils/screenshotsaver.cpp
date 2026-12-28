@@ -32,8 +32,11 @@
 #include <QTimer>
 #include <qimagewriter.h>
 #include <qmimedatabase.h>
+#include <utility>
+
 #if defined(Q_OS_MACOS)
 #include "widgets/capture/capturewidget.h"
+#include <QColorSpace>
 #include <QUtiMimeConverter>
 
 namespace {
@@ -93,6 +96,32 @@ void ensureEncodedImageUtiConverter()
     static EncodedImageUtiConverter converter;
 }
 } // namespace
+
+QPixmap cropScreenshot(const QPixmap& capture,
+                       const QRect& selection,
+                       const QPixmap* original)
+{
+    const QRect area = selection.isEmpty()
+                         ? capture.rect()
+                         : selection.intersected(capture.rect());
+    if (area.isEmpty()) {
+        return {};
+    }
+
+    // A QPixmap copy can discard the profile, including when a painter
+    // detaches a shared pixmap to draw annotations.
+    QImage image = capture.toImage();
+    if (area != image.rect()) {
+        image = image.copy(area);
+    }
+    if (original) {
+        const QColorSpace colorSpace = original->toImage().colorSpace();
+        if (colorSpace.isValid() && colorSpace != image.colorSpace()) {
+            image.setColorSpace(colorSpace);
+        }
+    }
+    return QPixmap::fromImage(std::move(image));
+}
 #endif
 
 bool saveToFilesystem(const QPixmap& capture,
