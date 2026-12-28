@@ -406,6 +406,8 @@ After following all those steps above, `flameshot` will open without problems in
 
 - [Scoop](https://github.com/ScoopInstaller/Extras/blob/master/bucket/flameshot.json): `scoop install flameshot`
 
+The MSI installs Flameshot for all users. When upgrading from an older MSI that installed shortcuts for only one user, uninstall that version before installing the new MSI.
+
 <details>
   <summary>Expand this section to see what distros are using an up to date version of flameshot</summary>
   <a href="https://repology.org/metapackage/flameshot/versions">
