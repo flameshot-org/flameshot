@@ -271,7 +271,8 @@ QPixmap ScreenGrabber::selectMonitorAndCrop(const QPixmap& fullScreenshot,
     // If there's only one monitor, skip selection
     const QList<QScreen*> screens = QGuiApplication::screens();
     if (screens.size() == 1) {
-        return cropToMonitor(fullScreenshot, 0);
+        m_selectedMonitor = 0;
+        return cropToMonitor(fullScreenshot, m_selectedMonitor);
     }
 
     // The interactive capture follows the cursor with
