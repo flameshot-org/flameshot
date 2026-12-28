@@ -36,6 +36,7 @@ target_sources(
   flameshot
   PRIVATE request.h
           request.cpp
+          filemanagerutils.cpp
 )
 ENDIF()
 
