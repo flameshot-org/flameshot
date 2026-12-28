@@ -60,11 +60,13 @@ target_sources(flameshot PRIVATE undo/undotool.h undo/undotool.cpp)
 target_sources(
   flameshot
   PRIVATE abstractactiontool.cpp
+          abstractdrawingtool.cpp
           abstractpathtool.cpp
           abstracttwopointtool.cpp
           capturecontext.cpp
           toolfactory.cpp
           abstractactiontool.h
+          abstractdrawingtool.h
           abstractpathtool.h
           abstracttwopointtool.h
           capturetool.h

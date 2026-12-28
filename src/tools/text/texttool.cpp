@@ -10,7 +10,7 @@
 #define MAX_INFO_LENGTH 24
 
 TextTool::TextTool(QObject* parent)
-  : CaptureTool(parent)
+  : AbstractDrawingTool(parent)
   , m_size(1)
 {
     QString fontFamily = ConfigHandler().fontFamily();
@@ -255,7 +255,6 @@ void TextTool::drawMove(const QPoint& point)
 
 void TextTool::drawStart(const CaptureContext& context)
 {
-    m_color = context.color;
     m_size = context.toolSize;
     emit requestAction(REQ_ADD_CHILD_WIDGET);
 }

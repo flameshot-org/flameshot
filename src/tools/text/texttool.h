@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "tools/capturetool.h"
+#include "tools/abstractdrawingtool.h"
 #include "tools/text/textconfig.h"
 
 #include <QPoint>
@@ -12,7 +12,7 @@
 class TextWidget;
 class TextConfig;
 
-class TextTool : public CaptureTool
+class TextTool : public AbstractDrawingTool
 {
     Q_OBJECT
 public:
@@ -75,7 +75,6 @@ private:
     QString m_text;
     QString m_textOld;
     int m_size;
-    QColor m_color;
     QRect m_textArea;
     QPointer<TextWidget> m_widget;
     QPointer<TextConfig> m_confW;

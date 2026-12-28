@@ -43,6 +43,7 @@ class UpdateNotificationWidget;
 #endif
 class UtilityPanel;
 class SidePanelWidget;
+class AbstractDrawingTool;
 class OverlayMessage;
 
 class CaptureWidget : public QWidget
