@@ -52,6 +52,9 @@ public:
     void setSelectedMonitor(int monitorIndex);
     int selectedMonitor() const;
     bool hasSelectedMonitor() const;
+    void setCaptureCursor(bool captureCursor);
+    bool captureCursor() const;
+    bool hasCaptureCursor() const;
 
 private:
     CaptureMode m_mode;
@@ -62,6 +65,8 @@ private:
     QRect m_pinWindowGeometry, m_initialSelection;
     int m_selectedMonitor;
     bool m_hasSelectedMonitor;
+    bool m_captureCursor;
+    bool m_hasCaptureCursor;
 
     CaptureRequest() {}
 };

@@ -26,6 +26,7 @@ _flameshot_gui_opts=(
     {-g,--print-geometry}'[Print geometry of the selection in the format WxH+X+Y. Does nothing if raw is specified]'
     "--pin[Pin the capture to the screen]"
     {-s,--accept-on-select}'[Accept capture as soon as a selection is made]'
+    "--capture-cursor[Capture the mouse pointer in the screenshot]"
     {-h,--help}'[Show the available arguments]'
 )
 
@@ -46,6 +47,7 @@ _flameshot_screen_opts=(
     "--region[Screenshot region to select <WxH+X+Y or string>]"
     {-r,--raw}'[Print raw PNG capture]'
     "--pin[Pin the capture to the screen]"
+    "--capture-cursor[Capture the mouse pointer in the screenshot]"
     {-h,--help}'[Show the available arguments]'
 )
 
@@ -62,6 +64,7 @@ _flameshot_full_opts=(
     {-c,--clipboard}'[Save the capture to the clipboard]'
     {-d,--delay}'[Delay time in milliseconds]'
     {-r,--raw}'[Print raw PNG capture]'
+    "--capture-cursor[Capture the mouse pointer in the screenshot]"
     {-h,--help}'[Show the available arguments]'
 )
 

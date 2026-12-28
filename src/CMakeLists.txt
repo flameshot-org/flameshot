@@ -203,6 +203,15 @@ target_link_libraries(
 )
 endif()
 
+if (UNIX AND NOT APPLE)
+  find_package(X11 REQUIRED)
+  if (NOT X11_Xfixes_FOUND OR NOT TARGET X11::Xfixes)
+    message(FATAL_ERROR "libXfixes is required to build Flameshot on Linux")
+  endif()
+  target_compile_definitions(flameshot PRIVATE FLAMESHOT_HAVE_XFIXES=1)
+  target_link_libraries(flameshot X11::Xfixes)
+endif()
+
 if (USE_KDSINGLEAPPLICATION)
   message(STATUS "KDSingleApplication is used!")
   add_compile_definitions(USE_KDSINGLEAPPLICATION=1)
