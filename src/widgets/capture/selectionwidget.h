@@ -6,6 +6,7 @@
 #include <QWidget>
 
 class QPropertyAnimation;
+class QPainter;
 
 class SelectionWidget : public QWidget
 {
@@ -39,6 +40,11 @@ public:
     QRect fullGeometry() const;
 
     QRect rect() const;
+
+#ifdef Q_OS_FREEBSD
+    Q_PROPERTY(QRect selectionGeometry READ geometry WRITE setGeometry)
+    void paintSelection(QPainter& painter);
+#endif
 
 protected:
     bool eventFilter(QObject*, QEvent*) override;
@@ -82,6 +88,11 @@ private:
     void updateCursor();
     void setGeometryByKeyboard(const QRect& r);
 
+    void paintHandles(QPainter& painter);
+#ifdef Q_OS_FREEBSD
+    QRegion decorationRegion();
+    QRect m_selectionGeometry;
+#endif
     QPropertyAnimation* m_animation;
 
     QColor m_color;
