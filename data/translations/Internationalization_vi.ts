@@ -1361,17 +1361,17 @@ Vui lòng xử lí chúng thủ công trong tệp cấu hình.</translation>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="931"/>
         <source>Automatically capture the monitor where the cursor is located instead of showing the monitor selection dialog. This feature is not supported on Wayland.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tự động chụp màn hình nơi con trỏ chuột đang nằm thay vì hiển thị hộp thoại chọn màn hình. Tính năng này không được hỗ trợ trên Wayland.</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="952"/>
         <source>Use legacy X11 screenshot method (deprecated)</source>
-        <translation type="unfinished"></translation>
+        <translation>Sử dụng phương pháp chụp ảnh màn hình X11 cũ (đã lỗi thời)</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="954"/>
         <source>Bypass the freedesktop portal and use Qt&apos;s native X11 screen capture. Enable this if your window manager lacks xdg-desktop-portal (e.g. xmonad, i3). Only effective on X11; ignored on Wayland.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bỏ qua cổng freedesktop và sử dụng tính năng chụp màn hình X11 gốc của Qt. Kích hoạt tính năng này nếu trình quản lý cửa sổ của bạn thiếu xdg-desktop-portal (ví dụ: xmonad, i3). Chỉ có hiệu lực trên X11; bị bỏ qua trên Wayland.</translation>
     </message>
 </context>
 <context>

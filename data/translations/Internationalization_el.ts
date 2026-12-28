@@ -47,7 +47,7 @@
     <message>
         <location filename="../../src/tools/launcher/applaunchertool.cpp" line="33"/>
         <source>Choose an app to open the capture</source>
-        <translation>Επιλέξτε μια εφαρμογή για να ανοίξετε την λήψη</translation>
+        <translation>Επιλέξτε μια εφαρμογή για να ανοίξετε τη λήψη</translation>
     </message>
 </context>
 <context>
@@ -94,7 +94,7 @@
     <message>
         <location filename="../../src/tools/arrow/arrowtool.cpp" line="88"/>
         <source>Set the Arrow as the paint tool</source>
-        <translation>Ορίστε το Βέλος ως εργαλείο ζωγραφικής</translation>
+        <translation>Χρήση του Βέλους ως εργαλείου σχεδίασης</translation>
     </message>
 </context>
 <context>
@@ -122,17 +122,17 @@
     <message>
         <location filename="../../src/widgets/capturelauncher.cpp" line="38"/>
         <source>Full Screen (Current Display)</source>
-        <translation>Πλήρη Οθόνη (Τρέχουσα Οθόνη)</translation>
+        <translation>Πλήρης Οθόνη (Τρέχουσα Οθόνη)</translation>
     </message>
     <message>
         <location filename="../../src/widgets/capturelauncher.cpp" line="41"/>
         <source>Full Screen</source>
-        <translation type="unfinished"></translation>
+        <translation>Πλήρης οθόνη</translation>
     </message>
     <message>
         <location filename="../../src/widgets/capturelauncher.cpp" line="46"/>
         <source>Monitor %1: %2 (%3x%4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Οθόνη %1: %2 (%3x%4)</translation>
     </message>
     <message>
         <source>Full Screen (All Monitors)</source>
@@ -193,7 +193,7 @@
         <location filename="../../src/widgets/capturelauncher.ui" line="71"/>
         <location filename="../../build/src/flameshot_autogen/include/ui_capturelauncher.h" line="184"/>
         <source>Monitor:</source>
-        <translation type="unfinished"></translation>
+        <translation>Οθόνη:</translation>
     </message>
     <message>
         <location filename="../../src/widgets/capturelauncher.ui" line="87"/>
@@ -232,7 +232,7 @@
     <message>
         <location filename="../../src/widgets/capture/capturewidget.cpp" line="483"/>
         <source>Right Click</source>
-        <translation>Δεξί Κλίκ</translation>
+        <translation>Δεξί Κλικ</translation>
     </message>
     <message>
         <location filename="../../src/widgets/capture/capturewidget.cpp" line="483"/>
@@ -242,7 +242,7 @@
     <message>
         <location filename="../../src/widgets/capture/capturewidget.cpp" line="485"/>
         <source>Open side panel</source>
-        <translation>Ανοίξτε το πλαϊνό πλαίσιο</translation>
+        <translation>Ανοίξτε το πλαϊνό πάνελ</translation>
     </message>
     <message>
         <location filename="../../src/widgets/capture/capturewidget.cpp" line="486"/>
@@ -272,7 +272,7 @@
     <message>
         <location filename="../../src/widgets/capture/capturewidget.cpp" line="777"/>
         <source>Flameshot has lost focus. Keyboard shortcuts won&apos;t work until you click somewhere.</source>
-        <translation>Το Flameshot έχει χάσει την εστίαση. Οι συντομεύσεις πληκτρολογίου δεν θα λειτουργήσουν μέχρι να κάνετε κλικ κάπου.</translation>
+        <translation>Το Flameshot δεν είναι το ενεργό παράθυρο. Κάντε κλικ κάπου για να λειτουργήσουν οι συντομεύσεις.</translation>
     </message>
     <message>
         <location filename="../../src/widgets/capture/capturewidget.cpp" line="783"/>
@@ -302,12 +302,12 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/tools/circlecount/circlecounttool.cpp" line="69"/>
         <source>Circle Counter</source>
-        <translation>Κυκλικός Μετρητής</translation>
+        <translation>Αριθμημένος κύκλος</translation>
     </message>
     <message>
         <location filename="../../src/tools/circlecount/circlecounttool.cpp" line="87"/>
         <source>Add an autoincrementing counter bubble</source>
-        <translation>Προσθέτει ένα αυτόματα αυξανόμενο μετρητή φυσαλίδων</translation>
+        <translation>Προσθέτει μια φυσαλίδα με αυτόματα αυξανόμενο αριθμό</translation>
     </message>
 </context>
 <context>
@@ -320,7 +320,7 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/tools/circle/circletool.cpp" line="31"/>
         <source>Set the Circle as the paint tool</source>
-        <translation>Ορίστε τον Κύκλο ως εργαλείο ζωφραφικής</translation>
+        <translation>Χρήση του Κύκλου ως εργαλείου σχεδίασης</translation>
     </message>
 </context>
 <context>
@@ -471,7 +471,7 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="96"/>
         <source>Enter color manually or select it using the color-wheel</source>
-        <translation>Εισαγάγετε το χρώμα χειροκίνητα ή επιλέξτε το χρησιμοποιώντας τον τροχό χρώματος</translation>
+        <translation>Εισαγάγετε το χρώμα ή επιλέξτε το από τον τροχό χρωμάτων</translation>
     </message>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="106"/>
@@ -492,7 +492,7 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="131"/>
         <source>Unable to add preset. Maximum limit reached.</source>
-        <translation>Δεν είναι δυνατή η προσθήκη προκαθορισμένης ρύθμισης. Συμπληρώθηκε το μέγιστο όριο.</translation>
+        <translation>Δεν είναι δυνατή η προσθήκη προεπιλογής. Συμπληρώθηκε το μέγιστο όριο.</translation>
     </message>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="148"/>
@@ -514,7 +514,7 @@ Press Space to open the side panel.</source>
         <location filename="../../src/utils/confighandler.cpp" line="600"/>
         <source>Unrecognized setting: &apos;%1&apos;
 </source>
-        <translation>Μη αναγνωρισμένη ρύθμιση: &apos;% 1&apos;
+        <translation>Μη αναγνωρισμένη ρύθμιση: &apos;%1&apos;
 </translation>
     </message>
     <message>
@@ -528,20 +528,20 @@ Press Space to open the side panel.</source>
         <location filename="../../src/utils/confighandler.cpp" line="651"/>
         <source>Shortcut conflict: &apos;%1&apos; and &apos;%2&apos; have the same shortcut: %3
 </source>
-        <translation>Διένεξη συντομεύσεων: &quot;% 1&quot; και &quot;% 2&quot; έχουν την ίδια συντόμευση: %3
+        <translation>Διένεξη συντομεύσεων: &apos;%1&apos; και &apos;%2&apos; έχουν την ίδια συντόμευση: %3
 </translation>
     </message>
     <message>
         <location filename="../../src/utils/confighandler.cpp" line="689"/>
         <source>Bad value in &apos;%1&apos;. Expected: %2
 </source>
-        <translation>Λάθος τιμή στο &apos;% 1&apos;. Αναμενόμενο: %2
+        <translation>Λάθος τιμή στο &apos;%1&apos;. Αναμενόμενο: %2
 </translation>
     </message>
     <message>
         <location filename="../../src/utils/confighandler.cpp" line="738"/>
         <source>You have successfully resolved the configuration error.</source>
-        <translation>Επιλύσατε με επιτυχία το σφάλμα διαμόρφωσης.</translation>
+        <translation>Το σφάλμα διαμόρφωσης επιλύθηκε με επιτυχία.</translation>
     </message>
     <message>
         <location filename="../../src/utils/confighandler.cpp" line="761"/>
@@ -551,7 +551,7 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/utils/confighandler.cpp" line="816"/>
         <source>Bad config key &apos;%1&apos; in ConfigHandler. Please report this as a bug.</source>
-        <translation>Εσφαλμένο κλειδί διαμόρφωσης &apos;%1&apos; στο ConfigHandler. Αναφέρετε αυτό ως σφάλμα.</translation>
+        <translation>Εσφαλμένο κλειδί διαμόρφωσης &apos;%1&apos; στο ConfigHandler. Αναφέρετέ το ως σφάλμα.</translation>
     </message>
 </context>
 <context>
@@ -591,9 +591,9 @@ Press Space to open the side panel.</source>
         <source>Some keyboard shortcuts have conflicts.
 This will NOT prevent flameshot from starting.
 Please solve them manually in the configuration file.</source>
-        <translation>Ορισμένες συντομεύσεις πληκτρολογίου έχουν διενέξεις.
-Αυτό ΔΕΝ θα εμποδίσει την εκκίνηση του flameshot.
-Επιλύστε τα με μη αυτόματο τρόπο στο αρχείο ρυθμίσεων.</translation>
+        <translation>Υπάρχουν διενέξεις συντομεύσεων πληκτρολογίου.
+Αυτό ΔΕΝ εμποδίζει την εκκίνηση του flameshot.
+Επιλύστε τις χειροκίνητα στο αρχείο διαμόρφωσης.</translation>
     </message>
     <message>
         <location filename="../../src/config/configresolver.cpp" line="111"/>
@@ -608,7 +608,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/configresolver.cpp" line="124"/>
         <source>Details</source>
-        <translation>Λεπτομέριες</translation>
+        <translation>Λεπτομέρειες</translation>
     </message>
 </context>
 <context>
@@ -742,7 +742,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/tools/exit/exittool.cpp" line="34"/>
         <source>Leave the capture screen</source>
-        <translation>Αφήστε την οθόνη λήψης</translation>
+        <translation>Έξοδος από την οθόνη λήψης</translation>
     </message>
 </context>
 <context>
@@ -803,7 +803,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/core/flameshot.cpp" line="122"/>
         <source>Unable to close active modal widgets</source>
-        <translation>Δεν είναι δυνατό το κλείσιμο των ενεργών γραφικών στοιχείων</translation>
+        <translation>Δεν είναι δυνατό το κλείσιμο των ενεργών παραθύρων διαλόγου</translation>
     </message>
     <message>
         <location filename="../../src/core/flameshot.cpp" line="441"/>
@@ -955,7 +955,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="301"/>
         <source>Show the side panel button</source>
-        <translation>Εμφάνιση του κουμπιού του πλαϊνού πίνακα</translation>
+        <translation>Εμφάνιση του κουμπιού του πλαϊνού πάνελ</translation>
     </message>
     <message>
         <source>Show the side panel toggle button in the capture mode.</source>
@@ -964,12 +964,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="314"/>
         <source>Show desktop notifications</source>
-        <translation>Εμφάνιση ειδοποιήσεων στην επιφάνειας εργασίας</translation>
+        <translation>Εμφάνιση ειδοποιήσεων στην επιφάνεια εργασίας</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="339"/>
         <source>Show tray icon</source>
-        <translation>Εμφάνιση εικονιδίου tray</translation>
+        <translation>Εμφάνιση εικονιδίου στην περιοχή ειδοποιήσεων</translation>
     </message>
     <message>
         <source>Show the systemtray icon</source>
@@ -978,7 +978,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="352"/>
         <source>Confirmation required to delete screenshot from the latest uploads</source>
-        <translation>Απαιτείται επιβεβαίωση για τη διαγραφή στιγμιότυπου οθόνης από τις πιο πρόσφατες μεταφορτώσεις</translation>
+        <translation>Επιβεβαίωση για διαγραφή πρόσφατων μεταφορτώσεων</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="367"/>
@@ -1003,7 +1003,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="411"/>
         <source>Allow multiple flameshot GUI instances simultaneously</source>
-        <translation>Επιτρέψτε πολλαπλές παρουσίες GUI flameshot ταυτόχρονα</translation>
+        <translation>Πολλαπλές ταυτόχρονες παρουσίες του GUI</translation>
     </message>
     <message>
         <source>This allows you to take screenshots of flameshot itself for example.</source>
@@ -1029,12 +1029,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="476"/>
         <source>Use large predefined color palette</source>
-        <translation>Χρησιμοποιήστε μεγάλη προκαθορισμένη παλέτα χρωμάτων</translation>
+        <translation>Χρήση μεγάλης προκαθορισμένης παλέτας χρωμάτων</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="500"/>
         <source>Copy URL after upload</source>
-        <translation>Αντιγράψτε τη διεύθυνση URL μετά τη μεταφόρτωση</translation>
+        <translation>Αντιγραφή διεύθυνσης URL μετά τη μεταφόρτωση</translation>
     </message>
     <message>
         <source>Copy URL and close window after upload</source>
@@ -1052,22 +1052,22 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="277"/>
         <source>Show the help message at the beginning in the capture mode</source>
-        <translation>Εμφανίστε το μήνυμα βοήθειας στην αρχή στη λειτουργία λήψης</translation>
+        <translation>Εμφάνιση μηνύματος βοήθειας στην έναρξη της λήψης</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="287"/>
         <source>Use last region for GUI mode</source>
-        <translation>Χρησιμοποιήστε την τελευταία περιοχή</translation>
+        <translation>Χρήση της τελευταίας περιοχής στη λειτουργία GUI</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="289"/>
         <source>Use the last region as the default selection for the next screenshot in GUI mode</source>
-        <translation type="unfinished">Χρησιμοποιεί την τελευταία περιοχή ως προεπιλεγμένη επιλογή για το επόμενο στιγμιότυπο οθόνης</translation>
+        <translation>Προεπιλογή της τελευταίας περιοχής στην επόμενη λήψη GUI</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="303"/>
         <source>Show the side panel toggle button in the capture mode</source>
-        <translation>Εμφάνιση του κουμπιού εναλλαγής του πλαϊνού πίνακα στη λειτουργία λήψης</translation>
+        <translation>Εμφάνιση του κουμπιού εναλλαγής του πλαϊνού πάνελ στη λειτουργία λήψης</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="315"/>
@@ -1077,7 +1077,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="326"/>
         <source>Show abort notifications</source>
-        <translation>Εμφάνιση ειδοποίησεων ακύρωσης</translation>
+        <translation>Εμφάνιση ειδοποιήσεων ακύρωσης</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="327"/>
@@ -1087,7 +1087,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="340"/>
         <source>Show icon in the system tray</source>
-        <translation>Εμφάνιση εικονιδίου στο tray συστήματος</translation>
+        <translation>Εμφάνιση εικονιδίου στην περιοχή ειδοποιήσεων</translation>
     </message>
     <message>
         <source>Use grim to capture screenshots</source>
@@ -1100,12 +1100,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="355"/>
         <source>Ask for confirmation to delete screenshot from the latest uploads</source>
-        <translation>Ζητήστε επιβεβαίωση για τη διαγραφή στιγμιότυπου οθόνης από τις πιο πρόσφατες μεταφορτώσεις</translation>
+        <translation>Επιβεβαίωση πριν από τη διαγραφή πρόσφατης μεταφόρτωσης</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="398"/>
         <source>Check for updates automatically</source>
-        <translation>Έλεγχος ενημερώσεων αυτόματα</translation>
+        <translation>Αυτόματος έλεγχος για ενημερώσεις</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="412"/>
@@ -1119,12 +1119,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="451"/>
         <source>Show the welcome message box in the middle of the screen while taking a screenshot</source>
-        <translation>Εμφάνιση του πλαισίου μηνύματος καλωσορίσματος στη μέση της οθόνης κατά τη λήψη ενός στιγμιότυπου οθόνης</translation>
+        <translation>Εμφάνιση μηνύματος καλωσορίσματος στη μέση της οθόνης κατά τη λήψη</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="478"/>
         <source>Use a large predefined color palette</source>
-        <translation>Χρήση μιας μεγάλης προκαθορισμένης παλέτα χρωμάτων</translation>
+        <translation>Χρήση μιας μεγάλης προκαθορισμένης παλέτας χρωμάτων</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="488"/>
@@ -1142,27 +1142,27 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="424"/>
         <source>Automatically unload from memory when it is not needed</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτόματη αποδέσμευση από τη μνήμη όταν δεν χρειάζεται</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="425"/>
         <source>Automatically close daemon (background process) when it is not needed</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτόματος τερματισμός του daemon (παρασκήνιο) όταν δεν χρειάζεται</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="436"/>
         <source>Launch in background at startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκτέλεση στο παρασκήνιο κατά την εκκίνηση</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="437"/>
         <source>Launch Flameshot daemon (background process) when computer is booted</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκκίνηση του daemon του Flameshot (παρασκήνιο) μαζί με τον υπολογιστή</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="462"/>
         <source>Ask before quit capture</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιβεβαίωση πριν από την ακύρωση της λήψης</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="465"/>
@@ -1182,12 +1182,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="514"/>
         <source>After copying the screenshot, save it to a file as well</source>
-        <translation>Αφού αντιγράψετε το στιγμιότυπο οθόνης, αποθηκεύστε το και σε αρχείο</translation>
+        <translation>Αποθήκευση και σε αρχείο μετά την αντιγραφή</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="521"/>
         <source>Save Path</source>
-        <translation>Αποθήκευση Διαδρομής</translation>
+        <translation>Διαδρομή αποθήκευσης</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="537"/>
@@ -1197,7 +1197,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="545"/>
         <source>Use fixed path for screenshots to save</source>
-        <translation>Χρησιμοποιήστε σταθερή διαδρομή για στιγμιότυπα οθόνης για αποθήκευση</translation>
+        <translation>Χρήση σταθερής διαδρομής για την αποθήκευση στιγμιότυπων οθόνης</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="557"/>
@@ -1207,17 +1207,17 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="586"/>
         <source>Latest Uploads Max Size</source>
-        <translation>Τελευταίες Μεταφορτώσεις Μέγιστο Μέγεθος</translation>
+        <translation>Μέγιστο πλήθος τελευταίων μεταφορτώσεων</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="608"/>
         <source>Imgur Application Client ID</source>
-        <translation>Κλειδί API Imgur</translation>
+        <translation>Client ID εφαρμογής Imgur</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="639"/>
         <source>Undo limit</source>
-        <translation>Αναίρεση Ορίου</translation>
+        <translation>Όριο αναιρέσεων</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="668"/>
@@ -1227,7 +1227,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="675"/>
         <source>Use lossy JPG format for clipboard (lossless PNG default)</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήση απωλεστικής μορφής JPG για το πρόχειρο (προεπιλογή: μη απωλεστική PNG)</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="702"/>
@@ -1242,12 +1242,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="714"/>
         <source>Anti-aliasing image when zoom the pinned image</source>
-        <translation>Anti-aliasing της εικόνας κατά τη μεγέθυνση της καρφιτσωμένης εικόνας</translation>
+        <translation>Εξομάλυνση καρφιτσωμένης εικόνας στη μεγέθυνση</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="716"/>
         <source>After zooming the pinned image, should the image get smoothened or stay pixelated</source>
-        <translation>Μετά τη μεγέθυνση της καρφιτσωμένης εικόνας, θέλετε η εικόνα να εξομαλυνθεί ή να παραμείνει pixelated</translation>
+        <translation>Εξομάλυνση της καρφιτσωμένης εικόνας μετά τη μεγέθυνση, αντί για ορατά pixel</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="727"/>
@@ -1258,7 +1258,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="745"/>
         <source>Choose a Folder</source>
-        <translation>Επιλέξτε ένα Φάκελο</translation>
+        <translation>Επιλέξτε έναν Φάκελο</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="754"/>
@@ -1273,7 +1273,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="764"/>
         <source>Enable a magnifier while selecting the screenshot area</source>
-        <translation>Ενεργοποιήστε έναν μεγεθυντικό φακό ενώ επιλέγετε την περιοχή στιγμιότυπου οθόνης</translation>
+        <translation>Μεγεθυντικός φακός κατά την επιλογή περιοχής</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="775"/>
@@ -1283,107 +1283,107 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="776"/>
         <source>Make the magnifier to be square-shaped</source>
-        <translation>Κάντε τον μεγεθυντικό φακό να έχει τετράγωνο σχήμα</translation>
+        <translation>Τετράγωνο σχήμα για τον μεγεθυντικό φακό</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="792"/>
         <source>Milliseconds before geometry display hides; 0 means do not hide</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρόνος έως την απόκρυψη της γεωμετρίας σε ms· 0 για μόνιμη εμφάνιση</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="795"/>
         <source>Set geometry display timeout (ms)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ορισμός χρόνου εμφάνισης γεωμετρίας (ms)</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="803"/>
         <source>Selection Geometry Display</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση γεωμετρίας επιλογής</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="810"/>
         <source>Display Location</source>
-        <translation type="unfinished"></translation>
+        <translation>Θέση εμφάνισης</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="813"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Καμία</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="814"/>
         <source>Top Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Επάνω αριστερά</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="816"/>
         <source>Top Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Επάνω δεξιά</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="818"/>
         <source>Bottom Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάτω αριστερά</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="820"/>
         <source>Bottom Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Κάτω δεξιά</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="822"/>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Κέντρο</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="847"/>
         <source>Quality range of 0-100; Higher number is better quality and larger file size</source>
-        <translation type="unfinished"></translation>
+        <translation>Ποιότητα 0-100. Μεγαλύτερη τιμή: καλύτερη ποιότητα, μεγαλύτερο αρχείο</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="851"/>
         <source>JPEG Quality</source>
-        <translation type="unfinished"></translation>
+        <translation>Ποιότητα JPEG</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="862"/>
         <source>Reverse arrow</source>
-        <translation type="unfinished"></translation>
+        <translation>Αντίστροφο βέλος</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="863"/>
         <source>Draw the arrow head first</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχεδίαση της αιχμής του βέλους πρώτα</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="872"/>
         <source>Insecure Pixelate</source>
-        <translation type="unfinished"></translation>
+        <translation>Μη ασφαλές Pixelate</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="874"/>
         <source>Draw the pixelation effect in an insecure but more asethetic way.</source>
-        <translation type="unfinished"></translation>
+        <translation>Σχεδίαση του εφέ pixelate με μη ασφαλή αλλά πιο καλαίσθητο τρόπο.</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="929"/>
         <source>Capture active monitor (skip monitor selection)</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη ενεργής οθόνης (παράλειψη επιλογής οθόνης)</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="931"/>
         <source>Automatically capture the monitor where the cursor is located instead of showing the monitor selection dialog. This feature is not supported on Wayland.</source>
-        <translation type="unfinished"></translation>
+        <translation>Αυτόματη λήψη της οθόνης με τον κέρσορα, χωρίς διάλογο επιλογής. Δεν υποστηρίζεται στο Wayland.</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="952"/>
         <source>Use legacy X11 screenshot method (deprecated)</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήση παλαιάς μεθόδου λήψης X11 (παρωχημένη)</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="954"/>
         <source>Bypass the freedesktop portal and use Qt&apos;s native X11 screen capture. Enable this if your window manager lacks xdg-desktop-portal (e.g. xmonad, i3). Only effective on X11; ignored on Wayland.</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήση της εγγενούς λήψης X11 του Qt αντί του freedesktop portal. Για διαχειριστές παραθύρων χωρίς xdg-desktop-portal (π.χ. xmonad, i3). Μόνο για X11· αγνοείται στο Wayland.</translation>
     </message>
 </context>
 <context>
@@ -1555,7 +1555,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/tools/imgupload/imguploadertool.cpp" line="33"/>
         <source>Upload the selection</source>
-        <translation>Ανεβάστε την επιλογή</translation>
+        <translation>Μεταφόρτωση της επιλογής</translation>
     </message>
 </context>
 <context>
@@ -1615,7 +1615,7 @@ Please solve them manually in the configuration file.</source>
         <location filename="../../src/widgets/infowindow.ui" line="14"/>
         <location filename="../../build/src/flameshot_autogen/include/ui_infowindow.h" line="116"/>
         <source>About</source>
-        <translation>Σχετικά με</translation>
+        <translation>Σχετικά</translation>
     </message>
     <message>
         <location filename="../../src/widgets/infowindow.ui" line="26"/>
@@ -1734,7 +1734,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/tools/invert/inverttool.cpp" line="36"/>
         <source>Set Inverter as the paint tool</source>
-        <translation>Ρυθμίστε την Αντιστροφή ως εργαλείο ζωγραφικής</translation>
+        <translation>Χρήση της Αντιστροφής ως εργαλείου σχεδίασης</translation>
     </message>
 </context>
 <context>
@@ -1747,7 +1747,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/tools/line/linetool.cpp" line="33"/>
         <source>Set the Line as the paint tool</source>
-        <translation>Ορίστε τη Γραμμή ως εργαλείο ζωγραφικής</translation>
+        <translation>Χρήση της Γραμμής ως εργαλείου σχεδίασης</translation>
     </message>
 </context>
 <context>
@@ -1755,12 +1755,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/tools/marker/markertool.cpp" line="24"/>
         <source>Marker</source>
-        <translation>Marker</translation>
+        <translation>Μαρκαδόρος</translation>
     </message>
     <message>
         <location filename="../../src/tools/marker/markertool.cpp" line="34"/>
         <source>Set the Marker as the paint tool</source>
-        <translation>Ορίστε το Marker ως εργαλείο ζωγραφικής</translation>
+        <translation>Χρήση του Μαρκαδόρου ως εργαλείου σχεδίασης</translation>
     </message>
 </context>
 <context>
@@ -1769,7 +1769,8 @@ Please solve them manually in the configuration file.</source>
         <location filename="../../src/utils/monitorpreview.cpp" line="31"/>
         <source>Monitor %1: %2
 Click to select</source>
-        <translation type="unfinished"></translation>
+        <translation>Οθόνη %1: %2
+Κάντε κλικ για επιλογή</translation>
     </message>
 </context>
 <context>
@@ -1795,7 +1796,7 @@ Click to select</source>
     <message>
         <location filename="../../src/tools/pencil/penciltool.cpp" line="28"/>
         <source>Set the Pencil as the paint tool</source>
-        <translation>Ορίστε το Μολύβι ως εργαλείο ζωγραφικής</translation>
+        <translation>Χρήση του Μολυβιού ως εργαλείου σχεδίασης</translation>
     </message>
 </context>
 <context>
@@ -1803,7 +1804,7 @@ Click to select</source>
     <message>
         <location filename="../../src/tools/pin/pintool.cpp" line="24"/>
         <source>Pin Tool</source>
-        <translation>Εργαλείο Καρφίτσας</translation>
+        <translation>Καρφίτσωμα</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pintool.cpp" line="34"/>
@@ -1816,7 +1817,7 @@ Click to select</source>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="282"/>
         <source>Context menu</source>
-        <translation>Γενικό πλαίσιο μενού</translation>
+        <translation>Μενού περιβάλλοντος</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="284"/>
@@ -1826,32 +1827,32 @@ Click to select</source>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="291"/>
         <source>Save to file</source>
-        <translation>Αποθήκευση στο αρχείο</translation>
+        <translation>Αποθήκευση σε αρχείο</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="298"/>
         <source>Rotate Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιστροφή δεξιά</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="303"/>
         <source>Rotate Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Περιστροφή αριστερά</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="308"/>
         <source>Increase Opacity</source>
-        <translation type="unfinished"></translation>
+        <translation>Αύξηση αδιαφάνειας</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="315"/>
         <source>Decrease Opacity</source>
-        <translation type="unfinished"></translation>
+        <translation>Μείωση αδιαφάνειας</translation>
     </message>
     <message>
         <location filename="../../src/tools/pin/pinwidget.cpp" line="322"/>
         <source>Close</source>
-        <translation type="unfinished">Κλείσιμο</translation>
+        <translation>Κλείσιμο</translation>
     </message>
 </context>
 <context>
@@ -1864,7 +1865,7 @@ Click to select</source>
     <message>
         <location filename="../../src/tools/pixelate/pixelatetool.cpp" line="38"/>
         <source>Set Pixelate as the paint tool.</source>
-        <translation type="unfinished"></translation>
+        <translation>Χρήση του Pixelate ως εργαλείου σχεδίασης.</translation>
     </message>
     <message>
         <source>Set Pixelate as the paint tool</source>
@@ -1876,12 +1877,12 @@ Click to select</source>
     <message>
         <location filename="../../build/_deps/kdsingleapplication-src/examples/widgetsingleapplication/primaryinstancewidget.cpp" line="21"/>
         <source>Primary instance</source>
-        <translation type="unfinished"></translation>
+        <translation>Κύρια παρουσία</translation>
     </message>
     <message>
         <location filename="../../build/_deps/kdsingleapplication-src/examples/widgetsingleapplication/primaryinstancewidget.cpp" line="22"/>
         <source>&lt;b&gt;Primary instance.&lt;/b&gt; Messages received from secondaries:</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Κύρια παρουσία.&lt;/b&gt; Μηνύματα από δευτερεύουσες:</translation>
     </message>
 </context>
 <context>
@@ -1934,7 +1935,7 @@ Click to select</source>
     <message>
         <location filename="../../src/utils/screenshotsaver.cpp" line="369"/>
         <source>Save Error</source>
-        <translation>Αποθήκευση Σφάλματος</translation>
+        <translation>Σφάλμα αποθήκευσης</translation>
     </message>
     <message>
         <location filename="../../src/utils/screenshotsaver.cpp" line="64"/>
@@ -1961,7 +1962,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="269"/>
         <source>See</source>
-        <translation>Δες</translation>
+        <translation>Δείτε</translation>
     </message>
     <message>
         <source>Capture the entire desktop.</source>
@@ -1970,7 +1971,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="275"/>
         <source>Open the capture launcher.</source>
-        <translation>Ανοίξτε τον εκκινητή καταγραφής.</translation>
+        <translation>Ανοίξτε τον εκκινητή λήψης.</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="278"/>
@@ -1993,12 +1994,12 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="273"/>
         <source>Capture screenshot of all monitors at the same time.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη στιγμιότυπου όλων των οθονών ταυτόχρονα.</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="283"/>
         <source>Capture a screenshot of the specified monitor.</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη στιγμιότυπου της καθορισμένης οθόνης.</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="288"/>
@@ -2047,7 +2048,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="312"/>
         <source>Enable or disable the trayicon</source>
-        <translation>Ενεργοποιήστε ή απενεργοποιήστε το εικονίδιο tray</translation>
+        <translation>Ενεργοποίηση ή απενεργοποίηση του εικονιδίου στην περιοχή ειδοποιήσεων</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="316"/>
@@ -2057,7 +2058,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="320"/>
         <source>Enable or disable the notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Ενεργοποίηση ή απενεργοποίηση των ειδοποιήσεων</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="323"/>
@@ -2077,7 +2078,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="333"/>
         <source>Define the contrast UI color</source>
-        <translation>Καθορίστε το χρώμα του αντίθεσης διεπαφής χρήστη</translation>
+        <translation>Καθορίστε το χρώμα αντίθεσης της διεπαφής χρήστη</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="336"/>
@@ -2097,7 +2098,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="349"/>
         <source>Interactively select and edit the screenshot region</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαδραστική επιλογή και επεξεργασία της περιοχής του στιγμιότυπου οθόνης</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="366"/>
@@ -2107,7 +2108,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="369"/>
         <source>Invalid region, use &apos;WxH+X+Y&apos; or &apos;all&apos; or &apos;screen0/screen1/...&apos;.</source>
-        <translation>Μη έγκυρη περιοχή, χρησιμοποιήστε &apos;WxH+X+Y&apos; ή &apos;όλες&apos; ή &apos;οθόνη0/οθόνη1/...&apos;.</translation>
+        <translation>Μη έγκυρη περιοχή, χρησιμοποιήστε &apos;WxH+X+Y&apos; ή &apos;all&apos; ή &apos;screen0/screen1/...&apos;.</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="382"/>
@@ -2137,13 +2138,13 @@ Click to select</source>
 - #RRRRGGGGBBBB
 - Named colors like &apos;blue&apos; or &apos;red&apos;
 You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
-        <translation>Μη έγκυρο χρώμα, αυτή η σημαία υποστηρίζει τις ακόλουθες μορφές:
-- #RGB (καθένα από τα R, G και B είναι ένα μόνο εξαψήφιο)
+        <translation>Μη έγκυρο χρώμα, αυτή η επιλογή υποστηρίζει τις ακόλουθες μορφές:
+- #RGB (καθένα από τα R, G και B είναι ένα μόνο δεκαεξαδικό ψηφίο)
 - #RRGGBB
 - #RRRGGGBBB
 - #RRRRGGGGBBBB
-- Ονομασμένα χρώματα όπως &quot;μπλε&quot; ή &quot;κόκκινο&quot;
-Ίσως χρειαστεί να ξεφύγετε από το σύμβολο &quot;#&quot; όπως στο &quot;\#FFF&quot;</translation>
+- Ονομασμένα χρώματα όπως &apos;blue&apos; ή &apos;red&apos;
+Ίσως χρειαστεί να κάνετε escape το σύμβολο &quot;#&quot; όπως στο &quot;\#FFF&quot;</translation>
     </message>
     <message>
         <source>Invalid delay, it must be higher than 0</source>
@@ -2181,7 +2182,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/core/flameshot.cpp" line="418"/>
         <source>Full screen screenshot pinned to screen</source>
-        <translation>Στιγμιότυπο πλήρης οθόνης καρφιτσώθηκε στην οθόνη</translation>
+        <translation>Στιγμιότυπο πλήρους οθόνης καρφιτσώθηκε στην οθόνη</translation>
     </message>
     <message>
         <source>URL copied to clipboard.</source>
@@ -2203,12 +2204,12 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/cli/commandlineparser.cpp" line="68"/>
         <source>Subcommands</source>
-        <translation type="unfinished"></translation>
+        <translation>Υποεντολές</translation>
     </message>
     <message>
         <location filename="../../src/cli/commandlineparser.cpp" line="328"/>
         <source>subcommands</source>
-        <translation type="unfinished"></translation>
+        <translation>υποεντολές</translation>
     </message>
     <message>
         <location filename="../../src/cli/commandlineparser.cpp" line="329"/>
@@ -2223,12 +2224,12 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/cli/commandlineparser.cpp" line="334"/>
         <source>Per default runs Flameshot in the background and adds a tray icon for configuration.</source>
-        <translation>Από προεπιλογή εκτελείται το Flameshot στο παρασκήνιο και προσθέτει ένα εικονίδιο tray για διαμόρφωση.</translation>
+        <translation>Από προεπιλογή εκτελείται στο παρασκήνιο, με εικονίδιο διαμόρφωσης στην περιοχή ειδοποιήσεων.</translation>
     </message>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="83"/>
         <source>Hello, I&apos;m here! Click icon in the tray to take a screenshot or click with a right button to see more options.</source>
-        <translation>Γεια σας, είμαι εδώ! Κάντε κλικ στο εικονίδιο tray για να τραβήξετε ένα στιγμιότυπο οθόνης ή κάντε κλικ με το δεξί κουμπί για να δείτε περισσότερες επιλογές.</translation>
+        <translation>Γεια σας, είμαι εδώ! Κάντε κλικ στο εικονίδιο για λήψη ή δεξί κλικ για περισσότερες επιλογές.</translation>
     </message>
     <message>
         <source>Toggle side panel</source>
@@ -2281,7 +2282,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="208"/>
         <source>Quit capture</source>
-        <translation>Κλείστε την λήψη</translation>
+        <translation>Ακύρωση λήψης</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="224"/>
@@ -2291,7 +2292,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="219"/>
         <source>Capture screen</source>
-        <translation>Καταγραφή οθόνης</translation>
+        <translation>Λήψη οθόνης</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="233"/>
@@ -2301,7 +2302,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="234"/>
         <source>Change the tool&apos;s size</source>
-        <translation>Αλλάξτε το μέγεθος των εργαλείων</translation>
+        <translation>Αλλάξτε το μέγεθος του εργαλείου</translation>
     </message>
     <message>
         <source>Change the tool&apos;s thickness</source>
@@ -2313,12 +2314,12 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/tools/rectangle/rectangletool.cpp" line="23"/>
         <source>Rectangle</source>
-        <translation>Ορθογώνιο παραλληλόγραμμο</translation>
+        <translation>Ορθογώνιο</translation>
     </message>
     <message>
         <location filename="../../src/tools/rectangle/rectangletool.cpp" line="33"/>
         <source>Set the Rectangle as the paint tool</source>
-        <translation>Ορίστε το Ορθογώνιο ως εργαλείο ζωγραφικής</translation>
+        <translation>Χρήση του Ορθογωνίου ως εργαλείου σχεδίασης</translation>
     </message>
 </context>
 <context>
@@ -2364,37 +2365,37 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="61"/>
         <source>Could not locate the `org.freedesktop.portal.Desktop` service</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν ήταν δυνατός ο εντοπισμός της υπηρεσίας `org.freedesktop.portal.Desktop`</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="109"/>
         <source>Screenshot portal timed out after 30 seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>Το portal στιγμιότυπων δεν ανταποκρίθηκε εντός 30 δευτερολέπτων</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="132"/>
         <source>FreeDesktop portal screenshot size: %1x%2, DPR: %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Μέγεθος στιγμιότυπου από το FreeDesktop portal: %1x%2, DPR: %3</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="159"/>
         <source>Capture Active Monitor is not supported on Wayland due to Wayland security model.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η λήψη ενεργής οθόνης δεν υποστηρίζεται στο Wayland λόγω του μοντέλου ασφαλείας του.</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="177"/>
         <source>Screenshot already in progress, please wait for the current screenshot to complete</source>
-        <translation type="unfinished"></translation>
+        <translation>Μια λήψη βρίσκεται ήδη σε εξέλιξη, περιμένετε να ολοκληρωθεί</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="202"/>
         <source>Screenshot cancelled</source>
-        <translation type="unfinished"></translation>
+        <translation>Η λήψη ακυρώθηκε</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="218"/>
         <source>Unable to get current screen</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν είναι δυνατός ο εντοπισμός της τρέχουσας οθόνης</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="237"/>
@@ -2407,63 +2408,63 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="373"/>
         <source>=== All Screen Information ===</source>
-        <translation type="unfinished"></translation>
+        <translation>=== Πληροφορίες όλων των οθονών ===</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="376"/>
         <location filename="../../src/utils/screengrabber.cpp" line="551"/>
         <source>Screen %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Οθόνη %1: %2</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="377"/>
         <source>  Logical geometry: %1x%2+%3+%4</source>
-        <translation type="unfinished"></translation>
+        <translation>  Λογική γεωμετρία: %1x%2+%3+%4</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="382"/>
         <source>  DPR: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>  DPR: %1</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="488"/>
         <source>Total logical dimensions: %1x%2 (min: %3,%4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Συνολικές λογικές διαστάσεις: %1x%2 (ελάχ.: %3,%4)</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="493"/>
         <source>Screenshot dimensions: %1x%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαστάσεις στιγμιότυπου: %1x%2</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="509"/>
         <source>Screenshot scale factors: X=%1 Y=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Συντελεστές κλιμάκωσης στιγμιότυπου: X=%1 Y=%2</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="542"/>
         <source>Calculated crop position for mixed DPI: X=%1 Y=%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Υπολογισμένη θέση περικοπής για μικτά DPI: X=%1 Y=%2</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="552"/>
         <source>  Logical geometry: %1x%2+%3+%4 DPR: %5</source>
-        <translation type="unfinished"></translation>
+        <translation>  Λογική γεωμετρία: %1x%2+%3+%4 DPR: %5</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="558"/>
         <source>  Crop rect in screenshot: %1x%2+%3+%4</source>
-        <translation type="unfinished"></translation>
+        <translation>  Ορθογώνιο περικοπής στο στιγμιότυπο: %1x%2+%3+%4</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="571"/>
         <source>Crop rect is empty, returning full screenshot</source>
-        <translation type="unfinished"></translation>
+        <translation>Το ορθογώνιο περικοπής είναι κενό, επιστρέφεται ολόκληρο το στιγμιότυπο</translation>
     </message>
     <message>
         <location filename="../../src/utils/screengrabber.cpp" line="587"/>
         <source>Scaling screenshot to: %1 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Κλιμάκωση στιγμιότυπου σε: %1 %2</translation>
     </message>
 </context>
 <context>
@@ -2471,32 +2472,32 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../build/_deps/kdsingleapplication-src/examples/widgetsingleapplication/secondaryinstancewidget.cpp" line="26"/>
         <source>Secondary instance</source>
-        <translation type="unfinished"></translation>
+        <translation>Δευτερεύουσα παρουσία</translation>
     </message>
     <message>
         <location filename="../../build/_deps/kdsingleapplication-src/examples/widgetsingleapplication/secondaryinstancewidget.cpp" line="27"/>
         <source>&lt;b&gt;Secondary instance.&lt;/b&gt; Send message to primary:</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Δευτερεύουσα παρουσία.&lt;/b&gt; Αποστολή μηνύματος στην κύρια:</translation>
     </message>
     <message>
         <location filename="../../build/_deps/kdsingleapplication-src/examples/widgetsingleapplication/secondaryinstancewidget.cpp" line="29"/>
         <source>Type something here...</source>
-        <translation type="unfinished"></translation>
+        <translation>Πληκτρολογήστε κάτι εδώ...</translation>
     </message>
     <message>
         <location filename="../../build/_deps/kdsingleapplication-src/examples/widgetsingleapplication/secondaryinstancewidget.cpp" line="31"/>
         <source>&amp;Send</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Αποστολή</translation>
     </message>
     <message>
         <location filename="../../build/_deps/kdsingleapplication-src/examples/widgetsingleapplication/secondaryinstancewidget.cpp" line="54"/>
         <source>Error sending message</source>
-        <translation type="unfinished"></translation>
+        <translation>Σφάλμα κατά την αποστολή μηνύματος</translation>
     </message>
     <message>
         <location filename="../../build/_deps/kdsingleapplication-src/examples/widgetsingleapplication/secondaryinstancewidget.cpp" line="55"/>
         <source>The message &apos;%1&apos; could not be sent to the primary.</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν ήταν δυνατή η αποστολή του μηνύματος &apos;%1&apos; στην κύρια παρουσία.</translation>
     </message>
 </context>
 <context>
@@ -2509,7 +2510,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/tools/selection/selectiontool.cpp" line="36"/>
         <source>Set Selection as the paint tool</source>
-        <translation>Ορίστε την Επιλογή ως το εργαλείο ζωγραφικής</translation>
+        <translation>Χρήση της Επιλογής ως εργαλείου σχεδίασης</translation>
     </message>
 </context>
 <context>
@@ -2546,7 +2547,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="31"/>
         <source>Hot Keys</source>
-        <translation>Hot Keys</translation>
+        <translation>Πλήκτρα συντόμευσης</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="61"/>
@@ -2576,7 +2577,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="183"/>
         <source>Grab a color from the screen</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή χρώματος από την οθόνη</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="184"/>
@@ -2591,32 +2592,32 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="186"/>
         <source>Resize selection up 1px</source>
-        <translation>Αλλαγή μεγέθους επιλογής έως 1px</translation>
+        <translation>Αλλαγή μεγέθους επιλογής επάνω 1px</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="187"/>
         <source>Resize selection down 1px</source>
-        <translation>Αλλαγή μεγέθους επιλογής κατά 1px</translation>
+        <translation>Αλλαγή μεγέθους επιλογής κάτω 1px</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="189"/>
         <source>Symmetrically decrease width by 2px</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμμετρική μείωση πλάτους κατά 2px</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="191"/>
         <source>Symmetrically increase width by 2px</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμμετρική αύξηση πλάτους κατά 2px</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="193"/>
         <source>Symmetrically increase height by 2px</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμμετρική αύξηση ύψους κατά 2px</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="195"/>
         <source>Symmetrically decrease height by 2px</source>
-        <translation type="unfinished"></translation>
+        <translation>Συμμετρική μείωση ύψους κατά 2px</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="196"/>
@@ -2646,55 +2647,55 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="201"/>
         <source>Commit text in text area</source>
-        <translation>Δέσμευση κειμένου στην περιοχή κειμένου</translation>
+        <translation>Επιβεβαίωση κειμένου στην περιοχή κειμένου</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="203"/>
         <source>Delete selected drawn object</source>
-        <translation type="unfinished"></translation>
+        <translation>Διαγραφή επιλεγμένου σχεδιασμένου αντικειμένου</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="204"/>
         <source>Cancel current selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Ακύρωση τρέχουσας επιλογής</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="268"/>
         <source>It seems, that Windows forces to open its screenshot tool when the &apos;Print Screen&apos; key is pressed. Would you like to disable this so that Flameshot can use the &apos;Print Screen&apos; key?</source>
-        <translation type="unfinished"></translation>
+        <translation>Φαίνεται ότι το &apos;Print Screen&apos; ανοίγει το εργαλείο στιγμιότυπων των Windows. Να απενεργοποιηθεί αυτό, ώστε να χρησιμοποιεί το πλήκτρο το Flameshot;</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="273"/>
         <source>Flameshot must be restarted for changes to take effect.</source>
-        <translation type="unfinished">Πρέπει να γίνει επανεκκίνηση του Flameshot για να τεθούν σε ισχύ οι αλλαγές.</translation>
+        <translation>Πρέπει να γίνει επανεκκίνηση του Flameshot για να τεθούν σε ισχύ οι αλλαγές.</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="278"/>
         <source>No, don&apos;t ask again</source>
-        <translation type="unfinished"></translation>
+        <translation>Όχι, να μην ερωτηθώ ξανά</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="286"/>
         <location filename="../../src/config/shortcutswidget.cpp" line="333"/>
         <location filename="../../src/config/shortcutswidget.cpp" line="343"/>
         <source>The registry could not be changed!</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν ήταν δυνατή η τροποποίηση του μητρώου!</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="317"/>
         <source>Register Flameshot as MS-SCREENCLIP application (administrator privileges required)</source>
-        <translation type="unfinished"></translation>
+        <translation>Καταχώριση του Flameshot ως εφαρμογής MS-SCREENCLIP (απαιτούνται δικαιώματα διαχειριστή)</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="321"/>
         <source>After registering, you can select Flameshot as the default screenshot application in Windows Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Μετά την καταχώριση, μπορείτε να ορίσετε το Flameshot ως προεπιλογή για στιγμιότυπα στις Ρυθμίσεις των Windows.</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="334"/>
         <location filename="../../src/config/shortcutswidget.cpp" line="344"/>
         <source>You may start Flameshot as administrator ONCE and try again!</source>
-        <translation type="unfinished"></translation>
+        <translation>Εκκινήστε το Flameshot ΜΙΑ ΦΟΡΑ ως διαχειριστής και δοκιμάστε ξανά!</translation>
     </message>
     <message>
         <source>Delete current tool</source>
@@ -2704,7 +2705,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
         <location filename="../../src/config/shortcutswidget.cpp" line="213"/>
         <location filename="../../src/config/shortcutswidget.cpp" line="222"/>
         <source>Capture screen</source>
-        <translation>Καταγραφή οθόνης</translation>
+        <translation>Λήψη οθόνης</translation>
     </message>
     <message>
         <location filename="../../src/config/shortcutswidget.cpp" line="215"/>
@@ -2729,7 +2730,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/panel/sidepanelwidget.cpp" line="37"/>
         <source>Active tool size: </source>
-        <translation>Ενεργό μέγεθος εργαλείου: </translation>
+        <translation>Μέγεθος ενεργού εργαλείου: </translation>
     </message>
     <message>
         <location filename="../../src/widgets/panel/sidepanelwidget.cpp" line="57"/>
@@ -2739,12 +2740,12 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/panel/sidepanelwidget.cpp" line="78"/>
         <source>Grab Color</source>
-        <translation>Πιάσε το Χρώμα</translation>
+        <translation>Επιλογή Χρώματος</translation>
     </message>
     <message>
         <location filename="../../src/widgets/panel/sidepanelwidget.cpp" line="85"/>
         <source>Display grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Εμφάνιση πλέγματος</translation>
     </message>
 </context>
 <context>
@@ -2880,7 +2881,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/utils/systemnotification.cpp" line="43"/>
         <source>No DBus System Notification service found</source>
-        <translation type="unfinished"></translation>
+        <translation>Δεν βρέθηκε υπηρεσία ειδοποιήσεων συστήματος DBus</translation>
     </message>
     <message>
         <location filename="../../src/utils/systemnotification.cpp" line="51"/>
@@ -2893,22 +2894,22 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/tools/text/textconfig.cpp" line="45"/>
         <source>StrikeOut</source>
-        <translation>StrikeOut</translation>
+        <translation>Διακριτή διαγραφή</translation>
     </message>
     <message>
         <location filename="../../src/tools/text/textconfig.cpp" line="54"/>
         <source>Underline</source>
-        <translation>Υπογραμμίζω</translation>
+        <translation>Υπογράμμιση</translation>
     </message>
     <message>
         <location filename="../../src/tools/text/textconfig.cpp" line="63"/>
         <source>Bold</source>
-        <translation>Έντονο</translation>
+        <translation>Έντονα</translation>
     </message>
     <message>
         <location filename="../../src/tools/text/textconfig.cpp" line="72"/>
         <source>Italic</source>
-        <translation>Italic</translation>
+        <translation>Πλάγια</translation>
     </message>
     <message>
         <location filename="../../src/tools/text/textconfig.cpp" line="82"/>
@@ -2959,7 +2960,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="143"/>
         <source>&amp;About</source>
-        <translation>&amp;Σχετικά με</translation>
+        <translation>&amp;Σχετικά</translation>
     </message>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="150"/>
@@ -2970,17 +2971,17 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="162"/>
         <source>Download version %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Λήψη έκδοσης %1</translation>
     </message>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="250"/>
         <source>Select Screen</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή οθόνης</translation>
     </message>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="266"/>
         <source>Monitor %1: %2 (%3x%4)</source>
-        <translation type="unfinished"></translation>
+        <translation>Οθόνη %1: %2 (%3x%4)</translation>
     </message>
     <message>
         <source>New version %1 is available</source>
@@ -2989,7 +2990,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="176"/>
         <source>&amp;Quit</source>
-        <translation>%Κλείσιμο</translation>
+        <translation>Έ&amp;ξοδος</translation>
     </message>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="181"/>
@@ -2999,7 +3000,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="187"/>
         <source>&amp;Open Save Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Άνοιγμα &amp;φακέλου αποθήκευσης</translation>
     </message>
 </context>
 <context>
@@ -3011,7 +3012,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/uicoloreditor.cpp" line="89"/>
         <source>Change the color moving the selectors and see the changes in the preview buttons.</source>
-        <translation>Αλλάξτε το χρώμα μετακινώντας τους επιλογείς και δείτε τις αλλαγές στα κουμπιά προεπισκόπησης.</translation>
+        <translation>Μετακινήστε τους επιλογείς για να αλλάξετε το χρώμα και δείτε το στα κουμπιά προεπισκόπησης.</translation>
     </message>
     <message>
         <location filename="../../src/config/uicoloreditor.cpp" line="100"/>
@@ -3026,7 +3027,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/uicoloreditor.cpp" line="114"/>
         <source>Click on this button to set the edition mode of the main color.</source>
-        <translation>Κάντε κλικ σε αυτό το κουμπί για να ορίσετε τη λειτουργία έκδοσης του κύριου χρώματος.</translation>
+        <translation>Κάντε κλικ για επεξεργασία του κύριου χρώματος.</translation>
     </message>
     <message>
         <location filename="../../src/config/uicoloreditor.cpp" line="125"/>
@@ -3036,7 +3037,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/uicoloreditor.cpp" line="130"/>
         <source>Click on this button to set the edition mode of the contrast color.</source>
-        <translation>Κάντε κλικ σε αυτό το κουμπί για να ορίσετε τη λειτουργία έκδοσης του χρώματος αντίθεσης.</translation>
+        <translation>Κάντε κλικ για επεξεργασία του χρώματος αντίθεσης.</translation>
     </message>
 </context>
 <context>
@@ -3057,12 +3058,12 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/updatenotificationwidget.cpp" line="71"/>
         <source>New Flameshot version %1 is available</source>
-        <translation>Η νέα έκδοση Flameshot % 1 είναι διαθέσιμη</translation>
+        <translation>Η νέα έκδοση %1 του Flameshot είναι διαθέσιμη</translation>
     </message>
     <message>
         <location filename="../../src/widgets/updatenotificationwidget.cpp" line="129"/>
         <source>Ignore</source>
-        <translation>Αγνόησή</translation>
+        <translation>Αγνόηση</translation>
     </message>
     <message>
         <location filename="../../src/widgets/updatenotificationwidget.cpp" line="137"/>
@@ -3080,7 +3081,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/uploadhistory.ui" line="14"/>
         <source>Upload History</source>
-        <translation>Ιστορικό Mεταφόρτωσης</translation>
+        <translation>Ιστορικό Μεταφόρτωσης</translation>
     </message>
     <message>
         <location filename="../../src/widgets/uploadhistory.cpp" line="60"/>
@@ -3108,17 +3109,17 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/uploadlineitem.ui" line="95"/>
         <source>Open In Browser</source>
-        <translation>Άνοιγμα σε Πρόγραμμα περιήγησης</translation>
+        <translation>Άνοιγμα στο πρόγραμμα περιήγησης</translation>
     </message>
     <message>
         <location filename="../../src/widgets/uploadlineitem.cpp" line="50"/>
         <source>Confirm to delete</source>
-        <translation>Επιβεβαίωση για διαγραφή</translation>
+        <translation>Επιβεβαίωση διαγραφής</translation>
     </message>
     <message>
         <location filename="../../src/widgets/uploadlineitem.cpp" line="51"/>
         <source>Are you sure you want to delete a screenshot from the latest uploads and server?</source>
-        <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε ένα στιγμιότυπο οθόνης από τις πιο πρόσφατες μεταφορτώσεις και διακομιστή;</translation>
+        <translation>Να διαγραφεί το στιγμιότυπο από τις πρόσφατες μεταφορτώσεις και τον διακομιστή;</translation>
     </message>
 </context>
 <context>
@@ -3131,7 +3132,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/widgets/panel/utilitypanel.cpp" line="207"/>
         <source>&lt;Empty&gt;</source>
-        <translation>&lt;Άδειο&gt;</translation>
+        <translation>&lt;Κενό&gt;</translation>
     </message>
 </context>
 <context>
@@ -3164,17 +3165,17 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/config/visualseditor.cpp" line="101"/>
         <source>UI language</source>
-        <translation type="unfinished"></translation>
+        <translation>Γλώσσα διεπαφής</translation>
     </message>
     <message>
         <location filename="../../src/config/visualseditor.cpp" line="141"/>
         <source>Configuration</source>
-        <translation type="unfinished">Διαμόρφωση</translation>
+        <translation>Διαμόρφωση</translation>
     </message>
     <message>
         <location filename="../../src/config/visualseditor.cpp" line="142"/>
         <source>Flameshot must be restarted to apply these changes!</source>
-        <translation type="unfinished"></translation>
+        <translation>Πρέπει να γίνει επανεκκίνηση του Flameshot για να εφαρμοστούν οι αλλαγές!</translation>
     </message>
 </context>
 <context>
@@ -3190,7 +3191,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette.cpp" line="422"/>
         <source>Unnamed</source>
-        <translation>Ανώνυμο</translation>
+        <translation>Χωρίς όνομα</translation>
     </message>
 </context>
 <context>
@@ -3198,12 +3199,12 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_model.cpp" line="55"/>
         <source>Unnamed</source>
-        <translation>Ανώνυμο</translation>
+        <translation>Χωρίς όνομα</translation>
     </message>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_model.cpp" line="130"/>
         <source>%1 (%2 colors)</source>
-        <translation>% 1 (% 2 χρώματα)</translation>
+        <translation>%1 (%2 χρώματα)</translation>
     </message>
 </context>
 <context>
@@ -3212,7 +3213,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.ui" line="64"/>
         <location filename="../../build/_deps/qtcolorwidgets-build/QtColorWidgets_autogen/include/ui_color_palette_widget.h" line="231"/>
         <source>Open a new palette from file</source>
-        <translation>Ανοίξτε μια νέα παλέτα από το αρχείο</translation>
+        <translation>Ανοίξτε μια νέα παλέτα από αρχείο</translation>
     </message>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.ui" line="75"/>
@@ -3224,7 +3225,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.ui" line="86"/>
         <location filename="../../build/_deps/qtcolorwidgets-build/QtColorWidgets_autogen/include/ui_color_palette_widget.h" line="237"/>
         <source>Duplicate the current palette</source>
-        <translation>Αντιγράψτε την τρέχουσα παλέτα</translation>
+        <translation>Δημιουργία αντιγράφου της τρέχουσας παλέτας</translation>
     </message>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.ui" line="170"/>
@@ -3271,12 +3272,12 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.cpp" line="223"/>
         <source>GIMP Palettes (*.gpl)</source>
-        <translation>Παλέτες GIMP (* .gpl)</translation>
+        <translation>Παλέτες GIMP (*.gpl)</translation>
     </message>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.cpp" line="224"/>
         <source>Palette Image (%1)</source>
-        <translation>Παλέτα Εικόνας (% 1)</translation>
+        <translation>Εικόνα παλέτας (%1)</translation>
     </message>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.cpp" line="225"/>
@@ -3320,7 +3321,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/gradient_list_model.cpp" line="215"/>
         <source>%1 (%2 colors)</source>
-        <translation>% 1 (% 2 χρώματα)</translation>
+        <translation>%1 (%2 χρώματα)</translation>
     </message>
 </context>
 <context>

@@ -76,7 +76,7 @@
     <message>
         <location filename="../../src/tools/launcher/applauncherwidget.cpp" line="117"/>
         <source>Unable to write in</source>
-        <translation>Не удалось сохранить</translation>
+        <translation>Не удалось записать в папку:</translation>
     </message>
     <message>
         <location filename="../../src/tools/launcher/applauncherwidget.cpp" line="151"/>
@@ -460,12 +460,12 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="76"/>
         <source>Press button to delete the selected preset</source>
-        <translation>Нажмите кнопку для удаления выбранного шаблона</translation>
+        <translation>Нажмите кнопку для удаления выбранной предустановки</translation>
     </message>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="90"/>
         <source>Add Preset:</source>
-        <translation>Добавить шаблон:</translation>
+        <translation>Добавить предустановку:</translation>
     </message>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="96"/>
@@ -480,7 +480,7 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="107"/>
         <source>Press button to add preset</source>
-        <translation>Нажмите кнопку для добавления шаблона</translation>
+        <translation>Нажмите кнопку для добавления предустановки</translation>
     </message>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="130"/>
@@ -491,12 +491,12 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="131"/>
         <source>Unable to add preset. Maximum limit reached.</source>
-        <translation>Не удаётся добавить шаблон. Достигнут максимальный предел.</translation>
+        <translation>Не удаётся добавить предустановку. Достигнут максимальный предел.</translation>
     </message>
     <message>
         <location filename="../../src/config/colorpickereditor.cpp" line="148"/>
         <source>Unable to remove preset. Minimum limit reached.</source>
-        <translation>Не удаётся удалить шаблон. Достигнут минимальный предел.</translation>
+        <translation>Не удаётся удалить предустановку. Достигнут минимальный предел.</translation>
     </message>
 </context>
 <context>
@@ -554,7 +554,7 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/utils/confighandler.cpp" line="816"/>
         <source>Bad config key &apos;%1&apos; in ConfigHandler. Please report this as a bug.</source>
-        <translation>Неверный ключ конфигурации &apos;%1&apos; в ConfigHandler. Пожалуйста, сообщите об этом как об ошибке.</translation>
+        <translation>Неверный ключ конфигурации «%1» в ConfigHandler. Пожалуйста, сообщите об этом как об ошибке.</translation>
     </message>
 </context>
 <context>
@@ -562,7 +562,7 @@ Press Space to open the side panel.</source>
     <message>
         <location filename="../../src/config/configresolver.cpp" line="13"/>
         <source>Resolve configuration errors</source>
-        <translation>Устраните ошибки конфигурации</translation>
+        <translation>Устранение ошибок конфигурации</translation>
     </message>
     <message>
         <location filename="../../src/config/configresolver.cpp" line="49"/>
@@ -644,7 +644,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/configwindow.cpp" line="119"/>
         <source>Resolve</source>
-        <translation>Решить</translation>
+        <translation>Устранить</translation>
     </message>
     <message>
         <location filename="../../src/config/configwindow.cpp" line="123"/>
@@ -749,7 +749,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/tools/exit/exittool.cpp" line="34"/>
         <source>Leave the capture screen</source>
-        <translation>Покинуть захват экрана</translation>
+        <translation>Выйти из режима захвата</translation>
     </message>
 </context>
 <context>
@@ -1260,7 +1260,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="502"/>
         <source>Copy URL after uploading was successful</source>
-        <translation>Копировать ссылку после успешной загрузки</translation>
+        <translation>Копировать ссылку после успешной отправки</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="514"/>
@@ -1285,7 +1285,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="557"/>
         <source>Preferred save file extension:</source>
-        <translation>Базовое расширение файла сохранения:</translation>
+        <translation>Предпочитаемое расширение файла при сохранении:</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="586"/>
@@ -1295,7 +1295,7 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="608"/>
         <source>Imgur Application Client ID</source>
-        <translation>Ключ API Imgur</translation>
+        <translation>Client ID приложения Imgur</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="639"/>
@@ -1441,12 +1441,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="872"/>
         <source>Insecure Pixelate</source>
-        <translation>Небезопасное размытие</translation>
+        <translation>Небезопасная пикселизация</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="874"/>
         <source>Draw the pixelation effect in an insecure but more asethetic way.</source>
-        <translation>Рисовать небезопасный, но более симпатичный эффект пиксельного размытия.</translation>
+        <translation>Рисовать эффект пикселизации небезопасным, но более эстетичным способом.</translation>
     </message>
     <message>
         <location filename="../../src/config/generalconf.cpp" line="929"/>
@@ -1907,12 +1907,12 @@ Please solve them manually in the configuration file.</source>
     <message>
         <location filename="../../src/tools/invert/inverttool.cpp" line="26"/>
         <source>Invert</source>
-        <translation>Инвертор</translation>
+        <translation>Инверсия</translation>
     </message>
     <message>
         <location filename="../../src/tools/invert/inverttool.cpp" line="36"/>
         <source>Set Inverter as the paint tool</source>
-        <translation>Выбрать инструмент «Инвертор»</translation>
+        <translation>Выбрать инструмент «Инверсия»</translation>
     </message>
 </context>
 <context>
@@ -2038,12 +2038,12 @@ Click to select</source>
     <message>
         <location filename="../../src/tools/pixelate/pixelatetool.cpp" line="28"/>
         <source>Pixelate</source>
-        <translation>Размытие</translation>
+        <translation>Пикселизация</translation>
     </message>
     <message>
         <location filename="../../src/tools/pixelate/pixelatetool.cpp" line="38"/>
         <source>Set Pixelate as the paint tool.</source>
-        <translation>Сделать размытие инструментом рисования</translation>
+        <translation>Выбрать инструмент «Пикселизация».</translation>
     </message>
     <message>
         <source>Set Pixelate as the paint tool</source>
@@ -2144,7 +2144,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="269"/>
         <source>See</source>
-        <translation>Посмотреть</translation>
+        <translation>См.</translation>
     </message>
     <message>
         <source>Capture the entire desktop.</source>
@@ -2186,7 +2186,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="288"/>
         <source>Existing directory or new file to save to</source>
-        <translation>Существующая директория или новый файл для сохранения</translation>
+        <translation>Существующий каталог или новый файл для сохранения</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="291"/>
@@ -2235,7 +2235,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="316"/>
         <source>Enable or disable run at startup</source>
-        <translation>Включение или отключение запуска при старте</translation>
+        <translation>Включить или отключить запуск при старте</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="320"/>
@@ -2250,7 +2250,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="326"/>
         <source>Show the help message in the capture mode</source>
-        <translation>Показывать справочный сообщения в режиме захвата</translation>
+        <translation>Показывать справочное сообщение в режиме захвата</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="329"/>
@@ -2260,17 +2260,17 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="333"/>
         <source>Define the contrast UI color</source>
-        <translation>Определить цвет контраста пользовательского интерфейса</translation>
+        <translation>Задать контрастный цвет пользовательского интерфейса</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="336"/>
         <source>Print raw PNG capture</source>
-        <translation>Необработанное изображения PNG</translation>
+        <translation>Вывести необработанный снимок в формате PNG</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="339"/>
         <source>Print geometry of the selection in the format WxH+X+Y. Does nothing if raw is specified</source>
-        <translation>Распечатать геометрию выделения в формате WxH+X+Y. Ничего не делает, если указано raw</translation>
+        <translation>Вывести геометрию выделения в формате WxH+X+Y. Не действует, если указан raw</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="343"/>
@@ -2285,7 +2285,7 @@ Click to select</source>
     <message>
         <location filename="../../src/main.cpp" line="366"/>
         <source>Invalid delay, it must be a number greater than 0</source>
-        <translation>Недопустимая задержка, должно быть больше 0</translation>
+        <translation>Недопустимая задержка, она должна быть числом больше 0</translation>
     </message>
     <message>
         <location filename="../../src/main.cpp" line="369"/>
@@ -2325,7 +2325,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
 - #RRGGBB
 - #RRRGGGBBB
 - #RRRRGGGGBBBB
-- Именованные цвета, такие как «синий» или «красный»
+- Именованные цвета, такие как «blue» или «red»
 Возможно, вам потребуется экранировать знак «#», как в «\#FFF»</translation>
     </message>
     <message>
@@ -2335,7 +2335,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/main.cpp" line="368"/>
         <source>Invalid screen number, it must be non negative</source>
-        <translation>Недействительный номер экрана, он должен быть неотрицательным</translation>
+        <translation>Недопустимый номер экрана, он должен быть неотрицательным</translation>
     </message>
     <message>
         <source>Invalid path, it must be a real path in the system</source>
@@ -2344,7 +2344,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/main.cpp" line="395"/>
         <source>Invalid value, it must be defined as &apos;true&apos; or &apos;false&apos;</source>
-        <translation>Недействительное значение, оно должно быть определено как «true» или «false»</translation>
+        <translation>Недопустимое значение, оно должно быть «true» или «false»</translation>
     </message>
     <message>
         <location filename="../../src/tools/launcher/openwithprogram.cpp" line="30"/>
@@ -2354,7 +2354,7 @@ You may need to escape the &apos;#&apos; sign as in &apos;\#FFF&apos;</source>
     <message>
         <location filename="../../src/tools/launcher/openwithprogram.cpp" line="31"/>
         <source>Unable to write in</source>
-        <translation>Не удалось сохранить</translation>
+        <translation>Не удалось записать в папку:</translation>
     </message>
     <message>
         <location filename="../../src/core/flameshot.cpp" line="168"/>
@@ -2417,7 +2417,7 @@ You can find me in the system tray.</source>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="83"/>
         <source>Hello, I&apos;m here! Click icon in the tray to take a screenshot or click with a right button to see more options.</source>
-        <translation>Привет! Для создания снимка нажмите на значок в трее. Чтобы увидеть больше функций, нажмите правой кнопки мыши.</translation>
+        <translation>Привет! Для создания снимка нажмите на значок в трее. Чтобы увидеть больше функций, нажмите на него правой кнопкой мыши.</translation>
     </message>
     <message>
         <source>Toggle side panel</source>
@@ -2520,7 +2520,7 @@ You can find me in the system tray.</source>
     <message>
         <location filename="../../src/tools/redo/redotool.cpp" line="34"/>
         <source>Redo the next modification</source>
-        <translation>Повторить последнее изменение</translation>
+        <translation>Повторить отменённое изменение</translation>
     </message>
 </context>
 <context>
@@ -2732,12 +2732,12 @@ You can find me in the system tray.</source>
     <message>
         <location filename="../../src/config/setshortcutwidget.cpp" line="40"/>
         <source>Press Esc to cancel or ⌘+Backspace to disable the keyboard shortcut.</source>
-        <translation>Нажмите Esc для отмены или ⌘+Backspace для отключения сочетание клавиш.</translation>
+        <translation>Нажмите Esc для отмены или ⌘+Backspace для отключения сочетания клавиш.</translation>
     </message>
     <message>
         <location filename="../../src/config/setshortcutwidget.cpp" line="44"/>
         <source>Press Esc to cancel or Backspace to disable the keyboard shortcut.</source>
-        <translation>Нажмите Esc для отмены или Backspace для отключения сочетание клавиш.</translation>
+        <translation>Нажмите Esc для отмены или Backspace для отключения сочетания клавиш.</translation>
     </message>
     <message>
         <location filename="../../src/config/setshortcutwidget.cpp" line="50"/>
@@ -2949,7 +2949,7 @@ You can find me in the system tray.</source>
     <message>
         <location filename="../../src/widgets/panel/sidepanelwidget.cpp" line="85"/>
         <source>Display grid</source>
-        <translation>Сетка дисплея</translation>
+        <translation>Показывать сетку</translation>
     </message>
 </context>
 <context>
@@ -3208,7 +3208,7 @@ You can find me in the system tray.</source>
     <message>
         <location filename="../../src/widgets/trayicon.cpp" line="187"/>
         <source>&amp;Open Save Path</source>
-        <translation>&amp;Открыть путь сохранения</translation>
+        <translation>О&amp;ткрыть путь сохранения</translation>
     </message>
 </context>
 <context>
@@ -3387,7 +3387,7 @@ You can find me in the system tray.</source>
     <message>
         <location filename="../../src/config/visualseditor.cpp" line="90"/>
         <source>Select All</source>
-        <translation>Выбрать все</translation>
+        <translation>Выбрать всё</translation>
     </message>
     <message>
         <location filename="../../src/config/visualseditor.cpp" line="101"/>
@@ -3464,7 +3464,7 @@ You can find me in the system tray.</source>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.ui" line="181"/>
         <location filename="../../build/_deps/qtcolorwidgets-build/QtColorWidgets_autogen/include/ui_color_palette_widget.h" line="243"/>
         <source>Revert changes to the current palette</source>
-        <translation>Вернуть изменения к текущей палитре</translation>
+        <translation>Отменить изменения текущей палитры</translation>
     </message>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/color_palette_widget.ui" line="192"/>
@@ -3540,7 +3540,7 @@ You can find me in the system tray.</source>
     <message>
         <location filename="../../build/_deps/qtcolorwidgets-src/src/QtColorWidgets/gradient_editor.cpp" line="338"/>
         <source>Edit Color...</source>
-        <translation>Изменить цвет...</translation>
+        <translation>Изменить цвет…</translation>
     </message>
 </context>
 <context>
