@@ -23,6 +23,7 @@ apps:
   flameshot:
     command: usr/bin/flameshot
     desktop: usr/share/applications/org.flameshot.Flameshot.desktop
+    autostart: Flameshot.desktop
     common-id: org.flameshot.Flameshot
     extensions: [kde-neon-6]
     slots: [dbus-flameshot]
