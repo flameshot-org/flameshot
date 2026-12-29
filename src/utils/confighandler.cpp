@@ -97,6 +97,7 @@ static QMap<class QString, QSharedPointer<ValueHandler>>
 #endif
     OPTION("uploadWithoutConfirmation"   ,Bool               ( false         )),
     OPTION("saveAfterCopy"               ,Bool               ( false         )),
+    OPTION("autoBorderWidth"             ,BoundedInt         ( 0, 100, 0     )),
     OPTION("savePath"                    ,ExistingDir        (               )),
     OPTION("savePathFixed"               ,Bool               ( false         )),
     OPTION("saveAsFileExtension"         ,SaveFileExtension  (               )),

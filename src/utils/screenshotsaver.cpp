@@ -4,6 +4,7 @@
 #include "screenshotsaver.h"
 #include "core/flameshotdaemon.h"
 #include "utils/abstractlogger.h"
+#include "utils/captureborder.h"
 #include "utils/confighandler.h"
 #include "utils/desktopinfo.h"
 #include "utils/filenamehandler.h"
@@ -94,6 +95,18 @@ void ensureEncodedImageUtiConverter()
 }
 } // namespace
 #endif
+
+QPixmap screenshotForExport(const QPixmap& capture)
+{
+    ConfigHandler config;
+    const int width = config.autoBorderWidth();
+    if (width == 0) {
+        return capture;
+    }
+
+    return QPixmap::fromImage(
+      addCaptureBorder(capture.toImage(), width, config.drawColor()));
+}
 
 bool saveToFilesystem(const QPixmap& capture,
                       const QString& path,

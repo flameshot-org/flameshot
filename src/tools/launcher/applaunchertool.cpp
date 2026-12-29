@@ -3,6 +3,7 @@
 
 #include "applaunchertool.h"
 #include "tools/launcher/applauncherwidget.h"
+#include "utils/screenshotsaver.h"
 
 AppLauncher::AppLauncher(QObject* parent)
   : AbstractActionTool(parent)
@@ -45,7 +46,7 @@ CaptureTool* AppLauncher::copy(QObject* parent)
 
 void AppLauncher::pressed(CaptureContext& context)
 {
-    capture = context.selectedScreenshotArea();
+    capture = screenshotForExport(context.selectedScreenshotArea());
     emit requestAction(REQ_CAPTURE_DONE_OK);
     emit requestAction(REQ_ADD_EXTERNAL_WIDGETS);
     emit requestAction(REQ_CLOSE_GUI);

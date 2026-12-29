@@ -753,7 +753,7 @@ void CaptureWidget::closeEvent(QCloseEvent* event)
             AbstractLogger::info()
               << "GNOME Wayland detected; keeping capture window alive until "
                  "clipboard data is fetched.";
-            saveToClipboardGnomeWorkaround(pixmap(), this);
+            saveToClipboardGnomeWorkaround(screenshotForExport(pixmap()), this);
             return;
         }
     }
