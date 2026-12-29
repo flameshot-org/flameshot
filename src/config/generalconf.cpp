@@ -49,6 +49,7 @@ GeneralConf::GeneralConf(QWidget* parent)
     initShowSidePanelButton();
     initUseJpgForClipboard();
     initCopyOnDoubleClick();
+    initAutoBorder();
     initSaveAfterCopy();
     initCopyPathAfterSave();
     initAntialiasingPinZoom();
@@ -98,6 +99,7 @@ void GeneralConf::_updateComponents(bool allowEmptySavePath)
     m_antialiasingPinZoom->setChecked(config.antialiasingPinZoom());
     m_useJpgForClipboard->setChecked(config.useJpgForClipboard());
     m_copyOnDoubleClick->setChecked(config.copyOnDoubleClick());
+    m_autoBorderWidth->setValue(config.autoBorderWidth());
 #ifdef ENABLE_IMGUR
     m_uploadWithoutConfirmation->setChecked(config.uploadWithoutConfirmation());
     m_copyURLAfterUpload->setChecked(config.copyURLAfterUpload());
@@ -496,6 +498,27 @@ void GeneralConf::initCopyOnDoubleClick()
 
     connect(m_copyOnDoubleClick, &QCheckBox::clicked, this, [](bool checked) {
         ConfigHandler().setCopyOnDoubleClick(checked);
+    });
+}
+
+void GeneralConf::initAutoBorder()
+{
+    auto* row = new QHBoxLayout();
+    m_autoBorderWidth = new QSpinBox(this);
+    m_autoBorderWidth->setRange(0, 100);
+    m_autoBorderWidth->setSpecialValueText(tr("Off"));
+    m_autoBorderWidth->setSuffix(tr(" px"));
+    m_autoBorderWidth->setToolTip(
+      tr("Add an outer border in the current drawing color"));
+    auto* label = new QLabel(tr("Automatic screenshot border"));
+    label->setBuddy(m_autoBorderWidth);
+    label->setToolTip(m_autoBorderWidth->toolTip());
+    row->addWidget(m_autoBorderWidth);
+    row->addWidget(label);
+    row->addStretch();
+    m_scrollAreaLayout->addLayout(row);
+    connect(m_autoBorderWidth, &QSpinBox::valueChanged, this, [](int width) {
+        ConfigHandler().setAutoBorderWidth(width);
     });
 }
 

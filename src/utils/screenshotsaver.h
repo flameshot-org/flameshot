@@ -8,6 +8,9 @@
 
 class QPixmap;
 
+/// Apply the configured border once for all export destinations.
+QPixmap screenshotForExport(const QPixmap& capture);
+
 bool saveToFilesystem(const QPixmap& capture,
                       const QString& path,
                       const QString& messagePrefix = "");

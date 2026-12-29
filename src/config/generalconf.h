@@ -81,6 +81,7 @@ private:
 
     void initAllowMultipleGuiInstances();
     void initAntialiasingPinZoom();
+    void initAutoBorder();
     void initAutoCloseIdleDaemon();
     void initAutostart();
 #if !defined(DISABLE_UPDATE_CHECKER)
@@ -160,6 +161,7 @@ private:
     QCheckBox* m_useJpgForClipboard;
     QSpinBox* m_uploadHistoryMax;
     QSpinBox* m_undoLimit;
+    QSpinBox* m_autoBorderWidth;
     QComboBox* m_setSaveAsFileExtension;
     QCheckBox* m_predefinedColorPaletteLarge;
     QCheckBox* m_showMagnifier;

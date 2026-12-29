@@ -1,4 +1,4 @@
-find_package(Qt6 REQUIRED COMPONENTS Core Test)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Test)
 
 set(CMAKE_AUTOMOC ON)
 
@@ -33,3 +33,13 @@ target_include_directories(tst_resizehandles PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(tst_resizehandles PRIVATE Qt6::Core Qt6::Test)
 
 add_test(NAME resizehandles COMMAND tst_resizehandles)
+
+add_executable(tst_captureborder
+  tst_captureborder.cpp
+  ${CMAKE_SOURCE_DIR}/src/utils/captureborder.cpp
+)
+
+target_include_directories(tst_captureborder PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_link_libraries(tst_captureborder PRIVATE Qt6::Gui Qt6::Test)
+
+add_test(NAME captureborder COMMAND tst_captureborder)

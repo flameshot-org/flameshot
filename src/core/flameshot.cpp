@@ -504,7 +504,7 @@ void Flameshot::requestCapture(const CaptureRequest& request)
     }
 }
 
-void Flameshot::exportCapture(const QPixmap& capture,
+void Flameshot::exportCapture(const QPixmap& source,
                               QRect& selection,
                               const CaptureRequest& req)
 {
@@ -518,6 +518,7 @@ void Flameshot::exportCapture(const QPixmap& capture,
           << selection.x() << "+" << selection.y() << "\n";
     }
 
+    const QPixmap capture = screenshotForExport(source);
     if (tasks & CR::PRINT_RAW) {
         QByteArray byteArray;
         QBuffer buffer(&byteArray);
@@ -541,7 +542,10 @@ void Flameshot::exportCapture(const QPixmap& capture,
     }
 
     if (tasks & CR::PIN) {
-        FlameshotDaemon::createPin(capture, selection);
+        // Keep the original content aligned with the selected screen area.
+        const int border = (capture.width() - source.width()) / 2;
+        FlameshotDaemon::createPin(
+          capture, selection.adjusted(-border, -border, border, border));
         if (mode == CR::SCREEN_MODE || mode == CR::FULLSCREEN_MODE) {
             AbstractLogger::info()
               << QObject::tr("Full screen screenshot pinned to screen");
