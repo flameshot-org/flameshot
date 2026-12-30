@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QByteArray>
+#include <QHash>
 #include <QObject>
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
@@ -10,6 +11,7 @@
 class QPixmap;
 class QRect;
 class QDBusMessage;
+class QDBusPendingCall;
 class QDBusConnection;
 class TrayIcon;
 class CaptureWidget;
@@ -32,10 +34,17 @@ public:
                                 const QString& notification = "");
     static bool isThisInstanceHostingWidgets();
 
+    static bool forwardSaveNotification(const QString& path);
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
+    void trackSaveNotification(const QDBusPendingCall& call,
+                               const QString& path);
+#endif
+
     void sendTrayNotification(
       const QString& text,
       const QString& title = QStringLiteral("Flameshot Info"),
-      const int timeout = 5000);
+      const int timeout = 5000,
+      const QString& path = {});
 
 #if defined(USE_KDSINGLEAPPLICATION) &&                                        \
   (defined(Q_OS_MACOS) || defined(Q_OS_WIN))
@@ -58,9 +67,15 @@ signals:
     void newVersionAvailable(QVersionNumber version);
 #endif
 
+private slots:
+    void notificationAction(uint id, const QString& action);
+    void notificationClosed(uint id, uint reason);
+
 private:
     FlameshotDaemon();
     void quitIfIdle();
+    void notifySaved(const QString& path);
+    void finishSaveNotification(const QString& clickedPath);
     void attachPin(const QPixmap& pixmap, QRect geometry);
     void attachScreenshotToClipboard(const QPixmap& pixmap);
 
@@ -78,6 +93,9 @@ private:
     static void call(const QDBusMessage& m);
 #endif
 
+    uint m_notificationGeneration = 0;
+    QHash<uint, QString> m_savedImages;
+    int m_pendingNotifications = 0;
     bool m_persist;
     bool m_hostingClipboard;
     bool m_clipboardSignalBlocked;

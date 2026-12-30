@@ -11,6 +11,7 @@
 #include <QPointer>
 #include <QVersionNumber>
 #include <QWindow>
+#include <functional>
 
 class ConfigWindow;
 class InfoWindow;
@@ -70,6 +71,11 @@ public:
     static Origin origin();
     void setExternalWidget(bool b);
     bool haveExternalWidget();
+    void scheduleCapture(int delay, const std::function<void()>& capture);
+    bool hasActiveCapture() const
+    {
+        return m_scheduledCaptures || m_captureWindow || m_captureSession;
+    }
 
 signals:
     void captureTaken(QPixmap p);
@@ -88,6 +94,7 @@ private:
     // class members
     static Origin m_origin;
     bool m_haveExternalWidget;
+    int m_scheduledCaptures = 0;
 
     QPointer<CaptureWidget> m_captureWindow;
     QPointer<MultiMonitorCaptureSession> m_captureSession;
