@@ -77,8 +77,17 @@ TrayIcon::TrayIcon(QObject* parent)
 
     show(); // TODO needed?
 
+    m_messageTimer.setSingleShot(true);
+    m_messageTimer.setTimerType(Qt::PreciseTimer);
+    connect(&m_messageTimer, &QTimer::timeout, this, [this]() {
+        finishMessage(false);
+    });
+    connect(this, &QSystemTrayIcon::messageClicked, this, [this]() {
+        finishMessage(true);
+    });
+
     if (ConfigHandler().showStartupLaunchMessage()) {
-        showMessage(
+        notify(
           "Flameshot",
           QObject::tr(
             "Hello, I'm here! Click icon in the tray to take a screenshot or "
@@ -91,6 +100,47 @@ TrayIcon::TrayIcon(QObject* parent)
             &ConfigHandler::fileChanged,
             this,
             [this]() { updateCaptureActionShortcut(); });
+}
+
+void TrayIcon::notify(const QString& title,
+                      const QString& text,
+                      const QIcon& icon,
+                      int timeout,
+                      const QString& path)
+{
+#ifdef Q_OS_WIN
+    // Windows may keep balloons after the timeout hint. Qt supplies no ID
+    // with messageClicked, so we cannot safely associate a path here.
+    showMessage(title, text, icon, timeout);
+    Q_UNUSED(path)
+#else
+    m_messages.enqueue({ title, text, icon, timeout, path });
+    if (m_messages.size() == 1) {
+        showNextMessage();
+    }
+#endif
+}
+
+void TrayIcon::showNextMessage()
+{
+    const auto& message = m_messages.head();
+    showMessage(message.title, message.text, message.icon, message.timeout);
+    m_messageTimer.start(message.timeout);
+}
+
+void TrayIcon::finishMessage(bool clicked)
+{
+    if (m_messages.isEmpty()) {
+        return;
+    }
+    m_messageTimer.stop();
+    const auto message = m_messages.dequeue();
+    if (!m_messages.isEmpty()) {
+        showNextMessage();
+    }
+    if (!message.path.isEmpty()) {
+        emit saveNotificationFinished(clicked ? message.path : QString());
+    }
 }
 
 TrayIcon::~TrayIcon()
@@ -121,11 +171,12 @@ void TrayIcon::initMenu()
         } else {
             // It seems it is not relevant for MacOS BigSur (Wait 400 ms to hide
             // the QMenu)
-            QTimer::singleShot(400, this, [this]() { startGuiCapture(); });
+            Flameshot::instance()->scheduleCapture(
+              400, [this]() { startGuiCapture(); });
         }
 #else
     // Wait 400 ms to hide the QMenu
-    QTimer::singleShot(400, this, [this]() {
+    Flameshot::instance()->scheduleCapture(400, [this]() {
         startGuiCapture();
     });
 #endif
@@ -272,8 +323,8 @@ void TrayIcon::initScreenMenu()
         QAction* screenAction = m_screenMenu->addAction(screenDescription);
         connect(screenAction, &QAction::triggered, this, [this, i]() {
             // Wait and hide the menu
-            QTimer::singleShot(
-              100, this, [this, i]() { startGuiCaptureOnScreen(i); });
+            Flameshot::instance()->scheduleCapture(
+              100, [this, i]() { startGuiCaptureOnScreen(i); });
         });
     }
 #endif

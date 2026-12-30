@@ -9,6 +9,10 @@
     -->
     <method name="captureScreen"/>
 
+    <method name="notifySaved">
+      <arg name="path" type="s" direction="in"/>
+    </method>
+
     <!--
         attachPin:
         @data: Byte array containing the screenshot, geometry information and

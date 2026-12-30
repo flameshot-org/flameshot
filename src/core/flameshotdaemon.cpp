@@ -10,23 +10,28 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QDesktopServices>
+#include <QFileInfo>
 #include <QIODevice>
+#include <QImageReader>
+#include <QMimeDatabase>
 #include <QPixmap>
 #include <QRect>
+#include <QTimer>
+#include <QUrl>
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QDBusPendingReply>
+#include <QDBusServiceWatcher>
 #endif
 
 #if !defined(DISABLE_UPDATE_CHECKER)
-#include <QDesktopServices>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
-#include <QTimer>
-#include <QUrl>
 #endif
 
 #if defined(USE_KDSINGLEAPPLICATION) &&                                        \
@@ -104,6 +109,34 @@ FlameshotDaemon::FlameshotDaemon()
           quitIfIdle();
       });
 
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
+    auto bus = QDBusConnection::sessionBus();
+    const QString service = QStringLiteral("org.freedesktop.Notifications");
+    const QString path = QStringLiteral("/org/freedesktop/Notifications");
+    bus.connect(service,
+                path,
+                service,
+                "ActionInvoked",
+                this,
+                SLOT(notificationAction(uint, QString)));
+    bus.connect(service,
+                path,
+                service,
+                "NotificationClosed",
+                this,
+                SLOT(notificationClosed(uint, uint)));
+    // IDs are only meaningful for the notification server that issued them.
+    auto* watcher = new QDBusServiceWatcher(
+      service, bus, QDBusServiceWatcher::WatchForOwnerChange, this);
+    connect(watcher, &QDBusServiceWatcher::serviceOwnerChanged, this, [this]() {
+        ++m_notificationGeneration;
+        if (!m_savedImages.isEmpty()) {
+            m_savedImages.clear();
+            quitIfIdle();
+        }
+    });
+#endif
+
     m_persist = !ConfigHandler().autoCloseIdleDaemon();
     connect(ConfigHandler::getInstance(),
             &ConfigHandler::fileChanged,
@@ -127,6 +160,13 @@ void FlameshotDaemon::start()
         m_instance = new FlameshotDaemon();
         // Tray icon needs FlameshotDaemon::instance() to be non-null
         m_instance->initTrayIcon();
+        // A previous notification may have closed while this capture was
+        // active. Recheck after the cancelled editor has been destroyed.
+        connect(Flameshot::instance(),
+                &Flameshot::captureFailed,
+                m_instance,
+                &FlameshotDaemon::quitIfIdle,
+                Qt::QueuedConnection);
         qApp->setQuitOnLastWindowClosed(false);
     }
 }
@@ -211,13 +251,124 @@ bool FlameshotDaemon::isThisInstanceHostingWidgets()
     return instance() && !instance()->m_widgets.isEmpty();
 }
 
+// The process that sends a notification must still be around for its click.
+// Hand off at save time, including for the launcher and save-after-copy.
+bool FlameshotDaemon::forwardSaveNotification(const QString& path)
+{
+    // On macOS even a CLI process may have its own temporary daemon.
+    if (Flameshot::origin() != Flameshot::CLI) {
+        return false;
+    }
+#if defined(Q_OS_WIN)
+    Q_UNUSED(path)
+    return false;
+#elif defined(Q_OS_MACOS)
+#ifdef USE_KDSINGLEAPPLICATION
+    KDSingleApplication app(QStringLiteral("org.flameshot.Flameshot"));
+    if (!app.isPrimaryInstance()) {
+        QByteArray data;
+        QDataStream stream(&data, QIODevice::WriteOnly);
+        stream << QStringLiteral("notifySaved") << path;
+        return app.sendMessageWithTimeout(data, 500);
+    }
+#endif
+    return false;
+#else
+    auto message = createMethodCall(QStringLiteral("notifySaved"));
+    message << path;
+    // Only wait for the hand-off, never for the notification server or click.
+    // Older daemons return UnknownMethod, so the CLI can still notify locally.
+    auto reply = QDBusConnection::sessionBus().call(message, QDBus::Block, 500);
+    // A slow daemon may already have accepted the save. Don't send it twice.
+    return reply.type() == QDBusMessage::ReplyMessage ||
+           QDBusError(reply).type() == QDBusError::NoReply;
+#endif
+}
+
+#if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
+void FlameshotDaemon::trackSaveNotification(const QDBusPendingCall& call,
+                                            const QString& path)
+{
+    ++m_pendingNotifications;
+    auto* watcher = new QDBusPendingCallWatcher(call, this);
+    connect(watcher,
+            &QDBusPendingCallWatcher::finished,
+            this,
+            [this, watcher, path, generation = m_notificationGeneration]() {
+                QDBusPendingReply<uint> reply = *watcher;
+                watcher->deleteLater();
+                --m_pendingNotifications;
+                if (generation != m_notificationGeneration ||
+                    !reply.isValid() || !reply.value()) {
+                    quitIfIdle();
+                    return;
+                }
+                // Some notification servers never send NotificationClosed.
+                const uint id = reply.value();
+                m_savedImages.insert(id, path);
+                QTimer::singleShot(
+                  5 * 60 * 1000, this, [this, id, path, generation]() {
+                      if (generation == m_notificationGeneration &&
+                          m_savedImages.value(id) == path) {
+                          notificationClosed(id, 0);
+                      }
+                  });
+            });
+}
+#endif
+
+void FlameshotDaemon::notifySaved(const QString& path)
+{
+    // Construct the message here so IPC callers cannot supply a misleading
+    // title or body for a different file.
+    const QFileInfo file(path);
+    if (file.isAbsolute() && file.isFile() && !file.isSymLink()) {
+        AbstractLogger::info(AbstractLogger::Notification)
+            .attachNotificationPath(path)
+          << QObject::tr("Capture saved as ") + path;
+    }
+}
+
+void FlameshotDaemon::notificationAction(uint id, const QString& action)
+{
+    if (action != QStringLiteral("default") || !m_savedImages.contains(id)) {
+        return;
+    }
+    finishSaveNotification(m_savedImages.take(id));
+}
+
+void FlameshotDaemon::finishSaveNotification(const QString& path)
+{
+    // The path can come from another process or have changed since saving.
+    // Never dispatch arbitrary files or URLs to their default applications.
+    QFileInfo file(path);
+    if (!path.isEmpty() && file.isAbsolute() && file.isFile() &&
+        !file.isSymLink() &&
+        QMimeDatabase()
+          .mimeTypeForFile(path, QMimeDatabase::MatchExtension)
+          .name()
+          .startsWith("image/") &&
+        !QImageReader::imageFormat(path).isEmpty()) {
+        QDesktopServices::openUrl(QUrl::fromLocalFile(path));
+    }
+    quitIfIdle();
+}
+
+void FlameshotDaemon::notificationClosed(uint id, uint)
+{
+    if (m_savedImages.remove(id)) {
+        quitIfIdle();
+    }
+}
+
 void FlameshotDaemon::sendTrayNotification(const QString& text,
                                            const QString& title,
-                                           const int timeout)
+                                           const int timeout,
+                                           const QString& path)
 {
-    if (m_trayIcon) {
-        m_trayIcon->showMessage(
-          title, text, QIcon(GlobalValues::iconPath()), timeout);
+    if (m_trayIcon && m_trayIcon->isVisible()) {
+        m_trayIcon->notify(
+          title, text, QIcon(GlobalValues::iconPath()), timeout, path);
     }
 }
 
@@ -312,9 +463,22 @@ void FlameshotDaemon::quitIfIdle()
     if (m_persist) {
         return;
     }
-    if (!m_hostingClipboard && m_widgets.isEmpty()) {
-        qApp->exit(E_OK);
+    if (m_hostingClipboard || !m_widgets.isEmpty() ||
+        !m_savedImages.isEmpty() || m_pendingNotifications ||
+        (m_trayIcon && m_trayIcon->hasPendingMessages())) {
+        return;
     }
+    // Closing an earlier notification must not interrupt another capture,
+    // a save dialog or a settings window.
+    if (Flameshot::instance()->hasActiveCapture()) {
+        return;
+    }
+    for (auto* window : QApplication::topLevelWidgets()) {
+        if (window->isVisible()) {
+            return;
+        }
+    }
+    qApp->exit(E_OK);
 }
 
 // SERVICE METHODS
@@ -401,6 +565,10 @@ void FlameshotDaemon::enableTrayIcon(bool enable)
     if (enable) {
         if (m_trayIcon == nullptr) {
             m_trayIcon = new TrayIcon();
+            connect(m_trayIcon,
+                    &TrayIcon::saveNotificationFinished,
+                    this,
+                    &FlameshotDaemon::finishSaveNotification);
         } else {
             m_trayIcon->show();
             return;
@@ -492,6 +660,16 @@ void FlameshotDaemon::messageReceivedFromSecondaryInstance(
     stream >> methodCall;
     // qDebug() << "Method:" << methodCall;
 
+#if defined(Q_OS_MACOS)
+    if (methodCall == QStringLiteral("notifySaved")) {
+        QString path;
+        stream >> path;
+        if (stream.status() == QDataStream::Ok) {
+            notifySaved(path);
+        }
+        return;
+    }
+#endif
     if (methodCall == QStringLiteral("attachPin")) {
         QPixmap capture;
         QRect geometry;

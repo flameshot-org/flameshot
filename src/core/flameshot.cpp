@@ -475,6 +475,17 @@ bool Flameshot::resolveAnyConfigErrors()
     return resolved;
 }
 
+// The launcher and tray hide before starting a delayed capture. Closing an
+// earlier notification during that interval must not shut down the daemon.
+void Flameshot::scheduleCapture(int delay, const std::function<void()>& capture)
+{
+    ++m_scheduledCaptures;
+    QTimer::singleShot(delay, this, [this, capture]() {
+        capture();
+        --m_scheduledCaptures;
+    });
+}
+
 void Flameshot::requestCapture(const CaptureRequest& request)
 {
     if (!resolveAnyConfigErrors()) {
@@ -483,19 +494,19 @@ void Flameshot::requestCapture(const CaptureRequest& request)
 
     switch (request.captureMode()) {
         case CaptureRequest::FULLSCREEN_MODE:
-            QTimer::singleShot(request.delay(),
-                               [this, request] { full(request); });
+            scheduleCapture(request.delay(),
+                            [this, request] { full(request); });
             break;
         case CaptureRequest::SCREEN_MODE: {
             int&& number = request.data().toInt();
-            QTimer::singleShot(request.delay(), [this, request, number]() {
+            scheduleCapture(request.delay(), [this, request, number]() {
                 screen(request, number);
             });
             break;
         }
         case CaptureRequest::GRAPHICAL_MODE: {
-            QTimer::singleShot(
-              request.delay(), this, [this, request]() { gui(request); });
+            scheduleCapture(request.delay(),
+                            [this, request]() { gui(request); });
             break;
         }
         default:

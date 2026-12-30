@@ -16,6 +16,11 @@ void FlameshotDBusAdapter::captureScreen()
     Flameshot::instance()->gui(CaptureRequest(CaptureRequest::GRAPHICAL_MODE));
 }
 
+void FlameshotDBusAdapter::notifySaved(const QString& path)
+{
+    FlameshotDaemon::instance()->notifySaved(path);
+}
+
 void FlameshotDBusAdapter::attachScreenshotToClipboard(const QByteArray& data)
 {
     FlameshotDaemon::instance()->attachScreenshotToClipboard(data);
