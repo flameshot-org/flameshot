@@ -159,8 +159,25 @@ QString ShowSaveFileDialog(const QString& title, const QString& directory)
     if (suffix.isEmpty()) {
         suffix = "png";
     }
-    QString defaultMimeType =
-      QMimeDatabase().mimeTypeForFile("image." + suffix).name();
+    // Pick the filter from the supported list by suffix: the system mime
+    // database can map the suffix to a type that is not in the list (e.g.
+    // Wine registers application/x-wine-extension-jpg for .jpg), and then
+    // selectMimeTypeFilter() would leave the first filter selected instead
+    // of the preferred extension.
+    QString defaultMimeType;
+    for (const auto& mimeType : mimeTypeList) {
+        if (QMimeDatabase()
+              .mimeTypeForName(mimeType)
+              .suffixes()
+              .contains(suffix, Qt::CaseInsensitive)) {
+            defaultMimeType = mimeType;
+            break;
+        }
+    }
+    if (defaultMimeType.isEmpty()) {
+        defaultMimeType =
+          QMimeDatabase().mimeTypeForFile("image." + suffix).name();
+    }
     dialog.selectMimeTypeFilter(defaultMimeType);
     dialog.setDefaultSuffix(suffix);
     // Follow the format picked in the file type dropdown: use its suffix
