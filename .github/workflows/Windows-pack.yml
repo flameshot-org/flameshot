@@ -180,6 +180,15 @@ jobs:
             Write-Error "WixCloseApplications ($($seq['WixCloseApplications'])) must run after RemoveExistingProducts ($($seq['RemoveExistingProducts']))"
             exit 1
           }
+          # Per-user MSIs deployed as SYSTEM never appear in users' Programs and Features.
+          $view = Invoke $db OpenView InvokeMethod @("SELECT Value FROM Property WHERE Property = 'ALLUSERS'")
+          Invoke $view Execute InvokeMethod $null | Out-Null
+          $rec = Invoke $view Fetch InvokeMethod $null
+          $allUsers = if ($rec) { Invoke $rec StringData GetProperty @(1) }
+          if ($allUsers -ne '1') {
+            Write-Error "ALLUSERS must be 1 for a per-machine install, got '$allUsers'"
+            exit 1
+          }
 
       - name: Package Prepare (portable)
         if:  matrix.type == 'portable'

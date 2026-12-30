@@ -202,6 +202,7 @@ if(WIN32)
     set(CPACK_WIX_PROPERTY_ARPURLINFOABOUT "${CPACK_PACKAGE_HOMEPAGE_URL}")
     set(CPACK_WIX_ROOT_FEATURE_DESCRIPTION "${CPACK_PACKAGE_DESCRIPTION_SUMMARY}")
     set(CPACK_WIX_LIGHT_EXTRA_FLAGS "-dcl:high") # set high compression
+    set(CPACK_WIX_INSTALL_SCOPE perMachine)
     set(CPACK_WIX_PATCH_FILE "${CMAKE_SOURCE_DIR}/packaging/win-installer/patch.wxs")
     set(CPACK_WIX_EXTENSIONS WixUtilExtension)
     set(CPACK_WIX_CUSTOM_XMLNS "util=http://schemas.microsoft.com/wix/UtilExtension")
