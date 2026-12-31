@@ -39,6 +39,7 @@ struct DesktopAppData
     QStringList categories;
     QIcon icon;
     bool showInTerminal;
+    bool hidden = false;
 };
 
 struct DesktopFileParser
@@ -59,4 +60,5 @@ private:
 
     QIcon m_defaultIcon;
     QVector<DesktopAppData> m_appList;
+    QStringList m_hiddenFiles;
 };
