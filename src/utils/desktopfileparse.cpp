@@ -73,7 +73,6 @@ DesktopAppData DesktopFileParser::parseDesktopFile(const QString& fileName,
                   line.mid(line.indexOf(QLatin1String("=")) + 1).trimmed();
             } else {
                 ok = false;
-                break;
             }
         } else if (line.startsWith(QLatin1String("Type"))) {
             if (line.contains(QLatin1String("Application"))) {
@@ -85,7 +84,9 @@ DesktopAppData DesktopFileParser::parseDesktopFile(const QString& fileName,
         } else if (line.startsWith(QLatin1String("Categories"))) {
             res.categories = line.mid(line.indexOf(QLatin1String("=")) + 1)
                                .split(QStringLiteral(";"));
-        } else if (line == QLatin1String("NoDisplay=true")) {
+        } else if (line == QLatin1String("NoDisplay=true") ||
+                   line == QLatin1String("Hidden=true")) {
+            res.hidden = true;
             ok = false;
             break;
         } else if (line == QLatin1String("Terminal=true")) {
@@ -116,9 +117,16 @@ int DesktopFileParser::processDirectory(const QDir& dir)
     bool ok;
     int length = m_appList.length();
     for (const QString& file : entries) {
+        // Hiding an app in the user's directory also hides the system-wide
+        // entry with the same file name, which is read later
+        if (m_hiddenFiles.contains(file)) {
+            continue;
+        }
         DesktopAppData app = parseDesktopFile(dir.absoluteFilePath(file), ok);
         if (ok) {
             m_appList.append(app);
+        } else if (app.hidden) {
+            m_hiddenFiles.append(file);
         }
     }
     return m_appList.length() - length;
