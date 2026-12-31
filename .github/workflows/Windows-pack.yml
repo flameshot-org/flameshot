@@ -156,6 +156,44 @@ jobs:
         run: |
           Move-Item -Path $env:GITHUB_WORKSPACE/build/Package/Flameshot-*-${{ matrix.config.pak_arch }}.msi -Destination $env:GITHUB_WORKSPACE/build/Package/installer/Flameshot-${{ env.VERSION }}-${{ matrix.config.pak_arch }}.msi
 
+      - name: Check installer
+        if:  matrix.type == 'installer'
+        shell: pwsh
+        run: |
+          # RemoveExistingProducts runs right after InstallInitialize, where Windows
+          # Installer fails with error 2613 if anything has already been written
+          # to the execution script, as WixCloseApplications does. That one must still
+          # run before RemoveFiles, or the running Flameshot keeps its files locked.
+          function Invoke($obj, $member, $kind, $argList) {
+            $obj.GetType().InvokeMember($member, $kind, $null, $obj, $argList)
+          }
+          $msi = "$env:GITHUB_WORKSPACE/build/Package/installer/Flameshot-${{ env.VERSION }}-${{ matrix.config.pak_arch }}.msi"
+          $installer = New-Object -ComObject WindowsInstaller.Installer
+          $db = Invoke $installer OpenDatabase InvokeMethod @($msi, 0)
+          $view = Invoke $db OpenView InvokeMethod @("SELECT Action, Sequence FROM InstallExecuteSequence")
+          Invoke $view Execute InvokeMethod $null | Out-Null
+          $seq = @{}
+          while ($rec = Invoke $view Fetch InvokeMethod $null) {
+            $seq[(Invoke $rec StringData GetProperty @(1))] = Invoke $rec IntegerData GetProperty @(2)
+          }
+          $seq.GetEnumerator() | Sort-Object Value | Format-Table -AutoSize
+          $upgrade = $seq['RemoveExistingProducts']
+          $close = $seq['WixCloseApplications']
+          $remove = $seq['RemoveFiles']
+          if (-not ($upgrade -and $close -and $remove -and $upgrade -lt $close -and $close -lt $remove)) {
+            Write-Error "Expected RemoveExistingProducts ($upgrade) < WixCloseApplications ($close) < RemoveFiles ($remove)"
+            exit 1
+          }
+          # Per-user MSIs deployed as SYSTEM never appear in users' Programs and Features.
+          $view = Invoke $db OpenView InvokeMethod @("SELECT Value FROM Property WHERE Property = 'ALLUSERS'")
+          Invoke $view Execute InvokeMethod $null | Out-Null
+          $rec = Invoke $view Fetch InvokeMethod $null
+          $allUsers = if ($rec) { Invoke $rec StringData GetProperty @(1) }
+          if ($allUsers -ne '1') {
+            Write-Error "ALLUSERS must be 1 for a per-machine install, got '$allUsers'"
+            exit 1
+          }
+
       - name: Package Prepare (portable)
         if:  matrix.type == 'portable'
         shell: pwsh

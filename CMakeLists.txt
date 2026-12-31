@@ -185,6 +185,12 @@ if(WIN32)
     set(CPACK_GENERATOR ZIP)
 
   else()
+    # Older CPack silently ignores CPACK_WIX_INSTALL_SCOPE.
+    if(CMAKE_VERSION VERSION_LESS 3.29)
+      message(FATAL_ERROR "The Windows installer needs CMake 3.29 or newer. "
+                          "Use -DUSE_PORTABLE_CONFIG=ON to build the portable version instead.")
+    endif()
+
     set(CPACK_GENERATOR WIX ZIP)
     set(CPACK_PACKAGE_NAME "${PROJECT_NAME_CAPITALIZED}")
     set(CPACK_PACKAGE_INSTALL_DIRECTORY "${PROJECT_NAME_CAPITALIZED}")
@@ -202,6 +208,10 @@ if(WIN32)
     set(CPACK_WIX_PROPERTY_ARPURLINFOABOUT "${CPACK_PACKAGE_HOMEPAGE_URL}")
     set(CPACK_WIX_ROOT_FEATURE_DESCRIPTION "${CPACK_PACKAGE_DESCRIPTION_SUMMARY}")
     set(CPACK_WIX_LIGHT_EXTRA_FLAGS "-dcl:high") # set high compression
+    set(CPACK_WIX_INSTALL_SCOPE perMachine)
+    set(CPACK_WIX_PATCH_FILE "${CMAKE_SOURCE_DIR}/packaging/win-installer/patch.wxs")
+    set(CPACK_WIX_EXTENSIONS WixUtilExtension)
+    set(CPACK_WIX_CUSTOM_XMLNS "util=http://schemas.microsoft.com/wix/UtilExtension")
 
     set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/packaging/win-installer/LICENSE/GPL-3.0.txt")
     set(CPACK_RESOURCE_FILE_README "${CMAKE_SOURCE_DIR}/README.md")

@@ -405,6 +405,11 @@ After following all those steps above, `flameshot` will open without problems in
 ### Windows
 
 - [Scoop](https://github.com/ScoopInstaller/Extras/blob/master/bucket/flameshot.json): `scoop install flameshot`
+- MSI installer from the [releases page](https://github.com/flameshot-org/flameshot/releases): installs Flameshot for all users
+
+**Upgrading from 15.0.0 or older with the MSI:** quit Flameshot and uninstall the old version first. Windows does not replace an old per-user installation with an all-users one, so both would stay registered.
+
+The MSI closes every running `flameshot.exe`, including portable copies, when installing, upgrading or uninstalling. Save any open capture first.
 
 <details>
   <summary>Expand this section to see what distros are using an up to date version of flameshot</summary>
@@ -435,7 +440,7 @@ Also you can open and build/debug the project in a C++ IDE. For example, in Qt C
 - Qt >= 6.2.4 (available by default on Ubuntu Jammy)
   + Development tools
 - GCC >= 11
-- CMake >= 3.22
+- CMake >= 3.22 (>= 3.29 on Windows, unless building with `-DUSE_PORTABLE_CONFIG=ON`)
 
 #### Run-time
 
