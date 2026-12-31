@@ -18,7 +18,19 @@ echo ">> Nonexistent directory. This command should give an invalid path error."
 
 sleep 2
 echo ">> The output file is specified relative to PWD"
-"$flameshot" screen -p relative.png
+if ! "$flameshot" screen -p relative.png || [ ! -s relative.png ]; then
+    echo "Expected a successful capture and a nonempty output file" >&2
+    exit 1
+fi
+
+sleep 2
+echo ">> A filename exceeding the filesystem limit should fail"
+name_max=$(getconf NAME_MAX .) || exit 1
+long_name=$(printf '%0*d.png' "$name_max" 0)
+if "$flameshot" screen -p "./$long_name"; then
+    echo "Expected a nonzero exit status for a failed save" >&2
+    exit 1
+fi
 
 sleep 2
 echo ">> Absolute paths work too"

@@ -112,27 +112,26 @@ bool saveToFilesystem(const QPixmap& capture,
         } else {
             okay = capture.save(&file);
         }
+    }
 
-        QString saveMessage = messagePrefix;
-        QString notificationPath = completePath;
-        if (!saveMessage.isEmpty()) {
-            saveMessage += " ";
-        }
+    QString saveMessage = messagePrefix;
+    QString notificationPath = completePath;
+    if (!saveMessage.isEmpty()) {
+        saveMessage += " ";
+    }
 
-        if (okay) {
-            saveMessage += QObject::tr("Capture saved as ") + completePath;
-            AbstractLogger::info().attachNotificationPath(notificationPath)
-              << saveMessage;
-        } else {
-            saveMessage +=
-              QObject::tr("Error trying to save as ") + completePath;
-            if (file.error() != QFile::NoError) {
-                saveMessage += ": " + file.errorString();
-            }
-            notificationPath = "";
-            AbstractLogger::error().attachNotificationPath(notificationPath)
-              << saveMessage;
+    if (okay) {
+        saveMessage += QObject::tr("Capture saved as ") + completePath;
+        AbstractLogger::info().attachNotificationPath(notificationPath)
+          << saveMessage;
+    } else {
+        saveMessage += QObject::tr("Error trying to save as ") + completePath;
+        if (file.error() != QFile::NoError) {
+            saveMessage += ": " + file.errorString();
         }
+        notificationPath = "";
+        AbstractLogger::error().attachNotificationPath(notificationPath)
+          << saveMessage;
     }
     return okay;
 }
