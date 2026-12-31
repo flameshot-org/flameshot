@@ -11,6 +11,9 @@ class QPixmap;
 bool saveToFilesystem(const QPixmap& capture,
                       const QString& path,
                       const QString& messagePrefix = "");
+// Saves the capture without annotations as "<configured name>-original.png" in
+// the configured save path
+bool saveOriginalToFilesystem(const QPixmap& original);
 QString ShowSaveFileDialog(const QString& title, const QString& directory);
 void saveToClipboardMime(const QPixmap& capture, const QString& imageType);
 void saveToClipboard(const QPixmap& capture);

@@ -93,6 +93,7 @@ private:
     void initHistoryConfirmationToDelete();
     void initPredefinedColorPaletteLarge();
     void initSaveAfterCopy();
+    void initSaveOriginal();
     void initScrollArea();
     void initShowDesktopNotification();
     void initShowAbortNotification();
@@ -152,6 +153,7 @@ private:
     QPushButton* m_exportButton;
     QPushButton* m_resetButton;
     QCheckBox* m_saveAfterCopy;
+    QCheckBox* m_saveOriginal;
     QLineEdit* m_savePath;
     QLineEdit* m_uploadClientKey;
     QPushButton* m_changeSaveButton;

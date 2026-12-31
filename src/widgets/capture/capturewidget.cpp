@@ -331,6 +331,12 @@ CaptureWidget::~CaptureWidget()
         setLastRegion(lastRegion);
         QRect geometry(m_context.selection);
         geometry.setTopLeft(geometry.topLeft() + m_context.widgetOffset);
+        if (ConfigHandler().saveOriginal() && m_captureToolObjects.size() > 0) {
+            saveOriginalToFilesystem(
+              m_context.selection.isNull()
+                ? m_context.origScreenshot
+                : m_context.origScreenshot.copy(m_context.selection));
+        }
         Flameshot::instance()->exportCapture(
           pixmap(), geometry, m_context.request);
     } else if (!m_discardSilently) {

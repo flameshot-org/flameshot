@@ -137,6 +137,25 @@ bool saveToFilesystem(const QPixmap& capture,
     return okay;
 }
 
+bool saveOriginalToFilesystem(const QPixmap& original)
+{
+    QString directory = ConfigHandler().savePath();
+    if (directory.isEmpty() || !QFileInfo(directory).isDir() ||
+        !QFileInfo(directory).isWritable()) {
+        directory =
+          QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+    }
+    // PNG regardless of the configured format, so that nothing is lost
+    const QString path = FileNameHandler().properScreenshotPath(
+      directory + "/" + FileNameHandler().parsedPattern() + "-original.png",
+      "png");
+    if (original.save(path, "PNG")) {
+        return true;
+    }
+    AbstractLogger::error() << QObject::tr("Error trying to save as ") + path;
+    return false;
+}
+
 QString ShowSaveFileDialog(const QString& title, const QString& directory)
 {
     QFileDialog dialog(nullptr, title, directory);

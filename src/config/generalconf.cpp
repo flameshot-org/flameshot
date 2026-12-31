@@ -49,6 +49,7 @@ GeneralConf::GeneralConf(QWidget* parent)
     initShowSidePanelButton();
     initUseJpgForClipboard();
     initCopyOnDoubleClick();
+    initSaveOriginal();
     initSaveAfterCopy();
     initCopyPathAfterSave();
     initAntialiasingPinZoom();
@@ -94,6 +95,7 @@ void GeneralConf::_updateComponents(bool allowEmptySavePath)
     m_abortNotifications->setChecked(config.showAbortNotification());
     m_autostart->setChecked(config.startupLaunch());
     m_saveAfterCopy->setChecked(config.saveAfterCopy());
+    m_saveOriginal->setChecked(config.saveOriginal());
     m_copyPathAfterSave->setChecked(config.copyPathAfterSave());
     m_antialiasingPinZoom->setChecked(config.antialiasingPinZoom());
     m_useJpgForClipboard->setChecked(config.useJpgForClipboard());
@@ -508,6 +510,19 @@ void GeneralConf::initCopyAndCloseAfterUpload()
 
     connect(m_copyURLAfterUpload, &QCheckBox::clicked, this, [](bool checked) {
         ConfigHandler().setCopyURLAfterUpload(checked);
+    });
+}
+
+void GeneralConf::initSaveOriginal()
+{
+    m_saveOriginal =
+      new QCheckBox(tr("Also save the original of edited captures"), this);
+    m_saveOriginal->setToolTip(
+      tr("Save a copy without annotations to the save path. Pixelated areas "
+         "are readable in it."));
+    m_scrollAreaLayout->addWidget(m_saveOriginal);
+    connect(m_saveOriginal, &QCheckBox::clicked, this, [](bool checked) {
+        ConfigHandler().setSaveOriginal(checked);
     });
 }
 
