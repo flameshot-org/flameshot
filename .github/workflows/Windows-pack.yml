@@ -162,7 +162,8 @@ jobs:
         run: |
           # RemoveExistingProducts runs right after InstallInitialize, where Windows
           # Installer fails with error 2613 if anything has already been written
-          # to the execution script, as WixCloseApplications does.
+          # to the execution script, as WixCloseApplications does. That one must still
+          # run before RemoveFiles, or the running Flameshot keeps its files locked.
           function Invoke($obj, $member, $kind, $argList) {
             $obj.GetType().InvokeMember($member, $kind, $null, $obj, $argList)
           }
@@ -176,8 +177,11 @@ jobs:
             $seq[(Invoke $rec StringData GetProperty @(1))] = Invoke $rec IntegerData GetProperty @(2)
           }
           $seq.GetEnumerator() | Sort-Object Value | Format-Table -AutoSize
-          if ($seq['WixCloseApplications'] -le $seq['RemoveExistingProducts']) {
-            Write-Error "WixCloseApplications ($($seq['WixCloseApplications'])) must run after RemoveExistingProducts ($($seq['RemoveExistingProducts']))"
+          $upgrade = $seq['RemoveExistingProducts']
+          $close = $seq['WixCloseApplications']
+          $remove = $seq['RemoveFiles']
+          if (-not ($upgrade -and $close -and $remove -and $upgrade -lt $close -and $close -lt $remove)) {
+            Write-Error "Expected RemoveExistingProducts ($upgrade) < WixCloseApplications ($close) < RemoveFiles ($remove)"
             exit 1
           }
           # Per-user MSIs deployed as SYSTEM never appear in users' Programs and Features.
