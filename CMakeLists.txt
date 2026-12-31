@@ -185,6 +185,12 @@ if(WIN32)
     set(CPACK_GENERATOR ZIP)
 
   else()
+    # Older CPack silently ignores CPACK_WIX_INSTALL_SCOPE.
+    if(CMAKE_VERSION VERSION_LESS 3.29)
+      message(FATAL_ERROR "The Windows installer needs CMake 3.29 or newer. "
+                          "Use -DUSE_PORTABLE_CONFIG=ON to build the portable version instead.")
+    endif()
+
     set(CPACK_GENERATOR WIX ZIP)
     set(CPACK_PACKAGE_NAME "${PROJECT_NAME_CAPITALIZED}")
     set(CPACK_PACKAGE_INSTALL_DIRECTORY "${PROJECT_NAME_CAPITALIZED}")
