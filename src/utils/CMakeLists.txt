@@ -17,6 +17,7 @@ target_sources(
           monitorfocus.cpp
           dprscaling.cpp
           resizehandles.cpp
+          stalelock.cpp
           monitorpreview.cpp
           confighandler.cpp
           systemnotification.cpp
