@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: 2017-2019 Alejandro Sirgo Rica & Contributors
 
 #include "selectiontool.h"
+#include "utils/dprscaling.h"
 
 #include <QPainter>
 
@@ -46,10 +47,28 @@ CaptureTool* SelectionTool::copy(QObject* parent)
 
 void SelectionTool::process(QPainter& painter, const QPixmap& pixmap)
 {
-    Q_UNUSED(pixmap)
-    painter.setPen(
-      QPen(color(), size(), Qt::SolidLine, Qt::SquareCap, Qt::MiterJoin));
-    painter.drawRect(QRect(points().first, points().second));
+    if (!painter.isActive()) {
+        return;
+    }
+
+    painter.save();
+    QRect rect(points().first, points().second);
+    QPen pen(color(), size(), Qt::SolidLine, Qt::SquareCap, Qt::MiterJoin);
+    const qreal dpr = painter.device()->devicePixelRatioF();
+    if (dpr != qRound(dpr)) {
+        // Snap the outline to the capture grid without rounding its width.
+        // Keep clipped edges at their original subpixel positions.
+        const QRect pixels = DprScaling::toDevicePixels(rect, dpr);
+        if (pixmap.rect().contains(pixels.normalized())) {
+            rect = pixels;
+            painter.scale(1 / dpr, 1 / dpr);
+            pen.setWidthF(size() * dpr);
+        }
+        painter.setRenderHint(QPainter::Antialiasing);
+    }
+    painter.setPen(pen);
+    painter.drawRect(rect);
+    painter.restore();
 }
 
 void SelectionTool::pressed(CaptureContext& context)
