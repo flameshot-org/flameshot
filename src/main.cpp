@@ -19,6 +19,7 @@
 #include "utils/confighandler.h"
 #include "utils/filenamehandler.h"
 #include "utils/pathinfo.h"
+#include "utils/stalelock.h"
 #include "utils/valuehandler.h"
 
 #if !(defined(Q_OS_MACOS) || defined(Q_OS_WIN))
@@ -237,8 +238,9 @@ int main(int argc, char* argv[])
         setup_unix_signal_handlers();
         auto signalDaemon = SignalDaemon();
 #endif
-        auto kdsa =
-          KDSingleApplication(QStringLiteral("org.flameshot.Flameshot"));
+        const auto instanceName = QStringLiteral("org.flameshot.Flameshot");
+        removeStaleInstanceLock(QDir::temp(), instanceName);
+        auto kdsa = KDSingleApplication(instanceName);
 
         if (!kdsa.isPrimaryInstance() &&
             !ConfigHandler().allowMultipleGuiInstances()) {

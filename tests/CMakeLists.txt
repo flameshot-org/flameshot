@@ -33,3 +33,13 @@ target_include_directories(tst_resizehandles PRIVATE ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(tst_resizehandles PRIVATE Qt6::Core Qt6::Test)
 
 add_test(NAME resizehandles COMMAND tst_resizehandles)
+
+add_executable(tst_stalelock
+  tst_stalelock.cpp
+  ${CMAKE_SOURCE_DIR}/src/utils/stalelock.cpp
+)
+
+target_include_directories(tst_stalelock PRIVATE ${CMAKE_SOURCE_DIR}/src)
+target_link_libraries(tst_stalelock PRIVATE Qt6::Core Qt6::Test)
+
+add_test(NAME stalelock COMMAND tst_stalelock)
