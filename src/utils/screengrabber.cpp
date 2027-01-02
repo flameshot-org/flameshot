@@ -113,9 +113,13 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
       this);
 
     QEventLoop loop;
+    bool gotResponse = false;
+    uint responseStatus = 2;
 
-    const auto onPortalResponse = [&res, &loop, this](uint status,
-                                                      const QVariantMap& map) {
+    const auto onPortalResponse = [&res, &loop, &gotResponse, &responseStatus](
+                                    uint status, const QVariantMap& map) {
+        gotResponse = true;
+        responseStatus = status;
         if (status == 0) {
             // Parse this as URI to handle unicode properly
             QUrl uri(map.value("uri").toString());
@@ -143,7 +147,6 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
         timedOut = true;
         loop.quit();
     });
-    timeout.start();
 
     // Build a non-empty parent_window handle. xdg-desktop-portal-gnome
     // (>= 46) rejects an empty string with "Failed to associate portal
@@ -182,10 +185,13 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
         return PortalStatus::Unavailable;
     }
 
+    timeout.start();
     loop.exec();
     timeout.stop();
     QObject::disconnect(conn);
-    request->Close().waitForFinished();
+    if (!gotResponse) {
+        request->Close().waitForFinished();
+    }
     request->deleteLater();
 
     if (timedOut) {
@@ -199,6 +205,18 @@ ScreenGrabber::PortalStatus ScreenGrabber::freeDesktopPortal(
     }
 
     if (res.isNull()) {
+        if (responseStatus == 1) {
+            errorDetail = tr("Screenshot request was cancelled or denied.");
+        } else if (responseStatus == 2) {
+            errorDetail =
+              tr("Screenshot permission was denied by xdg-desktop-portal. "
+                 "If you previously denied access, re-enable Screenshots for "
+                 "Flameshot in System Settings -> Apps -> Flameshot, or reset "
+                 "the portal permission store.");
+        } else {
+            errorDetail = tr(
+              "The screenshot portal returned an empty or unreadable image.");
+        }
         return PortalStatus::Failed;
     }
 
